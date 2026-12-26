@@ -86,13 +86,13 @@ Hardware, software and tooling: actuators, electronics, ROS 2, simulation and th
 7. [[Smart_Materials|Smart Materials]] · *intermediate*
 8. [[Specialized_Robot_Morphologies|Specialized Robot Morphologies]] · *intermediate*
 9. [[Robot_Simulation|Robot Simulation]] · *intermediate*
-10. [[Kinematic_Chains|Kinematic Chains]] · *intermediate*
-11. [[Electric_Motors|Electric Motors]] · *intermediate*
-12. [[Transmission_Mechanisms|Transmission Mechanisms]] · *intermediate*
-13. [[ROS_2_Overview|ROS 2 Overview]] · *intermediate*
-14. [[ros2_control]] · *intermediate*
-15. [[MoveIt2|MoveIt 2]] · *intermediate*
-16. [[TF_and_Topic_Architecture|TF and Topic Architecture]] · *intermediate*
+10. [[Electric_Motors|Electric Motors]] · *intermediate*
+11. [[Transmission_Mechanisms|Transmission Mechanisms]] · *intermediate*
+12. [[ROS_2_Overview|ROS 2 Overview]] · *intermediate*
+13. [[ros2_control]] · *intermediate*
+14. [[MoveIt2|MoveIt 2]] · *intermediate*
+15. [[TF_and_Topic_Architecture|TF and Topic Architecture]] · *intermediate*
+16. [[RViz_Tutorial|RViz Tutorial]] · *beginner*
 17. [[Nav2_Navigation|Nav2 Navigation Stack]] · *intermediate*
 18. [[Robot_Hands|Robot Hands]] · *intermediate*
 19. [[Soft_Robotics|Soft Robotics]] · *intermediate*
@@ -230,71 +230,69 @@ Every subfield with three or more notes, in reading order. The [[Subfield_Atlas|
 3. [[Workspace_Analysis|Workspace Analysis]] · *beginner*
 4. [[Grübler's_Formula|Grübler's Formula]] · *beginner*
 5. [[Pose_Representation|Pose Representation]] · *beginner*
-6. [[Joints_(DoF)|Joints]] · *beginner*
-7. [[Links_(DoF)|Links]] · *beginner*
-8. [[Task_Space_and_Workspace|Task Space and Workspace]] · *beginner*
-9. [[Constraint_Analysis]] · *beginner*
-10. [[Independent_Constraints_(DoF)|Independent Constraints (DoF)]] · *beginner*
-11. [[Rotational_Degrees_of_Freedom|Rotational Degrees of Freedom]] · *beginner*
-12. [[SRS_Arm|SRS Arm]] · *beginner*
-13. [[Translational_Degrees_of_Freedom|Translational Degrees of Freedom]] · *beginner*
-14. [[Manipulator_Arm|Manipulator Arm]] · *beginner*
-15. [[Kinematics_and_Dynamics|Kinematics and Dynamics]] · *intermediate*
-16. [[Mechanisms_and_Actuation|Mechanisms and Actuation]] · *intermediate*
-17. [[Kinematics]] · *intermediate*
-18. [[Dynamics]] · *intermediate*
-19. [[Configuration_Space|Configuration Space]] · *intermediate*
-20. [[Locomotion]] · *intermediate*
-21. [[Kinematic_Chains|Kinematic Chains]] · *intermediate*
-22. [[Homogeneous_Transformation|Homogeneous Transformation]] · *intermediate*
-23. [[Forward_Kinematics|Forward Kinematics (FK)]] · *intermediate*
-24. [[Jacobian_Matrix|Jacobian Matrix]] · *intermediate*
-25. [[Inverse_Kinematics|Inverse Kinematics (IK)]] · *intermediate*
-26. [[Manipulator_Dynamics|Manipulator Dynamics]] · *intermediate*
-27. [[Workspace]] · *intermediate*
-28. [[Friction]] · *intermediate*
-29. [[Links]] · *intermediate*
+6. [[Task_Space_and_Workspace|Task Space and Workspace]] · *beginner*
+7. [[Constraint_Analysis]] · *beginner*
+8. [[Independent_Constraints_(DoF)|Independent Constraints (DoF)]] · *beginner*
+9. [[Rotational_Degrees_of_Freedom|Rotational Degrees of Freedom]] · *beginner*
+10. [[SRS_Arm|SRS Arm]] · *beginner*
+11. [[Translational_Degrees_of_Freedom|Translational Degrees of Freedom]] · *beginner*
+12. [[Torque_and_Force_Calculations|Torque and Force Calculations]] · *beginner*
+13. [[Manipulator_Arm|Manipulator Arm]] · *beginner*
+14. [[Kinematics_and_Dynamics|Kinematics and Dynamics]] · *intermediate*
+15. [[Mechanisms_and_Actuation|Mechanisms and Actuation]] · *intermediate*
+16. [[Kinematics]] · *intermediate*
+17. [[Dynamics]] · *intermediate*
+18. [[Configuration_Space|Configuration Space]] · *intermediate*
+19. [[Locomotion]] · *intermediate*
+20. [[Homogeneous_Transformation|Homogeneous Transformation]] · *intermediate*
+21. [[Forward_Kinematics|Forward Kinematics (FK)]] · *intermediate*
+22. [[Jacobian_Matrix|Jacobian Matrix]] · *intermediate*
+23. [[Inverse_Kinematics|Inverse Kinematics (IK)]] · *intermediate*
+24. [[Workspace]] · *intermediate*
+25. [[Friction]] · *intermediate*
+26. [[Kinematic_Chains|Kinematic Chains]] · *intermediate*
+27. [[Singularities]] · *intermediate*
+28. [[Links]] · *intermediate*
+29. [[Manipulator_Dynamics|Manipulator Dynamics]] · *intermediate*
 30. [[Rigid_Body_Dynamics|Rigid Body Dynamics]] · *intermediate*
-31. [[Singularities]] · *intermediate*
-32. [[Nonholonomic_Constraint|Nonholonomic Constraint]] · *intermediate*
-33. [[Stiffness]] · *intermediate*
-34. [[DH_Parameters|DH Parameters (Denavit-Hartenberg)]] · *intermediate*
-35. [[Inertia]] · *intermediate*
+31. [[Nonholonomic_Constraint|Nonholonomic Constraint]] · *intermediate*
+32. [[Stiffness]] · *intermediate*
+33. [[DH_Parameters|DH Parameters (Denavit-Hartenberg)]] · *intermediate*
+34. [[Inertia]] · *intermediate*
+35. [[Joints]] · *intermediate*
 36. [[Manipulability]] · *intermediate*
-37. [[Joint_Kinematics|Joint Kinematics]] · *intermediate*
-38. [[Joints]] · *intermediate*
-39. [[Newton-Euler_Equations|Newton-Euler Equations]] · *intermediate*
+37. [[Newton-Euler_Equations|Newton-Euler Equations]] · *intermediate*
+38. [[Torque]] · *intermediate*
+39. [[Joint_Kinematics|Joint Kinematics]] · *intermediate*
 40. [[Parallel_Mechanisms_and_Robots|Parallel Mechanisms and Robots]] · *intermediate*
-41. [[Torque]] · *intermediate*
-42. [[DC_Motors|DC Motors]] · *intermediate*
-43. [[Product_of_Exponentials|Product of Exponentials (PoE)]] · *intermediate*
-44. [[Rotational_Dynamics|Rotational Dynamics]] · *intermediate*
-45. [[Angular_Momentum|Angular Momentum]] · *intermediate*
-46. [[Cartesian_Space|Cartesian Space]] · *intermediate*
-47. [[Robot_Gaits|Robot Gaits]] · *intermediate*
-48. [[Analytical_IK_Solutions|Analytical IK Solutions]] · *intermediate*
-49. [[Instantaneous_Center_of_Rotation_(ICR)|Instantaneous Center of Rotation (ICR)]] · *intermediate*
-50. [[Torque_and_Force_Calculations|Joints]] · *intermediate*
-51. [[Linear_Quadratic_Regulator_(LQR)|Linear Quadratic Regulator (LQR)]] · *intermediate*
-52. [[Motion_Control|Motion Control]] · *intermediate*
-53. [[Nonholonomic_Systems|Nonholonomic Systems]] · *intermediate*
-54. [[Numerical_IK_Solutions|Numerical IK Solutions]] · *intermediate*
-55. [[Stability]] · *intermediate*
-56. [[Stewart_Platform|Stewart Platform]] · *intermediate*
-57. [[Ball_Screw|Ball Screw]] · *intermediate*
-58. [[Brushless_DC_Motors|Brushless DC Motors]] · *intermediate*
-59. [[Lagrangian_Dynamics|Lagrangian Dynamics]] · *intermediate*
-60. [[Manipulator_Arm_Types|Manipulator Arm Types]] · *intermediate*
-61. [[Mechanics]] · *intermediate*
-62. [[Singularities_Dynamic_Effects|Singularities and Dynamic Effects]] · *intermediate*
-63. [[Forward_vs_Inverse_Problems|Forward vs Inverse Problems]] · *intermediate*
-64. [[Jacobian_and_Differential_Kinematics|Jacobian and Differential Kinematics]] · *intermediate*
-65. [[Wheeled_Mobile_Robots|Wheeled Mobile Robots]] · *intermediate*
-66. [[Parallel_Robots|Parallel Robots]] · *intermediate*
-67. [[Omnidirectional_Robots|Omnidirectional Robots]] · *intermediate*
-68. [[Cable-Driven_Robots|Cable-Driven Robots]] · *intermediate*
-69. [[Computed_Torque_Control|Computed Torque Control]] · *advanced*
-70. [[Physics_Engines|Physics Engines]] · *advanced*
+41. [[DC_Motors|DC Motors]] · *intermediate*
+42. [[Product_of_Exponentials|Product of Exponentials (PoE)]] · *intermediate*
+43. [[Rotational_Dynamics|Rotational Dynamics]] · *intermediate*
+44. [[Angular_Momentum|Angular Momentum]] · *intermediate*
+45. [[Cartesian_Space|Cartesian Space]] · *intermediate*
+46. [[Robot_Gaits|Robot Gaits]] · *intermediate*
+47. [[Analytical_IK_Solutions|Analytical IK Solutions]] · *intermediate*
+48. [[Instantaneous_Center_of_Rotation_(ICR)|Instantaneous Center of Rotation (ICR)]] · *intermediate*
+49. [[Motion_Control|Motion Control]] · *intermediate*
+50. [[Nonholonomic_Systems|Nonholonomic Systems]] · *intermediate*
+51. [[Numerical_IK_Solutions|Numerical IK Solutions]] · *intermediate*
+52. [[Stability]] · *intermediate*
+53. [[Stewart_Platform|Stewart Platform]] · *intermediate*
+54. [[Ball_Screw|Ball Screw]] · *intermediate*
+55. [[Brushless_DC_Motors|Brushless DC Motors]] · *intermediate*
+56. [[Lagrangian_Dynamics|Lagrangian Dynamics]] · *intermediate*
+57. [[Manipulator_Arm_Types|Manipulator Arm Types]] · *intermediate*
+58. [[Mechanics]] · *intermediate*
+59. [[Singularities_Dynamic_Effects|Singularities and Dynamic Effects]] · *intermediate*
+60. [[Forward_vs_Inverse_Problems|Forward vs Inverse Problems]] · *intermediate*
+61. [[Jacobian_and_Differential_Kinematics|Jacobian and Differential Kinematics]] · *intermediate*
+62. [[Linear_Quadratic_Regulator_(LQR)|Linear Quadratic Regulator (LQR)]] · *intermediate*
+63. [[Wheeled_Mobile_Robots|Wheeled Mobile Robots]] · *intermediate*
+64. [[Parallel_Robots|Parallel Robots]] · *intermediate*
+65. [[Omnidirectional_Robots|Omnidirectional Robots]] · *intermediate*
+66. [[Cable-Driven_Robots|Cable-Driven Robots]] · *intermediate*
+67. [[Computed_Torque_Control|Computed Torque Control]] · *advanced*
+68. [[Physics_Engines|Physics Engines]] · *advanced*
 
 ### Mechanisms, Actuation and Materials
 
@@ -311,9 +309,9 @@ Every subfield with three or more notes, in reading order. The [[Subfield_Atlas|
 11. [[Material_Science|Material Science]] · *intermediate*
 12. [[Smart_Materials|Smart Materials]] · *intermediate*
 13. [[Specialized_Robot_Morphologies|Specialized Robot Morphologies]] · *intermediate*
-14. [[Kinematic_Chains|Kinematic Chains]] · *intermediate*
-15. [[Electric_Motors|Electric Motors]] · *intermediate*
-16. [[Transmission_Mechanisms|Transmission Mechanisms]] · *intermediate*
+14. [[Electric_Motors|Electric Motors]] · *intermediate*
+15. [[Transmission_Mechanisms|Transmission Mechanisms]] · *intermediate*
+16. [[Kinematic_Chains|Kinematic Chains]] · *intermediate*
 17. [[Gears]] · *intermediate*
 18. [[Backlash]] · *intermediate*
 19. [[Mechanism_Design|Mechanism Design]] · *intermediate*
@@ -423,18 +421,18 @@ Every subfield with three or more notes, in reading order. The [[Subfield_Atlas|
 7. [[PID_Control|PID Control]] · *beginner*
 8. [[MATLAB]] · *beginner*
 9. [[Robot_Control|Robot Control]] · *intermediate*
-10. [[Linear_Quadratic_Regulator_(LQR)|Linear Quadratic Regulator (LQR)]] · *intermediate*
-11. [[Motion_Control|Motion Control]] · *intermediate*
-12. [[Stability]] · *intermediate*
-13. [[Encoders]] · *intermediate*
-14. [[Resolvers]] · *intermediate*
-15. [[Reinforcement_Learning|Reinforcement Learning]] · *intermediate*
-16. [[Reinforcement_Learning_for_Robots|Reinforcement Learning for Robots]] · *intermediate*
-17. [[Control_Theory|Control Theory]] · *intermediate*
-18. [[Compliance|Compliance (Robotics)]] · *intermediate*
-19. [[State_Space_Representation|State Space Representation]] · *intermediate*
-20. [[Control_Theory_and_Principles|Control Principles: What Feedback Does]] · *intermediate*
-21. [[Transfer_Function|Transfer Function]] · *intermediate*
+10. [[Motion_Control|Motion Control]] · *intermediate*
+11. [[Stability]] · *intermediate*
+12. [[Encoders]] · *intermediate*
+13. [[Resolvers]] · *intermediate*
+14. [[Reinforcement_Learning|Reinforcement Learning]] · *intermediate*
+15. [[Reinforcement_Learning_for_Robots|Reinforcement Learning for Robots]] · *intermediate*
+16. [[Control_Theory|Control Theory]] · *intermediate*
+17. [[Compliance|Compliance (Robotics)]] · *intermediate*
+18. [[State_Space_Representation|State Space Representation]] · *intermediate*
+19. [[Control_Theory_and_Principles|Control Principles: What Feedback Does]] · *intermediate*
+20. [[Transfer_Function|Transfer Function]] · *intermediate*
+21. [[Linear_Quadratic_Regulator_(LQR)|Linear Quadratic Regulator (LQR)]] · *intermediate*
 22. [[ros2_control]] · *intermediate*
 23. [[Sim2Real_Experiments|Sim2Real Experiments]] · *intermediate*
 24. [[Manipulator_Control_Experiments|Manipulator Control Experiments]] · *intermediate*

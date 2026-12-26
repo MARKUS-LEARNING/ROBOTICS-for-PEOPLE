@@ -54,7 +54,7 @@ where:
 
 - $T_{i-1, i}(\theta_i)$ is the homogeneous transform from frame $i-1$ to frame $i$, parameterized by joint variable $\theta_i$.
 - $T_{n, \text{tool}}$ is the fixed offset from the last link to the tool tip (often the identity).
-- The product is **left-to-right multiplication of $4 \times 4$ matrices** — about 16 multiply-adds per joint.
+- The product is **left-to-right multiplication of $4 \times 4$ matrices** — 64 multiplications per joint for a general product, or 36 if you use the fixed bottom row $[0\;0\;0\;1]$.
 
 Each $T_{i-1, i}(\theta_i)$ takes one of two canonical forms.
 

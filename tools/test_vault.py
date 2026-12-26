@@ -80,6 +80,22 @@ class Freshness(unittest.TestCase):
         self.assertIn('## Recently added', out)
 
 
+class Depths(unittest.TestCase):
+    FM = 'title: T\nlevel: beginner\ndepths:\n  - beginner\n  - intermediate\n  - advanced\n'
+
+    def rules(self, body, fm=FM):
+        L = vault.Lint(); vault.check_depths(note(body, fm=fm), L)
+        return {r for _, r, _, _ in L.items}
+
+    def test_matching_sections_pass(self):
+        self.assertEqual(self.rules('## Beginner: feel it\n\n## Intermediate: use it\n\n## Advanced: derive it\n'), set())
+
+    def test_missing_section_and_wrong_level_fail(self):
+        self.assertEqual(self.rules('## Beginner\n\n## Advanced\n'), {'depths-sections'})
+        self.assertEqual(self.rules('## Intermediate\n\n## Advanced\n', 'title: T\nlevel: advanced\ndepths:\n  - intermediate\n  - advanced\n'), {'depths-level'})
+        self.assertEqual(self.rules('', 'title: T\ndepths:\n  - advanced\n  - beginner\n'), {'depths-value'})
+
+
 class Tags(unittest.TestCase):
     def test_inline_tags_need_whitespace(self):
         n = note('#start and mid #ok, "#quoted" x#no `#code` #123 #v2/sub')

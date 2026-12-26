@@ -152,6 +152,7 @@ key_takeaways:
 | `related` | no | 2–5 wikilinks | Graph edges without cluttering prose |
 | `key_takeaways` | no | 3–5 short lines | The summary agents read first |
 | `aliases` | no | alternative names | Obsidian link suggestions |
+| `depths` | no | 2 or 3 of beginner, intermediate, advanced | A layered note: one idea taught at several depths, each in its own section (`## Beginner`, `## Intermediate`, `## Advanced`). `level` is the first depth. |
 | `as_of` | no (expected in fast-moving subfields) | `YYYY-MM` | When the note's state-of-the-art content was last checked against current sources. Drives the site's "Current as of" badge, [[Whats_New\|What's New]] and the Frontier's "Behind the cutting edge" list |
 | `sources` | at least 3 with `as_of` | `"Author or org (Year). Title. URL"` | Citations for people and agents; every URL is checked |
 

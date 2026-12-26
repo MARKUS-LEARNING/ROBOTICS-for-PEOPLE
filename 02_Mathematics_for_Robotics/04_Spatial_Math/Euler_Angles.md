@@ -47,7 +47,7 @@ where $\alpha, \beta, \gamma$ are the three Euler angles. The choice of axis seq
 
 Two independent choices generate the conventions:
 
-1. **Axis order.** 12 combinations: three proper Euler sequences (XYX, XZX, YXY, YZY, ZXZ, ZYZ) and three Tait-Bryan sequences (XYZ, XZY, YXZ, YZX, ZXY, ZYX) — each in two variants (intrinsic vs. extrinsic).
+1. **Axis order.** 12 sequences: six proper Euler (XYX, XZX, YXY, YZY, ZXZ, ZYZ) and six Tait-Bryan (XYZ, XZY, YXZ, YZX, ZXY, ZYX). Each can be read as intrinsic or extrinsic, which gives the 24 conventions often quoted.
 2. **Intrinsic vs. extrinsic.**
    - **Intrinsic:** each rotation is about the *new* (rotated) frame's axis.
    - **Extrinsic:** each rotation is about the *original* (fixed) frame's axis.

@@ -56,6 +56,7 @@ Robotics changes month by month, and so does this textbook. This page lists what
 
 ## Recently added
 
+- 2026-12-26: [[Torque_and_Force_Calculations|Torque and Force Calculations]] · *beginner*
 - 2026-11-16: [[Robotic_Welding|Robotic Welding]] · *intermediate*
 - 2026-11-16: [[Machine_Vision_in_Manufacturing|Machine Vision in Manufacturing]] · *intermediate*
 - 2026-11-15: [[World_Models|World Models]] · *advanced*
@@ -80,6 +81,5 @@ Robotics changes month by month, and so does this textbook. This page lists what
 - 2026-04-23: [[Resources_Index|Resources Index]] · *beginner*
 - 2026-02-14: [[Robotics]] · *beginner*
 - 2025-05-11: [[Human-Robot_Interaction|Human-Robot Interaction]] · *beginner*
-- 2025-05-11: [[Collaborative_Robots|Collaborative Robots (Cobots)]] · *beginner*
 
 <!-- end generated -->

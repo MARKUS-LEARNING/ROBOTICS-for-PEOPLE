@@ -53,23 +53,24 @@ Mobility is a measure of the number of independent parameters required to specif
 Grübler's formula for calculating the degrees of freedom $M$ of a kinematic chain is given by:
 
 $$
-M = 3(n - 1 - j) + \sum_{i=1}^{j} f_i
+M = m(n - 1 - j) + \sum_{i=1}^{j} f_i
 $$
 
 where:
-- $n$ is the number of links in the mechanism.
+- $m$ is the degrees of freedom of one free body: $m = 3$ in a plane, $m = 6$ in space.
+- $n$ is the number of links, counting the ground.
 - $j$ is the number of joints.
 - $f_i$ is the number of degrees of freedom of the $i$-th joint.
 
-### Simplified Version
+### Planar and spatial forms
 
-For planar mechanisms, where motion is constrained to a plane, the formula simplifies to:
+For planar mechanisms, where motion is constrained to a plane, $m = 3$:
 
 $$
 M = 3(n - 1 - j) + \sum_{i=1}^{j} f_i
 $$
 
-For spatial mechanisms, the formula is:
+For spatial mechanisms, $m = 6$:
 
 $$
 M = 6(n - 1 - j) + \sum_{i=1}^{j} f_i
