@@ -1,6 +1,6 @@
 ---
 title: Calculus for Robotics
-description: The mathematics of change. Calculus lets a robot reason about how its state evolves through time, how small changes in input ripple to outputs, and how to pick the best action from an infinite continuum of options.
+description: "Slopes and sums as a robot uses them, taught at three depths: speed as the slope of position, smooth moves and the Jacobian, and the simulation errors, equations of motion and optimisation behind real controllers."
 tags:
   - mathematics
   - calculus
@@ -8,229 +8,328 @@ tags:
   - optimization
   - dynamics
 type: concept
-level: intermediate
+level: beginner
+depths:
+  - beginner
+  - intermediate
+  - advanced
 subfield:
   - mathematics
-status: reviewed
+status: draft
 author: Jordan_Smith
 date: 2025-05-02
-last_reviewed: 2026-04-25
 related:
-  - "[[Optimization]]"
-  - "[[Jacobian_Matrix]]"
-  - "[[Manipulator_Dynamics]]"
   - "[[Linear_Algebra_for_Robotics]]"
+  - "[[Torque_and_Force_Calculations]]"
+  - "[[Jacobian_Matrix]]"
+  - "[[Optimization]]"
+  - "[[Trajectory_Planning]]"
+key_takeaways:
+  - "A derivative is a slope: how fast one thing changes when another does. An integral is a running total."
+  - "The Jacobian is a table of slopes, one column per joint."
+  - "How you step through time in a simulation matters as much as the equations you simulate."
+sources:
+  - "Lynch, K. M. and Park, F. C. (2017). Modern Robotics: Mechanics, Planning, and Control. http://modernrobotics.org"
+  - "Tedrake, R. (2026). Underactuated Robotics: Algorithms for Walking, Running, Swimming, Flying, and Manipulation. https://underactuated.csail.mit.edu/"
 ---
 
 # Calculus for Robotics
 
-**Calculus** is the mathematics of *change*. Where linear algebra describes static structure — a vector, a rotation, a coordinate frame — calculus describes how those structures evolve: velocities, accelerations, sensitivities, and rates. It is the language in which a robot's dynamics are written and the optimization problems it solves are posed.
+**The question:** how does a robot know how fast it is moving, where it will be next, and which small change will help?
 
-> **Etymology.** *Calculus* is Latin for a small pebble — ancient Romans used pebbles to count and compute. The word generalized to any systematic method of calculation, and Newton and Leibniz (independently, ca. 1670) attached it to their new theory of differentials and integrals, which was a *calculus* — a method — for reasoning about quantities that change continuously.
-
----
-
-## Why calculus owns robotics dynamics
-
-A robot exists in continuous time. Its state — joint positions, velocities, and accelerations — satisfies differential equations derived from Newton's second law. Even when you ultimately run everything on a discrete digital computer at 1 kHz, the underlying model is continuous, and every competent controller, estimator, and planner is derived from a continuous-time analysis and then discretized.
-
-The three core questions calculus lets a robot ask:
-
-1. **How is the state changing right now?** (differentiation — velocity, acceleration, Jacobian)
-2. **Where will the state be after time $\Delta t$?** (integration — forward simulation, dead reckoning)
-3. **What input makes some cost as small as possible?** (optimization — trajectory optimization, MPC, gradient descent)
-
----
-
-## Differentiation
-
-The **derivative** of $f : \mathbb{R} \to \mathbb{R}$ at a point is the instantaneous rate of change:
-
-$$
-f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
-$$
-
-For multivariable $f : \mathbb{R}^n \to \mathbb{R}^m$, the generalization is the **Jacobian matrix** of partial derivatives:
-
-$$
-J(\mathbf{x}) = \frac{\partial f}{\partial \mathbf{x}} = \begin{bmatrix}
-\frac{\partial f_1}{\partial x_1} & \cdots & \frac{\partial f_1}{\partial x_n} \\
-\vdots & \ddots & \vdots \\
-\frac{\partial f_m}{\partial x_1} & \cdots & \frac{\partial f_m}{\partial x_n}
-\end{bmatrix} \in \mathbb{R}^{m \times n}
-$$
-
-This single object threads through the entire robotics stack.
-
-### Where the Jacobian shows up
-
-| Context | Jacobian of | Interpretation |
+| Depth | You will be able to | You need |
 |---|---|---|
-| Manipulator kinematics | end-effector pose w.r.t. joints | Maps $\dot{\mathbf{q}}$ to end-effector twist $\mathbf{v}$ |
-| Dynamics linearization | $f(\mathbf{x}, \mathbf{u})$ around $(\mathbf{x}^*, \mathbf{u}^*)$ | Local state-space matrices $A$ and $B$ |
-| [[Extended_Kalman_Filter]] | nonlinear dynamics/measurement | Propagation of covariance |
-| Gradient descent | loss w.r.t. parameters | Direction of steepest descent |
-| Backpropagation | network output w.r.t. weights | Chain-ruled through the graph |
+| [Beginner](#beginner-feel-it) | Read speed from a position graph, and distance from a speed graph | Dividing and multiplying |
+| [Intermediate](#intermediate-use-it) | Design a smooth joint move, and build a Jacobian by taking slopes | Algebra, sine and cosine |
+| [Advanced](#advanced-derive-it) | Explain why simulations blow up, derive an equation of motion, and reach a target by following slopes | The intermediate section, matrices |
 
-**Chain rule** is the single most important theorem in applied calculus. For $f = g \circ h$:
+Stop at any depth. Each one is complete by itself.
 
-$$
-\frac{\partial f}{\partial \mathbf{x}} = \frac{\partial g}{\partial \mathbf{h}} \frac{\partial h}{\partial \mathbf{x}}
-$$
-
-Every deep learning framework (PyTorch, JAX, TensorFlow) is fundamentally a well-engineered chain-rule machine.
-
-### Second derivatives and the Hessian
-
-For $f : \mathbb{R}^n \to \mathbb{R}$ the **Hessian** is the matrix of second partials:
-
-$$
-H_{ij} = \frac{\partial^2 f}{\partial x_i \, \partial x_j}
-$$
-
-The Hessian captures local curvature. At a minimum of $f$, the gradient is zero and the Hessian is positive semi-definite. Newton's method for optimization uses the Hessian directly; quasi-Newton methods (BFGS, L-BFGS) build cheap approximations.
+> **Etymology.** *Calculus* is Latin for "small pebble", the kind Romans used for counting, and a diminutive of *calx*, "limestone". Doctors still call a kidney stone a *calculus*. The name fits: calculus cuts change into tiny pieces and counts them up. *Derivative* is from Latin *derivare*, "to draw off a stream" (*rivus*, "brook"): the speed is drawn off from the position. *Integral* is from *integer*, "whole": the pieces made whole again.
 
 ---
 
-## Integration
+## Beginner: feel it
 
-The **integral** is the inverse of the derivative. Geometrically, $\int_a^b f(x)\,dx$ is the signed area under the curve; physically, it accumulates an instantaneous rate into a total quantity.
+### Speed is a slope
 
-### Numerical integration for robots
+**Try this.** Slide your hand across a table: start slowly, go fast in the middle, stop gently. Now imagine a graph of where your hand was at each moment.
 
-Almost no robotics problem has a closed-form integral. Numerical schemes trade accuracy against cost:
+![Animation: a dot follows a position curve while its tangent line tilts. Below, another dot traces the speed](slope_is_speed.svg)
 
-| Method | Order | Use case |
+Where the top curve is **steep**, your hand is fast. Where it is **flat**, your hand is still. The bottom graph is nothing but the steepness of the top one.
+
+**With numbers.** The hand is at 0.20 m, and a fifth of a second later it is at 0.26 m:
+
+$$
+\text{speed} = \frac{\text{change in position}}{\text{change in time}} = \frac{0.26 - 0.20}{0.2} = 0.3 \text{ m/s}
+$$
+
+That is the *average* over a fifth of a second. Take a shorter and shorter time, and you get the speed at one instant. That is a **derivative**.
+
+### Distance is an area
+
+Now run it backwards. You know the speed at every moment. How far did you go?
+
+At a steady speed, distance is speed times time, which is the area of a rectangle. If the speed changes, cut the time into thin slices, treat each one as steady, and add up the rectangles.
+
+![Speed against time filled with 5 wide bars, then with 20 narrow bars that nearly fit](area_is_distance.svg)
+
+Thinner slices fit better. Slice finely enough and the total is exact. That is an **integral**.
+
+**Slopes and sums undo each other.** Position to speed is a slope. Speed back to position is a sum.
+
+### Why robots care: drift
+
+A phone or drone can feel acceleration, and add it up to get speed, then add again to get position. But a sensor is never perfect, and the sum adds up the mistakes too.
+
+![A tiny constant sensor error becomes an 18 metre position error after one minute](drift_from_a_small_error.svg)
+
+The error here is about one thousandth of gravity. After a minute the robot is wrong about its position by 18 metres. That is why robots also look around, with cameras or satellites, to correct themselves.
+
+**Check yourself**
+
+1. A position graph is flat, then climbs in a straight line. What was the robot doing?
+2. A wheel robot drives at 0.5 m/s for 4 s, then at 0.2 m/s for 5 s. How far does it go?
+3. In the drift picture, the error at 30 s is 4.5 m. Why is it 18 m at 60 s, and not 9 m?
+
+> [!success]- Answers
+> 1. Standing still, then moving at a steady speed.
+> 2. 0.5 × 4 + 0.2 × 5 = 3 m. You just added two rectangles.
+> 3. The error in *speed* keeps growing as well, so the position error grows faster and faster. Twice the time gives four times the error.
+
+**Stop here** if you wanted the picture. **Go on** if you want to design a motion.
+
+---
+
+## Intermediate: use it
+
+### The rules you need
+
+| Function | Its derivative | Where a robot meets it |
 |---|---|---|
-| Forward Euler | 1 | Fast prototyping; unstable for stiff systems |
-| Midpoint / RK2 | 2 | Good balance for most on-board control loops |
-| Runge-Kutta 4 | 4 | Standard for offline simulation |
-| Adams-Bashforth | multi-step | Long trajectories with smooth dynamics |
-| Symplectic integrators | varies | Rigid-body mechanics — conserve energy |
+| $t^n$ | $n\,t^{n-1}$ | Smooth moves built from powers of time |
+| $\sin q$ | $\cos q$ | Where a turning link puts the hand |
+| $\cos q$ | $-\sin q$ | The same |
+| $f(g(t))$ | $f'(g)\,g'(t)$ | The **chain rule**: joints depend on time, the hand depends on joints |
 
-For a dynamics $\dot{\mathbf{x}} = f(\mathbf{x}, \mathbf{u})$:
+A dot means "derivative with respect to time": $\dot q$ is joint speed and $\ddot q$ is joint acceleration.
 
-$$
-\mathbf{x}_{k+1} = \mathbf{x}_k + \Delta t \cdot f(\mathbf{x}_k, \mathbf{u}_k) \quad \text{(forward Euler)}
-$$
+### Design a smooth move
 
-At 1 kHz control rates ($\Delta t = 1\,\text{ms}$) forward Euler is often fine; at lower rates you typically want RK4. Physics simulators like MuJoCo use specialized implicit integrators to stay stable at larger time steps.
-
----
-
-## Ordinary differential equations (ODEs)
-
-The manipulator equation is the defining ODE of robot dynamics:
+A joint must turn 90° ($\Delta = 1.571$ rad) in $T = 2$ s, starting and stopping at rest. A cubic does it:
 
 $$
-M(\mathbf{q}) \ddot{\mathbf{q}} + C(\mathbf{q}, \dot{\mathbf{q}}) \dot{\mathbf{q}} + \mathbf{g}(\mathbf{q}) = \boldsymbol{\tau}
+q(t) = \Delta\,(3s^2 - 2s^3), \qquad s = \frac{t}{T}
 $$
 
-where $M$ is the inertia matrix, $C$ captures Coriolis/centrifugal effects, $\mathbf{g}$ is gravity, and $\boldsymbol{\tau}$ is the applied joint torque. This is a second-order nonlinear ODE — second order in $\mathbf{q}$, nonlinear because $M$, $C$, and $\mathbf{g}$ depend on $\mathbf{q}$.
-
-**Forward dynamics** solves for $\ddot{\mathbf{q}}$ given $\boldsymbol{\tau}$ — used in simulation. **Inverse dynamics** solves for $\boldsymbol{\tau}$ given a desired $\ddot{\mathbf{q}}$ — used in computed-torque and feedforward control. Inverse dynamics is computationally cheaper (no matrix inverse) and enables the Recursive Newton-Euler Algorithm (RNEA) running in $O(n)$ on an $n$-joint chain.
-
-### State-space form
-
-A controller usually lives in first-order form. Let $\mathbf{x} = [\mathbf{q}^T, \dot{\mathbf{q}}^T]^T$:
+Take the slope once for speed, and again for acceleration:
 
 $$
-\dot{\mathbf{x}} = \begin{bmatrix} \dot{\mathbf{q}} \\ M^{-1}(\boldsymbol{\tau} - C\dot{\mathbf{q}} - \mathbf{g}) \end{bmatrix} = f(\mathbf{x}, \boldsymbol{\tau})
+\dot q = \frac{6\Delta}{T}\,s(1 - s), \qquad \ddot q = \frac{6\Delta}{T^2}\,(1 - 2s)
 $$
 
-Linearize around $(\mathbf{x}^*, \boldsymbol{\tau}^*)$ and you get:
+![Angle, speed and acceleration of the move, each curve the slope of the one above](smooth_move.svg)
+
+Read the limits off the graph. The top speed is $1.5\,\Delta/T = 1.18$ rad/s, halfway through. The highest acceleration is $6\Delta/T^2 = 2.36$ rad/s², at both ends. If the motor can't deliver those, make $T$ longer.
+
+### The Jacobian is a table of slopes
+
+For the two-link arm in [[Linear_Algebra_for_Robotics|Linear Algebra]] and [[Torque_and_Force_Calculations|Torque]], the hand is at
 
 $$
-\delta \dot{\mathbf{x}} = A \, \delta \mathbf{x} + B \, \delta \boldsymbol{\tau}
+x = L_1 \cos q_1 + L_2 \cos(q_1 + q_2), \qquad y = L_1 \sin q_1 + L_2 \sin(q_1 + q_2)
 $$
 
-which is the setup for LQR, pole-placement, and eigenvalue stability analysis.
-
----
-
-## Calculus of variations and optimal control
-
-Trajectory optimization asks: among all admissible trajectories $\mathbf{x}(t)$, find the one minimizing a cost functional. The canonical form:
+A **partial derivative** asks how much the hand moves if you turn *one* joint a little and freeze the other. Do that for each joint, and stack the answers as columns:
 
 $$
-\min_{\mathbf{x}(t), \mathbf{u}(t)} \quad \phi(\mathbf{x}(t_f)) + \int_{t_0}^{t_f} L(\mathbf{x}(t), \mathbf{u}(t), t)\,dt
+J = \begin{bmatrix} \dfrac{\partial x}{\partial q_1} & \dfrac{\partial x}{\partial q_2} \\[2ex] \dfrac{\partial y}{\partial q_1} & \dfrac{\partial y}{\partial q_2} \end{bmatrix}
+= \begin{bmatrix} -L_1 \sin q_1 - L_2 \sin(q_1 + q_2) & -L_2 \sin(q_1 + q_2) \\ L_1 \cos q_1 + L_2 \cos(q_1 + q_2) & L_2 \cos(q_1 + q_2) \end{bmatrix}
 $$
 
-subject to $\dot{\mathbf{x}} = f(\mathbf{x}, \mathbf{u})$ and path constraints $\mathbf{g}(\mathbf{x}, \mathbf{u}) \leq \mathbf{0}$.
+![The arm with its forearm up. Each joint, turned alone, pushes the hand along one arrow](jacobian_columns.svg)
 
-Pontryagin's Minimum Principle gives necessary conditions via a Hamiltonian and costate equations. In practice, for robotics, the problem is **transcribed** into a finite-dimensional nonlinear program (direct collocation, multiple shooting, direct transcription) and solved with solvers like IPOPT or SNOPT.
+Each column is an arrow you can see. A joint can only swing the hand at right angles to the line from that joint to the hand.
 
-- **Model Predictive Control (MPC)** solves a short-horizon version of this problem at each time step, applies the first control, and re-plans.
-- **iLQR / DDP** are specialized methods that exploit the dynamics structure for fast local optimization.
+The chain rule puts the two together. The hand's velocity is $\dot{\mathbf{x}} = J\,\dot{\mathbf{q}}$: slopes with respect to the joints, times the joints' own speeds.
 
----
-
-## Gradient-based optimization
-
-For a smooth cost $J : \mathbb{R}^n \to \mathbb{R}$:
-
-$$
-\mathbf{x}_{k+1} = \mathbf{x}_k - \alpha \nabla J(\mathbf{x}_k)
-$$
-
-This simple update, plus its countless variants (momentum, Adam, RMSProp), trains every neural network on Earth. The robotics applications:
-
-- **Policy gradient RL:** $\nabla_\theta \mathbb{E}[\text{return}]$ under a stochastic policy $\pi_\theta$
-- **Inverse kinematics:** minimize $\lVert f(\mathbf{q}) - \mathbf{x}_{\text{desired}} \rVert^2$ over $\mathbf{q}$
-- **Bundle adjustment / pose-graph SLAM:** Gauss-Newton on reprojection error
-- **Trajectory smoothing:** CHOMP, TrajOpt, GPMP
-
-**Newton's method** uses second-order information:
-
-$$
-\mathbf{x}_{k+1} = \mathbf{x}_k - H^{-1} \nabla J
-$$
-
-Fast local convergence (quadratic) but expensive to form and invert the Hessian; Gauss-Newton and Levenberg-Marquardt approximate it cheaply for least-squares costs.
-
----
-
-## Stability: the calculus of Lyapunov
-
-**Lyapunov's direct method** is calculus turned toward proving that a dynamical system settles down to equilibrium. Given $\dot{\mathbf{x}} = f(\mathbf{x})$ with equilibrium at the origin, find a positive-definite function $V(\mathbf{x})$ (a "Lyapunov function" — think of an energy) whose derivative along trajectories,
-
-$$
-\dot{V}(\mathbf{x}) = \nabla V(\mathbf{x}) \cdot f(\mathbf{x}),
-$$
-
-is negative definite. Then the origin is asymptotically stable.
-
-This one idea anchors:
-
-- Stability proofs for PID controllers
-- Convergence arguments for model-reference adaptive control
-- Control-Lyapunov functions for constructive controller design
-- Barrier functions for safety-critical control
-
----
-
-## Calculus in perception and learning
-
-- **Image gradients** detect edges (Sobel, Scharr, Canny)
-- **Optical flow** estimates pixel velocities via the brightness constancy constraint $\frac{\partial I}{\partial t} + \nabla I \cdot \mathbf{v} = 0$
-- **Backpropagation** propagates loss gradients through millions of parameters via reverse-mode automatic differentiation
-- **Diffusion models** for robot policy learning are built on stochastic differential equations
-
----
-
-## Recommended references
-
-- James Stewart, *Calculus* — the canonical undergraduate text
-- Michael Spivak, *Calculus on Manifolds* — rigorous multivariable; essential for SE(3)
-- Jorge Nocedal & Stephen Wright, *Numerical Optimization* — the standard reference
-- Russ Tedrake, *Underactuated Robotics* (MIT online) — calculus of variations for real robots
-
----
-
-## Dataview Plugin Features
-
-### List of related concepts
-
-```dataview
-LIST FROM #mathematics OR #calculus WHERE contains(file.outlinks, [[Calculus_for_Robotics]])
+```mermaid
+flowchart LR
+    T["time t"] -->|"joint speed"| Q["joint angles q"]
+    Q -->|"Jacobian J"| X["hand position x"]
+    T -.->|"hand velocity = J × joint speed"| X
 ```
+
+**Check yourself**
+
+1. The motor's top speed is 1 rad/s. What is the shortest time for the 90° cubic move?
+2. With the forearm up ($q_1 = 0$, $q_2 = 90°$, links 0.4 m and 0.3 m), work out $J$ and compare it with the arrows in the figure.
+3. Look at the acceleration graph at $t = 0$. The arm was at rest just before. What does it feel?
+
+> [!success]- Answers
+> 1. The top speed is $1.5\Delta/T$, so $T = 1.5 \times 1.571 / 1 = 2.36$ s.
+> 2. $J = \begin{bmatrix} -0.3 & -0.3 \\ 0.4 & 0 \end{bmatrix}$. Its columns are the two arrows.
+> 3. A sudden jump from 0 to 2.36 rad/s², which it feels as a jerk. A fifth-order polynomial (a *quintic*) can start and end with zero acceleration too.
+
+**Stop here** if you can now plan a move and build a Jacobian. **Go on** if you want to simulate and optimise.
+
+---
+
+## Advanced: derive it
+
+### Slopes on a computer
+
+A computer cannot take a limit, so it uses a small step $h$. Taylor's theorem says what that costs:
+
+$$
+f(x + h) = f(x) + h f'(x) + \tfrac{h^2}{2} f''(x) + \tfrac{h^3}{6} f'''(x) + \dots
+$$
+
+- **Forward difference:** $\dfrac{f(x+h) - f(x)}{h} = f'(x) + O(h)$
+- **Central difference:** $\dfrac{f(x+h) - f(x-h)}{2h} = f'(x) + O(h^2)$, because the $f''$ terms cancel
+
+![Error of forward and central differences against step size. Both improve, then get worse as rounding takes over](step_size_error.svg)
+
+Smaller is not always better. Subtracting two nearly equal numbers loses digits, and dividing by a tiny $h$ magnifies the loss. Good steps are near $10^{-8}$ for forward and $10^{-5}$ for central differences, when values are close to 1 in size. Automatic differentiation, as in JAX or PyTorch, applies the chain rule exactly and avoids the choice.
+
+### Stepping through time
+
+A simulator repeats "new state = old state + slope × step". The order of the updates decides whether it stays honest. Take a mass on a spring, scaled so that $\dot x = v$ and $\dot v = -x$, with energy proportional to $E = x^2 + v^2$.
+
+**Explicit Euler** uses the old values for both updates:
+
+$$
+E_{k+1} = (x + hv)^2 + (v - hx)^2 = (1 + h^2)(x^2 + v^2) = (1 + h^2)\,E_k
+$$
+
+The cross terms cancel, and energy grows by the same factor *every step*, for *any* step size. **Semi-implicit Euler** updates $v$ first and uses the new $v$ to update $x$. It costs the same, and the energy only wobbles around the true value.
+
+![Energy over five swings. Explicit Euler ends with almost five times too much](energy_of_integrators.svg)
+
+That is why physics engines for robots build on semi-implicit or implicit methods rather than explicit Euler.
+
+### An equation of motion
+
+Let one link turn about a joint, with inertia $I$ about that joint, mass $m$, and centre of mass at distance $l$. Measure $q$ from level. The Lagrangian is kinetic minus potential energy:
+
+$$
+\mathcal{L} = \tfrac{1}{2} I \dot q^2 - m g l \sin q
+$$
+
+The Euler-Lagrange equation then needs only derivatives:
+
+$$
+\frac{d}{dt}\frac{\partial \mathcal{L}}{\partial \dot q} - \frac{\partial \mathcal{L}}{\partial q} = \tau
+\quad\Longrightarrow\quad I \ddot q + m g l \cos q = \tau
+$$
+
+The second term is the holding torque from [[Torque_and_Force_Calculations|the torque note]]: largest when the arm is level, zero when it is vertical. Two links work the same way, with more algebra.
+
+### Reaching by following slopes
+
+Which joint angles put the hand at $\mathbf{x}^*$? Minimise the squared miss:
+
+$$
+C(\mathbf{q}) = \tfrac{1}{2} \lVert \mathbf{x}(\mathbf{q}) - \mathbf{x}^* \rVert^2, \qquad \nabla C = J^T(\mathbf{x} - \mathbf{x}^*)
+$$
+
+The gradient is the chain rule again, and it is what trains a neural network. **Gradient descent** steps along $-\nabla C$. **Gauss-Newton** replaces the hand's path by its straight-line approximation and solves $J\,\Delta\mathbf{q} = \mathbf{x}^* - \mathbf{x}$ at each step.
+
+![Attempts at reaching a target, with the distance left after each step](reaching_by_slopes.svg)
+
+Near the answer, the number of correct digits roughly doubles with each step. Far from it, or near a [[Singularities|singularity]], a full step can overshoot wildly. Real solvers shorten or damp it.
+
+### Verify it
+
+Install with `pip install numpy`.
+
+```python
+import numpy as np
+
+L1, L2 = 0.4, 0.3
+def hand(q):
+    return np.array([L1*np.cos(q[0]) + L2*np.cos(q[0]+q[1]), L1*np.sin(q[0]) + L2*np.sin(q[0]+q[1])])
+def jacobian(q):
+    s1, c1, s12, c12 = np.sin(q[0]), np.cos(q[0]), np.sin(q[0]+q[1]), np.cos(q[0]+q[1])
+    return np.array([[-L1*s1 - L2*s12, -L2*s12], [L1*c1 + L2*c12, L2*c12]])
+
+# 1. The Jacobian by hand against central differences, at 1,000 random poses
+def numeric(q, h=1e-5):
+    return np.column_stack([(hand(q + h*e) - hand(q - h*e)) / (2*h) for e in np.eye(2)])
+rng = np.random.default_rng(0)
+print("Jacobian agrees   ", all(np.allclose(jacobian(q), numeric(q), atol=1e-9) for q in rng.uniform(-3, 3, (1000, 2))))
+
+# 2. The smooth move: numerical peaks of speed and acceleration
+t = np.linspace(0, 2, 2001); s = t / 2; q = np.pi/2 * (3*s**2 - 2*s**3)
+speed = np.gradient(q, t, edge_order=2); acc = np.gradient(speed, t, edge_order=2)
+print("peaks             ", speed.max().round(2), "rad/s,", acc.max().round(2), "rad/s^2")
+
+# 3. Energy after five swings of a spring
+def energy(step, h=0.05):
+    x, v = 1.0, 0.0
+    for _ in range(round(10*np.pi / h)):
+        x, v = step(x, v, h)
+    return x*x + v*v
+print("explicit Euler    ", round(energy(lambda x, v, h: (x + h*v, v - h*x)), 2))
+print("semi-implicit     ", round(energy(lambda x, v, h: (x + h*(v - h*x), v - h*x)), 2))
+
+# 4. Reach a target with Gauss-Newton
+q, goal = np.array([0.1, 1.2]), np.array([0.2, 0.5])
+for k in range(5):
+    print(f"step {k}: miss = {1000*np.linalg.norm(goal - hand(q)):.3f} mm")
+    q = q + np.linalg.solve(jacobian(q), goal - hand(q))
+```
+
+Expected output:
+
+```
+Jacobian agrees    True
+peaks              1.18 rad/s, 2.35 rad/s^2
+explicit Euler     4.8
+semi-implicit      1.0
+step 0: miss = 326.595 mm
+step 1: miss = 128.605 mm
+step 2: miss = 13.120 mm
+step 3: miss = 0.285 mm
+step 4: miss = 0.000 mm
+```
+
+The peak acceleration prints as 2.35, not the exact 2.36. That is the step-size error from the start of this section, showing up in practice.
+
+### Where it breaks
+
+- **Noise.** A slope magnifies jitter. An encoder with 0.001 rad steps, read every millisecond, reports speed in jumps of 1 rad/s. Filter it, or estimate speed with a [[Kalman_Filter]].
+- **Contact.** When a foot hits the floor, velocity jumps and has no derivative at that instant. Simulators need special contact models.
+- **Wrap-around.** An angle that passes from 359° to 0° has not moved at −359° per step. Take the shortest difference first.
+- **Local answers.** Following slopes downhill finds *a* valley, not always the deepest one.
+
+### Where calculus goes next
+
+| Idea | In one line | Note |
+|---|---|---|
+| Linearisation | Replace curved dynamics by their slopes at one point: $\delta\dot{\mathbf{x}} = A\,\delta\mathbf{x} + B\,\delta\mathbf{u}$ | [[State_Space_Representation]] |
+| Lyapunov stability | If an energy-like function always decreases, the system settles | [[Stability]] |
+| Optimal control | Minimise a cost over a whole motion, not one point | [[Optimal_Control]] |
+| Calculus on rotations | Slopes where adding does not make sense | [[Lie_Groups]] |
+
+**Check yourself**
+
+1. In the spring example, how much does explicit Euler inflate the energy after five swings if you halve the step to $h = 0.025$?
+2. Why does the central difference beat the forward one, even though both use two samples?
+3. Where does $\nabla C = J^T(\mathbf{x} - \mathbf{x}^*)$ point if the arm is straight and the target lies directly beyond the hand?
+
+> [!success]- Answers
+> 1. Energy grows by $(1 + h^2)^{10\pi/h} \approx e^{10\pi h}$. For $h = 0.05$ that is about 4.8. For $h = 0.025$ it is about 2.2. Halving the step takes the square root of the growth, but does not stop it.
+> 2. Its samples sit evenly on both sides of the point, so the $f''$ errors are equal and opposite, and cancel.
+> 3. Nowhere: it is zero. The miss lies along the lost direction, where $J^T$ gives nothing. The method is stuck even though it has not arrived.
+
+---
+
+## Where to go next
+
+- **Backward:** [[Linear_Algebra_for_Robotics|Linear Algebra]] uses the same arm.
+- **Sideways:** [[Probability_and_Statistics_for_Robotics]], [[Optimization_for_Robotics]]
+- **Forward:** [[Jacobian_Matrix]], [[Trajectory_Planning]], [[Dynamics]]
+
+**Books:** James Stewart, *Calculus*. Michael Spivak, *Calculus on Manifolds*. Jorge Nocedal and Stephen Wright, *Numerical Optimization*. Russ Tedrake, *Underactuated Robotics* (free online).

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Turn left then walk three steps ends three steps up. Walk three steps then turn left ends three steps right.">
+<defs><marker id="ac2410c" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" viewBox="0 0 8 8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#c2410c"/></marker></defs>
+<rect width="660" height="260" fill="#fff"/>
+<text x="40" y="30" text-anchor="start" font-size="20" font-weight="bold" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">Turn left, then walk</text><text x="40" y="30" text-anchor="start" font-size="20" font-weight="bold" fill="#0f172a">Turn left, then walk</text>
+<line x1="80" y1="45" x2="80" y2="225" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="80" y1="225" x2="260" y2="225" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="125" y1="45" x2="125" y2="225" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="80" y1="180" x2="260" y2="180" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="170" y1="45" x2="170" y2="225" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="80" y1="135" x2="260" y2="135" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="215" y1="45" x2="215" y2="225" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="80" y1="90" x2="260" y2="90" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="260" y1="45" x2="260" y2="225" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="80" y1="45" x2="260" y2="45" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="80" y1="225" x2="80" y2="90" stroke="#1d4ed8" stroke-width="4" stroke-dasharray="8 6"/>
+<circle cx="80" cy="225" r="6" fill="#475569" stroke="#475569" stroke-width="3"/>
+<circle cx="80" cy="90" r="7" fill="#c2410c" stroke="#c2410c" stroke-width="3"/>
+<line x1="80" y1="90" x2="80" y2="50" stroke="#c2410c" stroke-width="4" marker-end="url(#ac2410c)"/>
+<text x="94" y="96" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">you</text><text x="94" y="96" text-anchor="start" font-size="20" fill="#c2410c">you</text>
+<text x="90" y="247" text-anchor="start" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">start</text><text x="90" y="247" text-anchor="start" font-size="18" fill="#475569">start</text>
+<text x="370" y="30" text-anchor="start" font-size="20" font-weight="bold" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">Walk, then turn left</text><text x="370" y="30" text-anchor="start" font-size="20" font-weight="bold" fill="#0f172a">Walk, then turn left</text>
+<line x1="410" y1="45" x2="410" y2="225" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="410" y1="225" x2="590" y2="225" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="455" y1="45" x2="455" y2="225" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="410" y1="180" x2="590" y2="180" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="500" y1="45" x2="500" y2="225" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="410" y1="135" x2="590" y2="135" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="545" y1="45" x2="545" y2="225" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="410" y1="90" x2="590" y2="90" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="590" y1="45" x2="590" y2="225" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="410" y1="45" x2="590" y2="45" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="410" y1="225" x2="545" y2="225" stroke="#1d4ed8" stroke-width="4" stroke-dasharray="8 6"/>
+<circle cx="410" cy="225" r="6" fill="#475569" stroke="#475569" stroke-width="3"/>
+<circle cx="545" cy="225" r="7" fill="#c2410c" stroke="#c2410c" stroke-width="3"/>
+<line x1="545" y1="225" x2="545" y2="185" stroke="#c2410c" stroke-width="4" marker-end="url(#ac2410c)"/>
+<text x="559" y="213" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">you</text><text x="559" y="213" text-anchor="start" font-size="20" fill="#c2410c">you</text>
+<text x="420" y="247" text-anchor="start" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">start</text><text x="420" y="247" text-anchor="start" font-size="18" fill="#475569">start</text>
+</svg>

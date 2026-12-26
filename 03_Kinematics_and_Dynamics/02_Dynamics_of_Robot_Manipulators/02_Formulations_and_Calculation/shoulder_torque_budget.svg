@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 210" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Shoulder torque for the two-link arm. Holding still takes 9.3 for the arm and 10.3 for the payload. Lifting at 4 radians per second squared adds 4.6.">
+<defs></defs>
+<rect width="700" height="210" fill="#fff"/>
+<text x="96" y="86" text-anchor="end" font-size="20" font-weight="bold" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">hold still</text><text x="96" y="86" text-anchor="end" font-size="20" font-weight="bold" fill="#0f172a">hold still</text>
+<rect x="110" y="60" width="177.1" height="40" rx="0" fill="#1e3a8a" stroke="none" stroke-width="1.5"/>
+<text x="198.5" y="86" fill="#fff" text-anchor="middle" font-size="15">arm 9.3</text>
+<rect x="287.1" y="60" width="195.7" height="40" rx="0" fill="#0f766e" stroke="none" stroke-width="1.5"/>
+<text x="384.9" y="86" fill="#fff" text-anchor="middle" font-size="15">payload 10.3</text>
+<text x="490.8" y="86" text-anchor="start" font-size="20" font-weight="bold" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">19.6 N·m</text><text x="490.8" y="86" text-anchor="start" font-size="20" font-weight="bold" fill="#0f172a">19.6 N·m</text>
+<text x="96" y="156" text-anchor="end" font-size="20" font-weight="bold" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">lift</text><text x="96" y="156" text-anchor="end" font-size="20" font-weight="bold" fill="#0f172a">lift</text>
+<rect x="110" y="130" width="177.1" height="40" rx="0" fill="#1e3a8a" stroke="none" stroke-width="1.5"/>
+<text x="198.5" y="156" fill="#fff" text-anchor="middle" font-size="15">arm 9.3</text>
+<rect x="287.1" y="130" width="195.7" height="40" rx="0" fill="#0f766e" stroke="none" stroke-width="1.5"/>
+<text x="384.9" y="156" fill="#fff" text-anchor="middle" font-size="15">payload 10.3</text>
+<rect x="482.8" y="130" width="87.6" height="40" rx="0" fill="#c2410c" stroke="none" stroke-width="1.5"/>
+<text x="526.6" y="156" fill="#fff" text-anchor="middle" font-size="15">+4.6</text>
+<text x="578.4" y="156" text-anchor="start" font-size="20" font-weight="bold" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">24.2 N·m</text><text x="578.4" y="156" text-anchor="start" font-size="20" font-weight="bold" fill="#0f172a">24.2 N·m</text>
+<text x="110" y="34" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">Where the shoulder torque goes</text><text x="110" y="34" text-anchor="start" font-size="20" fill="#475569">Where the shoulder torque goes</text>
+<text x="110" y="198" text-anchor="start" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">+4.6 is the price of accelerating at 4 rad/s²</text><text x="110" y="198" text-anchor="start" font-size="19" fill="#c2410c">+4.6 is the price of accelerating at 4 rad/s²</text>
+</svg>

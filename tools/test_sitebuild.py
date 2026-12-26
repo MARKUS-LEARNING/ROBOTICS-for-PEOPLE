@@ -13,6 +13,16 @@ class Urls(unittest.TestCase):
         self.assertTrue(S.url("x/Grübler's_Formula.md").endswith("/x/Gr%C3%BCbler%27s_Formula"))
 
 
+class Stills(unittest.TestCase):
+    def test_animated_figures_offer_a_still_copy(self):
+        v = vault.Vault(); n = next(n for n in v.notes if n.name == 'Calculus_for_Robotics')
+        out = S.offer_stills('![Speed & slope](slope_is_speed.svg)\n\n![Bars](area_is_distance.svg)', v, n, 'https://x.org')
+        self.assertIn('prefers-reduced-motion: reduce', out)
+        self.assertIn('/02_Calculus/slope_is_speed.still.svg"', out)
+        self.assertIn('alt="Speed &amp; slope"', out)
+        self.assertIn('![Bars](area_is_distance.svg)', out)      # a figure that does not move is left alone
+
+
 class Dataview(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

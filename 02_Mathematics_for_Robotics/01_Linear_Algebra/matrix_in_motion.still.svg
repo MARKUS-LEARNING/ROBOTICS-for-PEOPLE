@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Animation: a square grid with a small house on it turns and grows as the matrix is applied, then returns. Lines stay straight and the origin stays still.">
+<style>.m{transform:matrix(1,-1.0000,1.0000,1,270,280);}</style><defs><marker id="a1d4ed8" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" viewBox="0 0 8 8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#1d4ed8"/></marker><marker id="ac2410c" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" viewBox="0 0 8 8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#c2410c"/></marker></defs>
+<rect width="560" height="330" fill="#fff"/>
+<g class="m">
+<path d="M0 0 L0 -138" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M46 0 L46 -138" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M92 0 L92 -138" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M138 0 L138 -138" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 0 L138 0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 -46 L138 -46" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 -92 L138 -92" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 -138 L138 -138" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M46 -46 L92 -46 L92 -78.2 L69 -101.2 L46 -78.2Z" fill="#dbeafe" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="0" y1="0" x2="46" y2="0" stroke="#1d4ed8" stroke-width="5" marker-end="url(#a1d4ed8)"/>
+<line x1="0" y1="0" x2="0" y2="-46" stroke="#c2410c" stroke-width="5" marker-end="url(#ac2410c)"/>
+</g>
+<circle cx="270" cy="280" r="5" fill="#0f172a" stroke="#0f172a" stroke-width="3"/>
+<text x="270" y="310" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">origin: never moves</text><text x="270" y="310" text-anchor="middle" font-size="18" fill="#475569">origin: never moves</text>
+<text x="20" y="32" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">Watch the two arrows. The whole grid follows them.</text><text x="20" y="32" text-anchor="start" font-size="20" fill="#0f172a">Watch the two arrows. The whole grid follows them.</text>
+</svg>

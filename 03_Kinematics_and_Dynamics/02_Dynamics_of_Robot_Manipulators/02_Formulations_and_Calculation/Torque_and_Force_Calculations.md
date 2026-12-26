@@ -47,11 +47,15 @@ Stop at any depth. Each one is complete by itself.
 
 > **Etymology.** *Torque* is from Latin *torquēre*, "to twist", also the root of *torsion*. The idea is older than the word: it is the law of the lever. In Arabic a balance is a *mīzān* (ميزان), from the root *w-z-n* (و ز ن), "to weigh", with the prefix *mi-* that marks a tool: "the thing you weigh with". Thābit ibn Qurra (died 901) proved the law of the lever in his book on the *qarasṭūn*, the steelyard, a balance with unequal arms. A robot arm holding a load is a steelyard whose counterweight is a motor.
 
+![A steelyard balance beside a robot arm. The motor's torque does the job of the counterweight](steelyard_and_arm.svg)
+
 ---
 
 ## Beginner: feel it
 
 **Try this.** Hold a full water bottle against your chest. Now hold it out at arm's length. The bottle weighs the same, but your shoulder works much harder.
+
+![The same 1 kg bottle held near and far. Three times the distance takes three times the effort](near_and_far.svg)
 
 What changed is the distance. A turning effort depends on two things:
 
@@ -70,6 +74,10 @@ $$
 - Twice the weight gives twice the torque.
 - Twice the reach also gives twice the torque.
 - A weight hanging straight below the joint gives zero torque, because its sideways distance is zero.
+
+Watch the third point happen. The arm is 0.5 m long and holds 1 kg:
+
+![Animation: an arm swings from hanging down to straight up while a dot traces the torque, highest when level](torque_as_the_arm_swings.svg)
 
 This is why robot arms fold up to carry heavy things, and why engineers put heavy motors near the base.
 
@@ -129,6 +137,11 @@ Here $s_1 = \sin q_1$, $c_{12} = \cos(q_1 + q_2)$, and so on.
 ### From joint to motor
 
 A gearbox with ratio $N$ and efficiency $\eta$ multiplies torque and divides speed:
+
+```mermaid
+flowchart LR
+    M["Motor: fast, weak<br/>0.49 N·m"] --> G["Gearbox 50 : 1<br/>80% efficient"] --> J["Shoulder joint: slow, strong<br/>19.6 N·m"]
+```
 
 $$
 \tau_{\text{motor}} = \frac{\tau_{\text{joint}}}{N \eta}
@@ -241,6 +254,8 @@ agrees with MuJoCo: True
 ```
 
 Lifting from the level pose at only 4 rad/s² raises the shoulder torque from 19.62 to 24.23 N·m, 23% more than holding still. Size motors for the motion, not just the pose.
+
+![Bars splitting the shoulder torque into arm, payload and acceleration, for holding and for lifting](shoulder_torque_budget.svg)
 
 ### Where it breaks
 

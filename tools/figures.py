@@ -1,0 +1,388 @@
+#!/usr/bin/env python3
+"""Draw the textbook's figures. Every curve is computed from the equation it shows.
+
+  python3 tools/figures.py            rewrite the figures
+  python3 tools/figures.py --check    fail if a committed figure differs from what this script draws
+
+Plain SVG, standard library only. Animated figures use CSS inside the SVG, so they play wherever images are shown. Each one
+also gets a still copy, NAME.still.svg. The website serves it to readers who ask their device for reduced motion
+(browsers ignore that setting inside an embedded SVG, so tools/sitebuild.py switches the file instead).
+"""
+from __future__ import annotations
+
+import math, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INK, GREY, GRID = '#0f172a', '#475569', '#cbd5e1'
+BLUE, RED, GREEN, SOFT = '#1d4ed8', '#c2410c', '#15803d', '#dbeafe'
+L1, L2 = 0.4, 0.3                                        # the two-link arm used throughout the notes
+LA = '02_Mathematics_for_Robotics/01_Linear_Algebra/'
+CA = '02_Mathematics_for_Robotics/02_Calculus/'
+TQ = '03_Kinematics_and_Dynamics/02_Dynamics_of_Robot_Manipulators/02_Formulations_and_Calculation/'
+
+
+def n(x) -> str:
+    s = f'{x:.1f}'
+    return '0' if s in ('0.0', '-0.0') else s.removesuffix('.0')
+
+
+class Fig:
+    def __init__(self, w, h, alt):
+        self.w, self.h, self.alt, self.o, self.css = w, h, alt, [], []
+
+    def add(self, s): self.o.append(s)
+
+    def line(self, x1, y1, x2, y2, c=GREY, w=2, dash='', arrow=False, both=False):
+        a = f' stroke-dasharray="{dash}"' if dash else ''
+        if arrow or both:
+            a += f' marker-end="url(#a{c[1:]})"'
+        if both:
+            a += f' marker-start="url(#a{c[1:]})"'
+        self.add(f'<line x1="{n(x1)}" y1="{n(y1)}" x2="{n(x2)}" y2="{n(y2)}" stroke="{c}" stroke-width="{w}"{a}/>')
+
+    def path(self, pts, c=BLUE, w=3, fill='none', close=False, dash='', extra=''):
+        d = 'M' + ' L'.join(f'{n(x)} {n(y)}' for x, y in pts) + ('Z' if close else '')
+        a = f' stroke-dasharray="{dash}"' if dash else ''
+        self.add(f'<path d="{d}" fill="{fill}" stroke="{c}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"{a}{extra}/>')
+
+    def dot(self, x, y, r=6, c=INK, fill=None, w=3, cls=''):
+        k = f' class="{cls}"' if cls else ''
+        self.add(f'<circle cx="{n(x)}" cy="{n(y)}" r="{r}" fill="{fill or c}" stroke="{c}" stroke-width="{w}"{k}/>')
+
+    def rect(self, x, y, w, h, c=SOFT, stroke='none', r=0):
+        self.add(f'<rect x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}" rx="{r}" fill="{c}" stroke="{stroke}" stroke-width="1.5"/>')
+
+    def text(self, x, y, s, c=INK, at='start', size=16, bold=False):
+        s = s.replace('&', '&amp;').replace('<', '&lt;'); size = round(size*1.25)      # readable at phone width
+        k = f'x="{n(x)}" y="{n(y)}" text-anchor="{at}" font-size="{size}"' + (' font-weight="bold"' if bold else '')
+        self.add(f'<text {k} fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">{s}</text><text {k} fill="{c}">{s}</text>')
+
+    def arm(self, x, y, q1, q2, S, c1='#1e3a8a', c2='#3b82f6', wall=False, w=14):
+        ex, ey = x + S*L1*math.cos(q1), y - S*L1*math.sin(q1)
+        hx, hy = ex + S*L2*math.cos(q1 + q2), ey - S*L2*math.sin(q1 + q2)
+        if wall:
+            self.rect(x - 34, y - 40, 20, 80, GRID)
+        for p, q, c, k in (((x, y), (ex, ey), c1, w), ((ex, ey), (hx, hy), c2, w - 3)):
+            self.add(f'<line x1="{n(p[0])}" y1="{n(p[1])}" x2="{n(q[0])}" y2="{n(q[1])}" stroke="{c}" stroke-width="{k}" stroke-linecap="round"/>')
+        for p in ((x, y), (ex, ey)):
+            self.dot(*p, r=w*0.62, fill='#fff')
+        return (ex, ey), (hx, hy)
+
+    def animate(self, name, frames, seconds, inner, still=0):
+        """Wrap `inner` in a group whose CSS transform steps through `frames`; `still` is the frame shown without motion."""
+        k = len(frames) - 1
+        self.css.append(f'@keyframes {name}{{' + ''.join(f'{100*i/k:.4g}%{{transform:{f}}}' for i, f in enumerate(frames)) + '}'
+                        f'.{name}{{transform:{frames[still]};animation:{name} {seconds}s linear infinite}}')
+        self.add(f'<g class="{name}">'); inner(); self.add('</g>')
+
+    def plot(self, x, y, w, h, xr, yr, xlabel='', ylabel='', xticks=(), yticks=()):
+        fx = lambda v: x + w*(v - xr[0])/(xr[1] - xr[0]); fy = lambda v: y + h - h*(v - yr[0])/(yr[1] - yr[0])
+        for v, s in xticks:
+            self.line(fx(v), y, fx(v), y + h, GRID, 1); self.text(fx(v), y + h + 22, s, GREY, 'middle', 14)
+        for v, s in yticks:
+            self.line(x, fy(v), x + w, fy(v), GRID, 1); self.text(x - 8, fy(v) + 5, s, GREY, 'end', 14)
+        self.line(x, y, x, y + h, GREY, 1.5); self.line(x, y + h, x + w, y + h, GREY, 1.5)
+        if xlabel: self.text(x + w, y + h + 44, xlabel, GREY, 'end', 14)
+        if ylabel: self.text(x, y - 10, ylabel, INK, 'start', 14)
+        return fx, fy
+
+    def svg(self, still=False) -> str:
+        body = '\n'.join(self.o); used = [c for c in (INK, GREY, BLUE, RED, GREEN) if f'#a{c[1:]})' in body]
+        marks = ''.join(f'<marker id="a{c[1:]}" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" viewBox="0 0 8 8" refX="7" refY="4" '
+                        f'orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="{c}"/></marker>' for c in used)
+        css = '<style>' + ''.join(self.css) + '</style>' if self.css else ''
+        if still:
+            css = re.sub(r'animation:[^}]*', '', re.sub(r'@keyframes \w+\{(?:[^{}]*\{[^{}]*\})*\}', '', css))
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" font-family="Helvetica, Arial, sans-serif" role="img" '
+                f'aria-label="{self.alt}">\n{css}<defs>{marks}</defs>\n<rect width="{self.w}" height="{self.h}" fill="#fff"/>\n{body}\n</svg>\n')
+
+
+# ------------------------------------------------------------------------------------------------------- linear algebra
+def grid_lines(f, m, c=GRID, cols=3, rows=2):
+    for i in range(cols + 1): f.path([m(i, 0), m(i, rows)], c, 1.5)
+    for j in range(rows + 1): f.path([m(0, j), m(cols, j)], c, 1.5)
+
+
+def matrix_moves():
+    f = Fig(660, 300, 'A square grid before and after a matrix. The right arrow lands at (1, 1), the up arrow at (-1, 1), and the point (2, 1) at (1, 3).')
+    for ox, A, labels, title, tx in ((70, (1, 0, 0, 1), ('right', 'up', '(2, 1)'), 'Before', 136), (470, (1, -1, 1, 1), ('(1, 1)', '(-1, 1)', '(1, 3)'), 'After', 400)):
+        m = lambda x, y: (ox + 44*(A[0]*x + A[1]*y), 250 - 44*(A[2]*x + A[3]*y))
+        grid_lines(f, m); o, r, u, r2, p = m(0, 0), m(1, 0), m(0, 1), m(2, 0), m(2, 1)
+        f.line(*o, *r2, BLUE, 2, '6 5'); f.line(*r2, *p, RED, 2, '6 5'); f.line(*o, *r, BLUE, 5, arrow=True); f.line(*o, *u, RED, 5, arrow=True); f.dot(*p)
+        f.text(tx, 40, title, at='middle'); f.text(p[0] + 12, p[1] - 10, labels[2])
+        f.text(r[0] + (-8 if ox == 70 else 14), r[1] + (26 if ox == 70 else 10), labels[0], BLUE, 'middle' if ox == 70 else 'start'); f.text(u[0] - 12, u[1] + 5, labels[1], RED, 'end')
+    f.line(262, 180, 350, 180, GREY, 3, arrow=True); f.text(304, 166, 'matrix', GREY, 'middle')
+    return f
+
+
+def matrix_animated():
+    f = Fig(560, 330, 'Animation: a square grid with a small house on it turns and grows as the matrix is applied, then returns. Lines stay straight and the origin stays still.')
+    S, ox, oy, N = 46, 270, 280, 60; frames = []
+    for i in range(N + 1):
+        t = i/N; u = min(1, max(0, 2.6*t - 0.3)) if t < .5 else min(1, max(0, 2.3 - 2.6*t)); u = u*u*(3 - 2*u)
+        # straight-line blend from the identity to [[1,-1],[1,1]]; the SVG y axis points down
+        frames.append(f'matrix(1,{-u:.4f},{u:.4f},1,{ox},{oy})')
+    m = lambda x, y: (S*x, -S*y)
+    def inner():
+        grid_lines(f, m, '#94a3b8', 3, 3); f.path([m(1, 1), m(2, 1), m(2, 1.7), m(1.5, 2.2), m(1, 1.7)], INK, 2.5, SOFT, True)
+        f.line(0, 0, *m(1, 0), BLUE, 5, arrow=True); f.line(0, 0, *m(0, 1), RED, 5, arrow=True)
+    f.animate('m', frames, 7, inner, still=30)
+    f.dot(ox, oy, 5); f.text(ox, oy + 30, 'origin: never moves', GREY, 'middle', 14); f.text(20, 32, 'Watch the two arrows. The whole grid follows them.')
+    return f
+
+
+def order_matters():
+    f = Fig(660, 260, 'Turn left then walk three steps ends three steps up. Walk three steps then turn left ends three steps right.')
+    for ox, title in ((40, 'Turn left, then walk'), (370, 'Walk, then turn left')):
+        f.text(ox, 30, title, bold=True); x, y = ox + 40, 225
+        for k in range(5): f.line(x + 45*k, y - 180, x + 45*k, y, GRID, 1); f.line(x, y - 45*k, x + 180, y - 45*k, GRID, 1)
+        e = (x, y - 135) if ox == 40 else (x + 135, y)
+        f.line(x, y, *e, BLUE, 4, '8 6'); f.dot(x, y, 6, GREY); f.dot(*e, 7, RED)
+        f.line(e[0], e[1], e[0], e[1] - 40, RED, 4, arrow=True); f.text(e[0] + 14, e[1] + (6 if ox == 40 else -12), 'you', RED); f.text(x + 10, y + 22, 'start', GREY, size=14)
+    return f
+
+
+def squash():
+    f = Fig(660, 280, 'A matrix sends right to (1, 2) and up to (2, 4). The whole grid collapses onto one line, and two different points land on the same spot.')
+    m = lambda x, y: (60 + 42*x, 230 - 42*y); grid_lines(f, m, cols=4, rows=3)
+    f.line(*m(0, 0), *m(1, 0), BLUE, 5, arrow=True); f.line(*m(0, 0), *m(0, 1), RED, 5, arrow=True)
+    f.dot(*m(2, 1), 7, GREEN); f.text(m(2, 1)[0] + 12, m(2, 1)[1] - 8, '(2, 1)', GREEN); f.dot(*m(0, 2), 7, GREEN); f.text(m(0, 2)[0] + 12, m(0, 2)[1] - 8, '(0, 2)', GREEN)
+    f.line(270, 150, 370, 150, GREY, 3, arrow=True); f.text(318, 136, 'squash', GREY, 'middle')
+    k = lambda x, y: (400 + 22*(x + 2*y), 250 - 22*(2*x + 4*y)); f.path([k(0, 0), k(1, 2)], GRID, 10)
+    f.line(*k(0, 0), *k(0, 1), RED, 5, arrow=True); f.line(*k(0, 0), *k(1, 0), BLUE, 5, arrow=True); f.dot(*k(2, 1), 8, GREEN)
+    f.text(k(2, 1)[0] + 16, k(2, 1)[1] + 4, 'both land here', GREEN, size=15); f.text(k(1, 0)[0] + 14, k(1, 0)[1] + 8, 'right', BLUE, size=15); f.text(k(0, 1)[0] + 14, k(0, 1)[1] + 14, 'up', RED, size=15)
+    return f
+
+
+def frames_fig():
+    f = Fig(620, 340, 'The robot base frame, a camera at (0.5, 0.2) turned 90 degrees, and a cup the camera sees at (0.3, 0.1). In the base frame the cup is at (0.4, 0.5).')
+    S = 480; m = lambda x, y: (90 + S*x, 295 - S*y); b, c, p = m(0, 0), m(.5, .2), m(.4, .5)
+    f.line(*b, *m(.18, 0), INK, 4, arrow=True); f.line(*b, *m(0, .18), INK, 4, arrow=True); f.text(b[0] - 10, b[1] + 26, 'robot base'); f.text(m(.18, 0)[0] + 8, b[1] + 6, 'x'); f.text(b[0] - 6, m(0, .18)[1] - 8, 'y', at='end')
+    f.line(*c, *m(.5, .35), RED, 4, arrow=True); f.line(*c, *m(.35, .2), RED, 4, arrow=True); f.text(m(.5, .35)[0] + 10, m(.5, .35)[1] + 8, 'camera x', RED); f.text(m(.35, .2)[0] - 8, c[1] + 6, 'camera y', RED, 'end'); f.text(c[0] + 14, c[1] + 6, 'camera', RED, bold=True)
+    f.line(*b, *c, GREY, 2, '6 5', arrow=True); f.text(m(.3, .09)[0] + 6, m(.3, .09)[1] + 14, 't = (0.5, 0.2)', GREY, size=15)
+    f.line(*c, *p, RED, 2, '6 5', arrow=True); f.line(*b, *p, BLUE, 2.5, '6 5', arrow=True)
+    f.dot(*p, 8, GREEN); f.text(p[0] - 14, p[1] - 16, 'cup', GREEN, bold=True); f.text(p[0] + 34, p[1] + 2, 'camera says (0.3, 0.1)', RED, size=15); f.text(100, m(0, .47)[1], 'base says (0.4, 0.5)', BLUE, size=15)
+    return f
+
+
+def svd2(a, b, c, d):
+    """2x2 SVD: angles of V and U and the two singular values, for [[a,b],[c,d]] with positive determinant."""
+    e, g, h, k = (a + d)/2, (a - d)/2, (c + b)/2, (c - b)/2
+    q, r = math.hypot(e, k), math.hypot(g, h); a1, a2 = math.atan2(h, g), math.atan2(k, e)
+    return (a2 - a1)/2, (a2 + a1)/2, q + r, q - r         # angle of V^T, angle of U, s1, s2
+
+
+def svd_steps():
+    A = (1.2, 0.8, 0.1, 0.9); tv, tu, s1, s2 = svd2(*A)
+    f = Fig(760, 250, 'A circle and two marked directions: first turned, then stretched into an ellipse along the axes, then turned again.')
+    rot = lambda t, p: (math.cos(t)*p[0] - math.sin(t)*p[1], math.sin(t)*p[0] + math.cos(t)*p[1])
+    circ = [(math.cos(2*math.pi*i/72), math.sin(2*math.pi*i/72)) for i in range(72)]; v1, v2 = rot(-tv, (1, 0)), rot(-tv, (0, 1))
+    steps = [lambda p: p, lambda p: rot(tv, p), lambda p: (s1*rot(tv, p)[0], s2*rot(tv, p)[1]), lambda p: rot(tu, (s1*rot(tv, p)[0], s2*rot(tv, p)[1]))]
+    for i, (g, s) in enumerate(zip(steps, ('start', '1. turn', '2. stretch', '3. turn'))):
+        ox, oy, S = 95 + 190*i, 140, 50; m = lambda p: (ox + S*p[0], oy - S*p[1])
+        f.line(ox - 84, oy, ox + 84, oy, GRID, 1); f.line(ox, oy - 80, ox, oy + 80, GRID, 1); f.path([m(g(p)) for p in circ], GREY, 2.5, '#f1f5f9', True)
+        f.line(ox, oy, *m(g(v1)), BLUE, 4, arrow=True); f.line(ox, oy, *m(g(v2)), RED, 4, arrow=True); f.text(ox, 35, s, at='middle', bold=True)
+    f.text(475, 238, 'stretch amounts = singular values', GREY, 'middle', 14)
+    return f
+
+
+def damping():
+    f = Fig(660, 330, 'Joint speed needed per unit of hand speed against singular value. The exact answer shoots up near zero. The damped answer peaks at ten and falls to zero.')
+    mu = .05; fx, fy = f.plot(70, 50, 540, 220, (0, .4), (0, 40), 'singular value: how easily the arm moves this way', 'joint speed per unit of hand speed', [(v/10, f'{v/10:g}') for v in range(5)], [(v, str(v)) for v in (0, 10, 20, 30, 40)])
+    f.path([(fx(.025 + .375*i/150), fy(1/(.025 + .375*i/150))) for i in range(151)], RED); f.path([(fx(.4*i/200), fy((.4*i/200)/((.4*i/200)**2 + mu*mu))) for i in range(201)], BLUE)
+    f.text(fx(.045), fy(31), 'exact: 1/σ, no limit', RED); f.text(fx(.085), fy(13), 'damped (μ = 0.05): never above 10', BLUE); f.dot(fx(mu), fy(10), 5, BLUE)
+    return f
+
+
+# --------------------------------------------------------------------------------------------------------------- torque
+def near_far():
+    f = Fig(700, 330, 'The same 1 kilogram bottle held 0.2 metres from the shoulder needs 2 newton-metres. Held at 0.6 metres it needs 5.9.')
+    for y, d, t in ((95, .2, '2.0 N·m'), (250, .6, '5.9 N·m')):
+        x0, x1 = 110, 110 + 560*d
+        f.dot(60, y - 34, 17, INK, '#fff'); f.line(60, y - 16, 60, y + 42, INK, 5); f.line(60, y, x0 - 8, y, INK, 5); f.line(x0, y, x1, y, '#1e3a8a', 11); f.dot(x0, y, 8, INK, '#fff')
+        f.rect(x1 - 9, y - 46, 18, 42, '#38bdf8', INK, 4); f.line(x1, y + 8, x1, y + 46, RED, 4, arrow=True); f.text(x1 + 10, y + 36, '9.8 N', RED, size=15)
+        f.line(x0, y - 60 if d < .5 else y - 60, x1, y - 60, GREY, 1.5, both=True); f.text((x0 + x1)/2, y - 66, f'{d} m', GREY, 'middle', 15)
+        w = 26*(9.81*d); f.text(530, y - 10, 'shoulder effort', GREY, size=14); f.rect(530, y, w*.9, 20, RED); f.text(530 + w*.9 + 8 if d < .5 else 530, y + (16 if d < .5 else 40), t, bold=True)
+    return f
+
+
+def steelyard():
+    f = Fig(700, 280, 'Left: a steelyard balance, where a small counterweight far from the pivot balances a heavy load near it. Right: a robot arm, where a motor supplies the balancing torque instead.')
+    f.text(30, 30, 'Steelyard (qarasṭūn)', bold=True); f.line(60, 110, 330, 110, INK, 7); f.path([(120, 110), (108, 60), (132, 60)], GREY, 2, GRID, True); f.dot(120, 110, 6, INK, '#fff')
+    f.line(75, 113, 75, 150, GREY, 2); f.rect(48, 150, 54, 54, '#64748b', INK, 4); f.add('<text x="75" y="183" fill="#fff" text-anchor="middle" font-size="16">6 kg</text>'); f.line(300, 113, 300, 150, GREY, 2); f.rect(286, 150, 28, 28, BLUE, INK, 4); f.text(300, 200, '1.5 kg', BLUE, 'middle')
+    f.line(75, 90, 120, 90, GREY, 1.5, both=True); f.text(66, 82, '1 unit', GREY, 'middle', 14); f.line(120, 90, 300, 90, GREY, 1.5, both=True); f.text(212, 82, '4 units', GREY, 'middle', 14); f.text(45, 245, '6 × 1 = 1.5 × 4, so it balances', GREEN)
+    f.text(400, 30, 'Robot arm', bold=True); f.rect(400, 70, 18, 90, GRID); f.line(440, 110, 630, 110, '#1e3a8a', 13); f.dot(440, 110, 15, INK, '#fff')
+    f.line(630, 118, 630, 150, GREY, 2); f.rect(608, 150, 44, 44, '#64748b', INK, 4); f.text(630, 215, 'load', at='middle')
+    f.path([(440 + 32*math.cos(t), 110 - 32*math.sin(t)) for t in [math.radians(200 - 6*i) for i in range(26)]][::-1], BLUE, 4); f.line(411, 104, 409, 117, BLUE, 4, arrow=True)
+    f.text(425, 62, 'motor torque', BLUE); f.text(400, 245, 'motor = counterweight', GREEN)
+    return f
+
+
+def torque_swing():
+    f = Fig(700, 320, 'Animation: a 0.5 metre arm holding 1 kilogram swings from hanging down to straight up. The torque to hold it peaks at 4.9 newton-metres when the arm is level and is zero when it is vertical.')
+    ox, oy, S = 140, 165, 100; N = 72; A = [90*math.sin(2*math.pi*i/N) for i in range(N + 1)]
+    f.path([(ox + S*math.cos(math.radians(a)), oy - S*math.sin(math.radians(a))) for a in range(-90, 91, 5)], GRID, 2, dash='4 6')
+    def inner():
+        f.line(0, 0, S, 0, '#1e3a8a', 13); f.dot(S, 0, 13, INK, '#38bdf8')
+    f.animate('s', [f'translate({ox}px,{oy}px) rotate({-a:.2f}deg)' for a in A], 9, inner, still=0)
+    f.dot(ox, oy, 10, INK, '#fff'); f.text(30, 30, 'arm angle', bold=True)
+    fx, fy = f.plot(340, 60, 320, 190, (-90, 90), (0, 6), 'angle from level', 'torque to hold it still (N·m)', [(-90, 'down'), (0, 'level'), (90, 'up')], [(0, '0'), (2, '2'), (4, '4')])
+    f.path([(fx(a), fy(9.81*.5*math.cos(math.radians(a)))) for a in range(-90, 91, 3)], RED)
+    f.animate('d', [f'translate({fx(a):.1f}px,{fy(9.81*.5*math.cos(math.radians(a))):.1f}px)' for a in A], 9, lambda: f.dot(0, 0, 8, INK, RED), still=0)
+    return f
+
+
+def torque_budget():
+    f = Fig(700, 210, 'Shoulder torque for the two-link arm. Holding still takes 9.3 for the arm and 10.3 for the payload. Lifting at 4 radians per second squared adds 4.6.')
+    k = 19; arm, load, acc = 9.81*.95, 9.81*1.05, 4.61
+    for y, s, parts in ((60, 'hold still', ((arm, '#1e3a8a', 'arm 9.3'), (load, '#0f766e', 'payload 10.3'))), (130, 'lift', ((arm, '#1e3a8a', 'arm 9.3'), (load, '#0f766e', 'payload 10.3'), (acc, RED, '+4.6')))):
+        x = 110; f.text(96, y + 26, s, at='end', bold=True)
+        for v, c, t in parts:
+            f.rect(x, y, k*v, 40, c); f.add(f'<text x="{n(x + k*v/2)}" y="{y + 26}" fill="#fff" text-anchor="middle" font-size="15">{t}</text>'); x += k*v
+        f.text(x + 8, y + 26, f'{sum(p[0] for p in parts):.1f} N·m', bold=True)
+    f.text(110, 34, 'Where the shoulder torque goes', GREY); f.text(110, 198, '+4.6 is the price of accelerating at 4 rad/s²', RED, size=15)
+    return f
+
+
+# ------------------------------------------------------------------------------------------------------------- calculus
+smooth = lambda s: 3*s*s - 2*s**3
+
+
+def slope_speed():
+    f = Fig(660, 430, 'Animation: a dot follows a position curve while its tangent line tilts. Below, a second dot traces the speed, which is highest where the curve is steepest and zero where it is flat.')
+    T, D = 2, .6; pos = lambda t: D*smooth(t/T); vel = lambda t: 6*D/T*(t/T)*(1 - t/T)
+    ax, ay = f.plot(80, 40, 530, 150, (0, 2), (0, .7), '', 'position of the hand (m)', [(0, ''), (1, ''), (2, '')], [(0, '0'), (.3, '0.3'), (.6, '0.6')])
+    bx, by = f.plot(80, 245, 530, 130, (0, 2), (0, .5), 'time (s)', 'speed of the hand (m/s) = slope of the curve above', [(0, '0'), (1, '1'), (2, '2')], [(0, '0'), (.45, '0.45')])
+    P = [2*i/80 for i in range(81)]; f.path([(ax(t), ay(pos(t))) for t in P], BLUE); f.path([(bx(t), by(vel(t))) for t in P], RED)
+    N = 80; ts = [1 - math.cos(math.pi*i/N*2) for i in range(N + 1)]
+    ang = lambda t: math.degrees(math.atan2(vel(t)*(ay(0) - ay(1)), ax(1) - ax(0)))
+    def tan(): f.line(-50, 0, 50, 0, RED, 3); f.dot(0, 0, 7, INK, BLUE)
+    f.animate('t', [f'translate({ax(t):.1f}px,{ay(pos(t)):.1f}px) rotate({-ang(t):.2f}deg)' for t in ts], 8, tan, still=20)
+    f.animate('v', [f'translate({bx(t):.1f}px,{by(vel(t)):.1f}px)' for t in ts], 8, lambda: f.dot(0, 0, 7, INK, RED), still=20)
+    return f
+
+
+def area_distance():
+    f = Fig(700, 305, 'Speed against time, with the area under the curve filled by 5 wide bars that miss, then 20 narrow bars that nearly fit.')
+    v = lambda t: .9*(t/2)*(1 - t/2)*2; tot = .9*2*2/6
+    for ox, k in ((60, 5), (400, 20)):
+        h = 2/k; est = sum(v(i*h) * h for i in range(k)); fx, fy = f.plot(ox, 60, 260, 140, (0, 2), (0, .5), 'time (s)', f'{k} slices', [(0, '0'), (1, '1'), (2, '2')], [(0, '0')])
+        for i in range(k): f.rect(fx(i*h), fy(v(i*h)), fx(h) - fx(0), fy(0) - fy(v(i*h)), SOFT, '#60a5fa')
+        f.path([(fx(2*i/60), fy(v(2*i/60))) for i in range(61)], RED); f.text(ox, 288, f'sum {est:.3g} m, exact {tot:g} m', size=15)
+    return f
+
+
+def drift():
+    f = Fig(660, 310, 'A constant acceleration error of 0.01 metres per second squared becomes a position error that grows with time squared, reaching 18 metres after a minute.')
+    fx, fy = f.plot(70, 50, 540, 200, (0, 60), (0, 20), 'time (s)', 'position error (m) from a sensor error of 0.01 m/s²', [(v, str(v)) for v in (0, 15, 30, 45, 60)], [(v, str(v)) for v in (0, 5, 10, 15, 20)])
+    f.path([(fx(t), fy(.005*t*t)) for t in range(61)], RED)
+    for t in (15, 30, 60): f.dot(fx(t), fy(.005*t*t), 5, RED); f.text(fx(t) - 10, fy(.005*t*t) - 10, f'{.005*t*t:.2g} m', RED, 'end')
+    return f
+
+
+def smooth_move():
+    f = Fig(660, 470, 'Angle, speed and acceleration for a 90 degree move in 2 seconds. Speed peaks at 1.18 halfway. Acceleration starts at 2.36, falls in a straight line and ends at minus 2.36.')
+    T, D = 2, math.pi/2; rows = ((lambda s: D*smooth(s), (0, 1.7), 'angle (rad)', BLUE, [(0, '0'), (D, '1.57')]), (lambda s: 6*D/T*s*(1 - s), (0, 1.35), 'speed (rad/s): slope of the angle', RED, [(0, '0'), (1.5*D/T, '1.18')]),
+                                 (lambda s: 6*D/T**2*(1 - 2*s), (-2.6, 2.6), 'acceleration (rad/s²): slope of the speed', GREEN, [(-6*D/T**2, '-2.36'), (0, '0'), (6*D/T**2, '2.36')]))
+    for i, (g, r, lab, c, yt) in enumerate(rows):
+        fx, fy = f.plot(80, 35 + 142*i, 530, 95, (0, 2), r, 'time (s)' if i == 2 else '', lab, [(v, str(v) if i == 2 else '') for v in (0, 1, 2)], yt); f.path([(fx(2*k/60), fy(g(k/60))) for k in range(61)], c)
+    return f
+
+
+def jac_columns():
+    f = Fig(660, 400, 'The two-link arm with its forearm up. Turning the shoulder moves the hand up and back, at right angles to the line from shoulder to hand. Turning the elbow moves the hand straight back.')
+    x, y, S, V = 140, 345, 560, 330; e, h = f.arm(x, y, 0, math.pi/2, S, wall=True)
+    f.line(x, y, *h, BLUE, 1.5, '6 5'); f.line(*h, h[0] - .3*V, h[1] - .4*V, BLUE, 5, arrow=True); f.line(*h, h[0] - .3*V, h[1], RED, 5, arrow=True); f.dot(*h, 8, INK, GREEN)
+    f.text(h[0] - 60, h[1] - 112, 'column 1: shoulder only', BLUE); f.text(h[0] - 60, h[1] - 90, '(-0.3, 0.4)', BLUE)
+    f.text(h[0] - 112, h[1] - 6, 'column 2: elbow only', RED, 'end'); f.text(h[0] - 112, h[1] + 16, '(-0.3, 0)', RED, 'end')
+    f.text(h[0] + 16, h[1] + 8, 'hand', GREEN); f.text(e[0] + 16, e[1] + 6, 'elbow'); f.text(x - 10, y + 36, 'shoulder')
+    return f
+
+
+def step_error():
+    f = Fig(660, 330, 'Error of a numerical slope against step size, on logarithmic scales. Shrinking the step helps until rounding takes over. The central difference is far more accurate than the forward one.')
+    x0 = 1.0; ex = math.cos(x0); fx, fy = f.plot(90, 50, 520, 210, (-14, 0), (-13, 1), 'step size h', 'error in the slope of sin(x)', [(v, f'1e{v}') for v in (-14, -10, -6, -2)], [(v, f'1e{v}') for v in (-12, -8, -4, 0)])
+    for g, c in ((lambda h: (math.sin(x0 + h) - math.sin(x0))/h, RED), (lambda h: (math.sin(x0 + h) - math.sin(x0 - h))/(2*h), BLUE)):
+        pts = []
+        for i in range(57):
+            k = -14 + i/4; hs = [10**(k + j/40) for j in range(-5, 6)]; err = sum(abs(g(h) - ex) for h in hs)/11; pts.append((fx(k), fy(math.log10(max(err, 1e-13)))))
+        f.path(pts, c)
+    f.text(fx(-5.2), fy(-3.2), 'forward', RED); f.text(fx(-3.4), fy(-9.6), 'central', BLUE); f.text(fx(-13.6), fy(-8.6), 'step too small:', GREY, size=14); f.text(fx(-13.6), fy(-9.8), 'rounding wins', GREY, size=14)
+    return f
+
+
+def integrators():
+    f = Fig(690, 330, 'Energy of a simulated spring over five swings. Explicit Euler gains energy until it has almost five times too much. Semi-implicit Euler wobbles around the true value. Fourth-order Runge-Kutta stays on it.')
+    h = .05; N = int(round(5*2*math.pi/h)); fx, fy = f.plot(70, 50, 460, 210, (0, 5), (0, 5), 'swings', 'energy compared with the true value', [(v, str(v)) for v in range(6)], [(v, f'{v}×') for v in range(6)])
+    def run(step):
+        x, v, o = 1.0, 0.0, []
+        for i in range(N + 1):
+            o.append((fx(i*h/(2*math.pi)), fy(x*x + v*v))); x, v = step(x, v)
+        return o
+    def rk(x, v):
+        k1 = (v, -x); k2 = (v + h/2*k1[1], -(x + h/2*k1[0])); k3 = (v + h/2*k2[1], -(x + h/2*k2[0])); k4 = (v + h*k3[1], -(x + h*k3[0]))
+        return x + h/6*(k1[0] + 2*k2[0] + 2*k3[0] + k4[0]), v + h/6*(k1[1] + 2*k2[1] + 2*k3[1] + k4[1])
+    f.path(run(lambda x, v: (x + h*v, v - h*x)), RED); f.path(run(lambda x, v: (x + h*(v - h*x), v - h*x)), BLUE, 3); f.path(run(rk), GREEN, 2, dash='7 5')
+    f.text(fx(5) + 8, fy(4.75), 'explicit Euler', RED, size=15); f.text(fx(5) + 8, fy(1.35), 'semi-implicit', BLUE, size=15); f.text(fx(5) + 8, fy(.55), 'Runge-Kutta 4', GREEN, size=15)
+    return f
+
+
+def ik_steps(q=(0.1, 1.2), goal=(0.2, 0.5), k=5):
+    """Gauss-Newton inverse kinematics; returns the joint angles after each step."""
+    out = [q]
+    for _ in range(k):
+        a, b = q; x, y = L1*math.cos(a) + L2*math.cos(a + b), L1*math.sin(a) + L2*math.sin(a + b); ex, ey = goal[0] - x, goal[1] - y
+        J = (-y, -L2*math.sin(a + b), x, L2*math.cos(a + b)); det = J[0]*J[3] - J[1]*J[2]
+        q = (a + (J[3]*ex - J[1]*ey)/det, b + (-J[2]*ex + J[0]*ey)/det); out.append(q)
+    return out
+
+
+def ik_fig():
+    qs = ik_steps(); goal = (.2, .5); f = Fig(680, 330, 'Five attempts at reaching a target. Each step uses the slopes at the current pose, and the hand lands closer each time.')
+    hand = lambda a, b: (L1*math.cos(a) + L2*math.cos(a + b), L1*math.sin(a) + L2*math.sin(a + b)); x, y, S = 90, 290, 460
+    for i, c in ((0, '#cbd5e1'), (1, '#94a3b8'), (len(qs) - 1, '#1e3a8a')):
+        _, h = f.arm(x, y, *qs[i], S, c, c, w=11); f.text(h[0] + (-14 if i else 14), h[1] + 4, ('start', 'step 1')[i] if i < 2 else '', GREY, 'end' if i else 'start', 14)
+    g = (x + S*goal[0], y - S*goal[1]); f.dot(*g, 11, RED, 'none', 4); f.text(g[0] - 20, g[1] - 14, 'target', RED, 'end'); f.text(450, 60, 'distance to target', bold=True)
+    for i, q in enumerate(qs):
+        v = 1000*math.dist(hand(*q), goal); f.text(450, 90 + 26*i, f'step {i}' if i else 'start', GREY, size=15); f.text(520, 90 + 26*i, f'{v:.3g} mm' if v > .001 else 'under 0.001 mm', size=15)
+    return f
+
+
+FIGURES = {
+    LA + 'matrix_moves_the_grid.svg': matrix_moves, LA + 'matrix_in_motion.svg': matrix_animated, LA + 'order_matters.svg': order_matters, LA + 'squashed_flat.svg': squash,
+    LA + 'camera_to_base.svg': frames_fig, LA + 'turn_stretch_turn.svg': svd_steps, LA + 'damping_near_singularity.svg': damping,
+    TQ + 'near_and_far.svg': near_far, TQ + 'steelyard_and_arm.svg': steelyard, TQ + 'torque_as_the_arm_swings.svg': torque_swing, TQ + 'shoulder_torque_budget.svg': torque_budget,
+    CA + 'slope_is_speed.svg': slope_speed, CA + 'area_is_distance.svg': area_distance, CA + 'drift_from_a_small_error.svg': drift, CA + 'smooth_move.svg': smooth_move,
+    CA + 'jacobian_columns.svg': jac_columns, CA + 'step_size_error.svg': step_error, CA + 'energy_of_integrators.svg': integrators, CA + 'reaching_by_slopes.svg': ik_fig,
+}
+
+
+def same(a: str, b: str) -> bool:
+    """Equal apart from tiny coordinate differences, since maths libraries round differently between computers."""
+    num = r'-?\d+\.?\d*(?:e-?\d+)?'
+    if re.sub(num, '#', a) != re.sub(num, '#', b):
+        return False
+    return all(abs(float(x) - float(y)) <= 2 for x, y in zip(re.findall(num, a), re.findall(num, b)))
+
+
+def main(argv):
+    stale = []
+    files = {}
+    for rel, draw in FIGURES.items():
+        f = draw(); files[rel] = f.svg()
+        if f.css:
+            files[rel.replace('.svg', '.still.svg')] = f.svg(still=True)
+    for rel, s in files.items():
+        p = os.path.join(ROOT, rel)
+        old = open(p, encoding='utf-8').read() if os.path.exists(p) else None
+        if old is None or not same(old, s):
+            stale.append(rel)
+            if '--check' not in argv:
+                open(p, 'w', encoding='utf-8').write(s)
+    print(f'{len(files)} files for {len(FIGURES)} figures, {len(stale)} ' + ('out of date' if '--check' in argv else 'updated'))
+    for r in stale if '--check' in argv else []: print('  ' + r)
+    return 1 if stale and '--check' in argv else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

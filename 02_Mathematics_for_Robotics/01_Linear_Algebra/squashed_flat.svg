@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 280" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A matrix sends right to (1, 2) and up to (2, 4). The whole grid collapses onto one line, and two different points land on the same spot.">
+<defs><marker id="a475569" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" viewBox="0 0 8 8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#475569"/></marker><marker id="a1d4ed8" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" viewBox="0 0 8 8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#1d4ed8"/></marker><marker id="ac2410c" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" viewBox="0 0 8 8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#c2410c"/></marker></defs>
+<rect width="660" height="280" fill="#fff"/>
+<path d="M60 230 L60 104" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M102 230 L102 104" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M144 230 L144 104" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M186 230 L186 104" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M228 230 L228 104" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 230 L228 230" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 188 L228 188" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 146 L228 146" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 104 L228 104" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="60" y1="230" x2="102" y2="230" stroke="#1d4ed8" stroke-width="5" marker-end="url(#a1d4ed8)"/>
+<line x1="60" y1="230" x2="60" y2="188" stroke="#c2410c" stroke-width="5" marker-end="url(#ac2410c)"/>
+<circle cx="144" cy="188" r="7" fill="#15803d" stroke="#15803d" stroke-width="3"/>
+<text x="156" y="180" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">(2, 1)</text><text x="156" y="180" text-anchor="start" font-size="20" fill="#15803d">(2, 1)</text>
+<circle cx="60" cy="146" r="7" fill="#15803d" stroke="#15803d" stroke-width="3"/>
+<text x="72" y="138" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">(0, 2)</text><text x="72" y="138" text-anchor="start" font-size="20" fill="#15803d">(0, 2)</text>
+<line x1="270" y1="150" x2="370" y2="150" stroke="#475569" stroke-width="3" marker-end="url(#a475569)"/>
+<text x="318" y="136" text-anchor="middle" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">squash</text><text x="318" y="136" text-anchor="middle" font-size="20" fill="#475569">squash</text>
+<path d="M400 250 L510 30" fill="none" stroke="#cbd5e1" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="400" y1="250" x2="444" y2="162" stroke="#c2410c" stroke-width="5" marker-end="url(#ac2410c)"/>
+<line x1="400" y1="250" x2="422" y2="206" stroke="#1d4ed8" stroke-width="5" marker-end="url(#a1d4ed8)"/>
+<circle cx="488" cy="74" r="8" fill="#15803d" stroke="#15803d" stroke-width="3"/>
+<text x="504" y="78" text-anchor="start" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">both land here</text><text x="504" y="78" text-anchor="start" font-size="19" fill="#15803d">both land here</text>
+<text x="436" y="214" text-anchor="start" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">right</text><text x="436" y="214" text-anchor="start" font-size="19" fill="#1d4ed8">right</text>
+<text x="458" y="176" text-anchor="start" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">up</text><text x="458" y="176" text-anchor="start" font-size="19" fill="#c2410c">up</text>
+</svg>

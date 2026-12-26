@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The same 1 kilogram bottle held 0.2 metres from the shoulder needs 2 newton-metres. Held at 0.6 metres it needs 5.9.">
+<defs><marker id="a475569" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" viewBox="0 0 8 8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#475569"/></marker><marker id="ac2410c" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" viewBox="0 0 8 8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#c2410c"/></marker></defs>
+<rect width="700" height="330" fill="#fff"/>
+<circle cx="60" cy="61" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+<line x1="60" y1="79" x2="60" y2="137" stroke="#0f172a" stroke-width="5"/>
+<line x1="60" y1="95" x2="102" y2="95" stroke="#0f172a" stroke-width="5"/>
+<line x1="110" y1="95" x2="222" y2="95" stroke="#1e3a8a" stroke-width="11"/>
+<circle cx="110" cy="95" r="8" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+<rect x="213" y="49" width="18" height="42" rx="4" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="222" y1="103" x2="222" y2="141" stroke="#c2410c" stroke-width="4" marker-end="url(#ac2410c)"/>
+<text x="232" y="131" text-anchor="start" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">9.8 N</text><text x="232" y="131" text-anchor="start" font-size="19" fill="#c2410c">9.8 N</text>
+<line x1="110" y1="35" x2="222" y2="35" stroke="#475569" stroke-width="1.5" marker-end="url(#a475569)" marker-start="url(#a475569)"/>
+<text x="166" y="29" text-anchor="middle" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0.2 m</text><text x="166" y="29" text-anchor="middle" font-size="19" fill="#475569">0.2 m</text>
+<text x="530" y="85" text-anchor="start" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">shoulder effort</text><text x="530" y="85" text-anchor="start" font-size="18" fill="#475569">shoulder effort</text>
+<rect x="530" y="95" width="45.9" height="20" rx="0" fill="#c2410c" stroke="none" stroke-width="1.5"/>
+<text x="583.9" y="111" text-anchor="start" font-size="20" font-weight="bold" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">2.0 N·m</text><text x="583.9" y="111" text-anchor="start" font-size="20" font-weight="bold" fill="#0f172a">2.0 N·m</text>
+<circle cx="60" cy="216" r="17" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+<line x1="60" y1="234" x2="60" y2="292" stroke="#0f172a" stroke-width="5"/>
+<line x1="60" y1="250" x2="102" y2="250" stroke="#0f172a" stroke-width="5"/>
+<line x1="110" y1="250" x2="446" y2="250" stroke="#1e3a8a" stroke-width="11"/>
+<circle cx="110" cy="250" r="8" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+<rect x="437" y="204" width="18" height="42" rx="4" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="446" y1="258" x2="446" y2="296" stroke="#c2410c" stroke-width="4" marker-end="url(#ac2410c)"/>
+<text x="456" y="286" text-anchor="start" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">9.8 N</text><text x="456" y="286" text-anchor="start" font-size="19" fill="#c2410c">9.8 N</text>
+<line x1="110" y1="190" x2="446" y2="190" stroke="#475569" stroke-width="1.5" marker-end="url(#a475569)" marker-start="url(#a475569)"/>
+<text x="278" y="184" text-anchor="middle" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0.6 m</text><text x="278" y="184" text-anchor="middle" font-size="19" fill="#475569">0.6 m</text>
+<text x="530" y="240" text-anchor="start" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">shoulder effort</text><text x="530" y="240" text-anchor="start" font-size="18" fill="#475569">shoulder effort</text>
+<rect x="530" y="250" width="137.7" height="20" rx="0" fill="#c2410c" stroke="none" stroke-width="1.5"/>
+<text x="530" y="290" text-anchor="start" font-size="20" font-weight="bold" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">5.9 N·m</text><text x="530" y="290" text-anchor="start" font-size="20" font-weight="bold" fill="#0f172a">5.9 N·m</text>
+</svg>

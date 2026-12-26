@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 430" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Animation: a dot follows a position curve while its tangent line tilts. Below, a second dot traces the speed, which is highest where the curve is steepest and zero where it is flat.">
+<style>.t{transform:translate(345.0px,125.7px) rotate(-20.00deg);}.v{transform:translate(345.0px,258.0px);}</style><defs></defs>
+<rect width="660" height="430" fill="#fff"/>
+<line x1="80" y1="40" x2="80" y2="190" stroke="#cbd5e1" stroke-width="1"/>
+<text x="80" y="212" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true"></text><text x="80" y="212" text-anchor="middle" font-size="18" fill="#475569"></text>
+<line x1="345" y1="40" x2="345" y2="190" stroke="#cbd5e1" stroke-width="1"/>
+<text x="345" y="212" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true"></text><text x="345" y="212" text-anchor="middle" font-size="18" fill="#475569"></text>
+<line x1="610" y1="40" x2="610" y2="190" stroke="#cbd5e1" stroke-width="1"/>
+<text x="610" y="212" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true"></text><text x="610" y="212" text-anchor="middle" font-size="18" fill="#475569"></text>
+<line x1="80" y1="190" x2="610" y2="190" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="195" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0</text><text x="72" y="195" text-anchor="end" font-size="18" fill="#475569">0</text>
+<line x1="80" y1="125.7" x2="610" y2="125.7" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="130.7" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0.3</text><text x="72" y="130.7" text-anchor="end" font-size="18" fill="#475569">0.3</text>
+<line x1="80" y1="61.4" x2="610" y2="61.4" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="66.4" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0.6</text><text x="72" y="66.4" text-anchor="end" font-size="18" fill="#475569">0.6</text>
+<line x1="80" y1="40" x2="80" y2="190" stroke="#475569" stroke-width="1.5"/>
+<line x1="80" y1="190" x2="610" y2="190" stroke="#475569" stroke-width="1.5"/>
+<text x="80" y="30" text-anchor="start" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">position of the hand (m)</text><text x="80" y="30" text-anchor="start" font-size="18" fill="#0f172a">position of the hand (m)</text>
+<line x1="80" y1="245" x2="80" y2="375" stroke="#cbd5e1" stroke-width="1"/>
+<text x="80" y="397" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0</text><text x="80" y="397" text-anchor="middle" font-size="18" fill="#475569">0</text>
+<line x1="345" y1="245" x2="345" y2="375" stroke="#cbd5e1" stroke-width="1"/>
+<text x="345" y="397" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">1</text><text x="345" y="397" text-anchor="middle" font-size="18" fill="#475569">1</text>
+<line x1="610" y1="245" x2="610" y2="375" stroke="#cbd5e1" stroke-width="1"/>
+<text x="610" y="397" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">2</text><text x="610" y="397" text-anchor="middle" font-size="18" fill="#475569">2</text>
+<line x1="80" y1="375" x2="610" y2="375" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="380" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0</text><text x="72" y="380" text-anchor="end" font-size="18" fill="#475569">0</text>
+<line x1="80" y1="258" x2="610" y2="258" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="263" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0.45</text><text x="72" y="263" text-anchor="end" font-size="18" fill="#475569">0.45</text>
+<line x1="80" y1="245" x2="80" y2="375" stroke="#475569" stroke-width="1.5"/>
+<line x1="80" y1="375" x2="610" y2="375" stroke="#475569" stroke-width="1.5"/>
+<text x="610" y="419" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">time (s)</text><text x="610" y="419" text-anchor="end" font-size="18" fill="#475569">time (s)</text>
+<text x="80" y="235" text-anchor="start" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">speed of the hand (m/s) = slope of the curve above</text><text x="80" y="235" text-anchor="start" font-size="18" fill="#0f172a">speed of the hand (m/s) = slope of the curve above</text>
+<path d="M80 190 L86.6 189.9 L93.2 189.8 L99.9 189.5 L106.5 189.1 L113.1 188.6 L119.8 187.9 L126.4 187.2 L133 186.4 L139.6 185.5 L146.2 184.5 L152.9 183.4 L159.5 182.2 L166.1 180.9 L172.8 179.6 L179.4 178.1 L186 176.6 L192.6 175.1 L199.2 173.4 L205.9 171.7 L212.5 169.9 L219.1 168.1 L225.8 166.2 L232.4 164.2 L239 162.2 L245.6 160.2 L252.2 158.1 L258.9 156 L265.5 153.8 L272.1 151.6 L278.8 149.3 L285.4 147 L292 144.7 L298.6 142.4 L305.2 140.1 L311.9 137.7 L318.5 135.3 L325.1 132.9 L331.8 130.5 L338.4 128.1 L345 125.7 L351.6 123.3 L358.2 120.9 L364.9 118.5 L371.5 116.1 L378.1 113.7 L384.8 111.4 L391.4 109 L398 106.7 L404.6 104.4 L411.2 102.1 L417.9 99.9 L424.5 97.7 L431.1 95.5 L437.8 93.3 L444.4 91.2 L451 89.2 L457.6 87.2 L464.2 85.3 L470.9 83.4 L477.5 81.5 L484.1 79.7 L490.8 78 L497.4 76.4 L504 74.8 L510.6 73.3 L517.2 71.9 L523.9 70.5 L530.5 69.2 L537.1 68.1 L543.8 67 L550.4 65.9 L557 65 L563.6 64.2 L570.2 63.5 L576.9 62.9 L583.5 62.4 L590.1 62 L596.8 61.7 L603.4 61.5 L610 61.4" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M80 375 L86.6 369.2 L93.2 363.6 L99.9 358.1 L106.5 352.8 L113.1 347.6 L119.8 342.5 L126.4 337.6 L133 332.9 L139.6 328.3 L146.2 323.8 L152.9 319.5 L159.5 315.3 L166.1 311.3 L172.8 307.4 L179.4 303.7 L186 300.1 L192.6 296.7 L199.2 293.4 L205.9 290.2 L212.5 287.2 L219.1 284.4 L225.8 281.7 L232.4 279.1 L239 276.7 L245.6 274.5 L252.2 272.3 L258.9 270.4 L265.5 268.5 L272.1 266.8 L278.8 265.3 L285.4 263.9 L292 262.7 L298.6 261.6 L305.2 260.6 L311.9 259.8 L318.5 259.2 L325.1 258.7 L331.8 258.3 L338.4 258.1 L345 258 L351.6 258.1 L358.2 258.3 L364.9 258.7 L371.5 259.2 L378.1 259.8 L384.8 260.6 L391.4 261.6 L398 262.7 L404.6 263.9 L411.2 265.3 L417.9 266.8 L424.5 268.5 L431.1 270.4 L437.8 272.3 L444.4 274.5 L451 276.7 L457.6 279.1 L464.2 281.7 L470.9 284.4 L477.5 287.2 L484.1 290.2 L490.8 293.4 L497.4 296.7 L504 300.1 L510.6 303.7 L517.2 307.4 L523.9 311.3 L530.5 315.3 L537.1 319.5 L543.8 323.8 L550.4 328.3 L557 332.9 L563.6 337.6 L570.2 342.5 L576.9 347.6 L583.5 352.8 L590.1 358.1 L596.8 363.6 L603.4 369.2 L610 375" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g class="t">
+<line x1="-50" y1="0" x2="50" y2="0" stroke="#c2410c" stroke-width="3"/>
+<circle cx="0" cy="0" r="7" fill="#1d4ed8" stroke="#0f172a" stroke-width="3"/>
+</g>
+<g class="v">
+<circle cx="0" cy="0" r="7" fill="#c2410c" stroke="#0f172a" stroke-width="3"/>
+</g>
+</svg>
