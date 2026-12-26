@@ -33,7 +33,7 @@ key_takeaways:
   - "In robotics, learning now dominates perception and increasingly produces control policies, while classical methods keep the guarantees: state estimation, low-level control and safety."
 sources:
   - "Samuel, A. L. (1959). Some Studies in Machine Learning Using the Game of Checkers. https://ieeexplore.ieee.org/document/5392560"
-  - "Mitchell, T. M. (1997). Machine Learning. http://www.cs.cmu.edu/~tom/mlbook.html"
+  - "Mitchell, T. M. (1997). Machine Learning. https://gpbib.cs.ucl.ac.uk/gp-html/mitchell_1997_MLbook.html"
   - "Bishop, C. M. (2006). Pattern Recognition and Machine Learning. https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/"
   - "LeCun, Y., Bengio, Y. and Hinton, G. (2015). Deep learning. https://www.nature.com/articles/nature14539"
   - "Kaplan, J. et al. (2020). Scaling Laws for Neural Language Models. https://arxiv.org/abs/2001.08361"

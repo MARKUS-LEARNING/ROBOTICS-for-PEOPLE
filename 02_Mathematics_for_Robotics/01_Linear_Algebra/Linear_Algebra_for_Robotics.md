@@ -1,6 +1,6 @@
 ---
 title: Linear Algebra for Robotics
-description: The language in which robotics is written. Vectors, matrices, and linear transformations model every spatial quantity a robot reasons about — positions, velocities, sensor readings, and the operators that move between coordinate frames.
+description: "Vectors and matrices as a robot uses them, taught at three depths: arrows and moving grids, working equations for frames and joint speeds, and the singular value decomposition that explains when a robot arm gets stuck."
 tags:
   - mathematics
   - linear-algebra
@@ -8,230 +8,317 @@ tags:
   - matrices
   - spatial-math
 type: concept
-level: intermediate
+level: beginner
+depths:
+  - beginner
+  - intermediate
+  - advanced
 subfield:
   - mathematics
-status: reviewed
+status: draft
 author: Jordan_Smith
 date: 2025-05-02
-last_reviewed: 2026-04-25
 related:
   - "[[Rotation_Matrix]]"
   - "[[Homogeneous_Transformation]]"
-  - "[[Quaternions]]"
   - "[[Jacobian_Matrix]]"
+  - "[[Torque_and_Force_Calculations]]"
   - "[[Lie_Groups]]"
+key_takeaways:
+  - "A vector is a move. A matrix is a rule that moves every point of space at once, and it is fixed by where the basis arrows land."
+  - "Solving Ax = b runs the rule backwards: which input gives the output I want?"
+  - "Singular values say how much a matrix stretches each direction. When one reaches zero, that direction is lost."
+sources:
+  - "Lynch, K. M. and Park, F. C. (2017). Modern Robotics: Mechanics, Planning, and Control. http://modernrobotics.org"
+  - "Toomer, G. J. (2008). Al-Khwarizmi, in Complete Dictionary of Scientific Biography. https://mathshistory.st-andrews.ac.uk/DSB/Al-Khwarizmi.pdf"
 ---
 
 # Linear Algebra for Robotics
 
-**Linear algebra** is the branch of mathematics that studies *vectors*, *vector spaces*, *linear maps* between those spaces, and the **matrices** that represent those maps in coordinates. For a robot, nearly every measurable quantity — a joint angle, a position in the world, a pixel in an image, a velocity, an acceleration — lives in some vector space, and nearly every operation a robot performs on those quantities is a linear map (or a local linear approximation of something more complicated).
+**The question:** how does a robot turn "the cup is there" into "move my joints like this"?
 
-> **Etymology.** *Linear* comes from Latin *linea* (a line). A linear map is one that preserves the "straight-line" structure of space: it sends lines to lines and the origin to the origin. *Vector* comes from Latin *vehere*, "to carry" — a vector carries you from one point to another. *Matrix* is Latin for "womb" or "source", later meaning a rectangular array in which elements are laid out.
-
----
-
-## Why linear algebra owns robotics
-
-From first principles, a robot is a machine whose job is to transform information about the world into motion in the world. Both sides of that transformation are naturally expressed in coordinates:
-
-- **Sensing.** An IMU (Inertial Measurement Unit) outputs a 3-vector of accelerations and a 3-vector of angular velocities. A camera outputs a 2D grid of pixel intensities. A LiDAR (Light Detection And Ranging) outputs a 3D point cloud.
-- **Internal state.** The pose of a rigid body is a rotation plus a translation — an element of the group SE(3), which is built from 3×3 rotation matrices and 3-vectors.
-- **Action.** A joint command is a vector in joint space; a motor torque is another vector; the mapping between joint velocities and end-effector velocities is a matrix (the Jacobian).
-
-The same machinery — vectors, matrices, decompositions — spans all three layers.
-
----
-
-## Vectors
-
-A **vector** in $\mathbb{R}^n$ is an ordered list of $n$ real numbers:
-
-$$
-\mathbf{v} = \begin{bmatrix} v_1 \\ v_2 \\ \vdots \\ v_n \end{bmatrix} \in \mathbb{R}^n
-$$
-
-Two operations define a vector space: *addition* ($\mathbf{u} + \mathbf{v}$, component-wise) and *scalar multiplication* ($\alpha \mathbf{v}$). Every other linear-algebraic notion is built from these.
-
-### Key vector operations in robotics
-
-| Operation | Definition | Robotics use |
+| Depth | You will be able to | You need |
 |---|---|---|
-| **Dot product** | $\mathbf{a} \cdot \mathbf{b} = \sum_i a_i b_i$ | Work done by a force; projection of one vector onto another; similarity in feature spaces |
-| **Cross product** (3D) | $\mathbf{a} \times \mathbf{b}$ (perpendicular, right-hand rule) | Angular-velocity-to-linear-velocity conversion; torque from force |
-| **Norm** | $\lVert \mathbf{v} \rVert_2 = \sqrt{\sum_i v_i^2}$ | Distance in Euclidean space; cost functions |
-| **Unit vector** | $\hat{\mathbf{v}} = \mathbf{v} / \lVert \mathbf{v} \rVert$ | Rotation axes; surface normals |
-| **Outer product** | $\mathbf{a} \mathbf{b}^T$ (an $m \times n$ matrix) | Rank-one updates in Kalman filters and covariance estimation |
+| [Beginner](#beginner-feel-it) | Picture vectors and matrices, and see why some moves cannot be undone | Adding and multiplying |
+| [Intermediate](#intermediate-use-it) | Change frames, and solve for joint speeds by hand | Sine and cosine |
+| [Advanced](#advanced-derive-it) | Derive the singular value decomposition and tame an arm near a singularity | Eigenvalues, derivatives |
 
-**Geometric intuition for the dot product:** $\mathbf{a} \cdot \mathbf{b} = \lVert \mathbf{a} \rVert \, \lVert \mathbf{b} \rVert \cos\theta$, where $\theta$ is the angle between the vectors. Two vectors are **orthogonal** when their dot product is zero.
+Stop at any depth. Each one is complete by itself.
 
----
-
-## Matrices
-
-A **matrix** $A \in \mathbb{R}^{m \times n}$ is a rectangular array that represents a **linear map** $A : \mathbb{R}^n \to \mathbb{R}^m$. The defining property is linearity:
-
-$$
-A(\alpha \mathbf{u} + \beta \mathbf{v}) = \alpha A\mathbf{u} + \beta A\mathbf{v}
-$$
-
-Matrix multiplication is function composition: if $A$ sends $\mathbb{R}^n \to \mathbb{R}^m$ and $B$ sends $\mathbb{R}^p \to \mathbb{R}^n$, then $AB$ sends $\mathbb{R}^p \to \mathbb{R}^m$.
-
-$$
-(AB)_{ij} = \sum_{k=1}^{n} A_{ik} B_{kj}
-$$
-
-### Matrices that matter in robotics
-
-- **Rotation matrix** ($R \in SO(3)$): $3 \times 3$, orthogonal ($R^T R = I$), determinant $+1$. Rotates vectors while preserving lengths and angles. See [[Rotation_Matrix]].
-- **Homogeneous transformation** ($T \in SE(3)$): $4 \times 4$, combines rotation and translation into a single matrix that composes under multiplication. See [[Homogeneous_Transformation]].
-- **Jacobian** ($J(\mathbf{q})$): maps joint velocities $\dot{\mathbf{q}}$ to end-effector twists. Local linear approximation of forward kinematics. See [[Jacobian_Matrix]].
-- **Covariance matrix** ($\Sigma$): symmetric positive semi-definite; captures the uncertainty in a Gaussian estimate of state. Central to [[Kalman_Filter]] and [[Extended_Kalman_Filter]].
-- **Mass matrix** ($M(\mathbf{q})$): symmetric positive definite; appears in the manipulator equation $M(\mathbf{q}) \ddot{\mathbf{q}} + C(\mathbf{q}, \dot{\mathbf{q}}) \dot{\mathbf{q}} + \mathbf{g}(\mathbf{q}) = \boldsymbol{\tau}$.
+> **Etymology.** *Algebra* is from Arabic *al-jabr* (الجبر), "the restoring", from the root *j-b-r* (ج ب ر). The word comes from the title of a book written in Baghdad around 820 by al-Khwārizmī, whose own name gave us *algorithm*. In his book *al-jabr* means moving a subtracted term to the other side to make it whole. The same word was used for setting broken bones, and *algebrista* once meant "bonesetter" in Spanish. *Linear* is from Latin *linea*, "line"; *vector* from *vehere*, "to carry"; *matrix* from *mater*, "mother", hence "womb", the thing that produces others.
 
 ---
 
-## Four fundamental subspaces
+## Beginner: feel it
 
-Every matrix $A \in \mathbb{R}^{m \times n}$ induces four subspaces, which together tell you what $A$ can and cannot do:
+### A vector is a move
 
-| Subspace | Lives in | Meaning |
+"Three steps right, two steps up" is a vector. Write it as a column:
+
+$$
+\begin{bmatrix} 3 \\ 2 \end{bmatrix}
+$$
+
+You can do two things with moves:
+
+- **Add them.** Do one, then the other. $(3, 2)$ then $(1, -1)$ takes you to $(4, 1)$.
+- **Scale them.** Twice $(3, 2)$ is $(6, 4)$: the same direction, twice as far.
+
+A robot stores almost everything this way: where a cup is, how fast a wheel turns, how hard a joint pushes.
+
+### A matrix moves everything at once
+
+Picture a sheet of graph paper. Now turn it, stretch it or slant it, keeping the lines straight and the origin still. A **matrix** is the rule for that change.
+
+You only need to know where two arrows land: "one step right" and "one step up". Everything else follows.
+
+![A square grid before and after a matrix is applied. The right arrow lands at (1, 1) and the up arrow at (-1, 1)](matrix_moves_the_grid.svg)
+
+In the picture, *right* lands at $(1, 1)$ and *up* lands at $(-1, 1)$. Those two landing places are the columns of the matrix:
+
+$$
+A = \begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix}
+$$
+
+Where does the point $(2, 1)$ go? It was "2 rights and 1 up", so it is now 2 of the new rights and 1 of the new up:
+
+$$
+2 \begin{bmatrix} 1 \\ 1 \end{bmatrix} + 1 \begin{bmatrix} -1 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 3 \end{bmatrix}
+$$
+
+That is all matrix multiplication is.
+
+### Order matters
+
+**Try this.** Stand up. Turn left, then walk three steps. Go back. Walk three steps, then turn left. You end up in different places. Matrices behave the same way: $AB$ is usually not $BA$.
+
+### Some moves cannot be undone
+
+Turning the paper can be undone by turning it back. Squashing it flat onto a line cannot: many points land on the same spot, and you can no longer tell them apart.
+
+Robots meet this in real life. Hold your arm out perfectly straight. Now try to move your hand farther away without leaning or pushing your shoulder forward. You can't. In that pose, one direction has been squashed flat. It is called a [[Singularities|singularity]].
+
+**Check yourself**
+
+1. A robot moves $(2, 5)$ and then $(-2, 1)$. Where is it?
+2. A matrix sends *right* to $(0, 1)$ and *up* to $(-1, 0)$. What does it do to the paper, and where does $(3, 2)$ go?
+3. A matrix sends *right* to $(1, 2)$ and *up* to $(2, 4)$. Can it be undone?
+
+> [!success]- Answers
+> 1. At $(0, 6)$.
+> 2. It turns the paper a quarter turn to the left. $(3, 2)$ goes to $3(0, 1) + 2(-1, 0) = (-2, 3)$.
+> 3. No. Both arrows land on the same line, so the whole sheet is squashed onto it.
+
+**Stop here** if you wanted the picture. **Go on** if you want to calculate with it.
+
+---
+
+## Intermediate: use it
+
+### The working tools
+
+| Tool | Formula | A robot uses it for |
 |---|---|---|
-| **Column space** $\mathcal{R}(A)$ | $\mathbb{R}^m$ | Set of all outputs $A\mathbf{x}$ can produce |
-| **Null space** $\mathcal{N}(A)$ | $\mathbb{R}^n$ | Inputs $\mathbf{x}$ that $A$ sends to zero |
-| **Row space** $\mathcal{R}(A^T)$ | $\mathbb{R}^n$ | Orthogonal complement of the null space |
-| **Left null space** $\mathcal{N}(A^T)$ | $\mathbb{R}^m$ | Orthogonal complement of the column space |
+| Dot product | $\mathbf{a} \cdot \mathbf{b} = \sum_i a_i b_i = \lVert\mathbf{a}\rVert \lVert\mathbf{b}\rVert \cos\theta$ | How much of a force points along a motion |
+| Cross product | $\mathbf{r} \times \mathbf{F}$ | [[Torque]] from a force at a distance |
+| Length (norm) | $\lVert \mathbf{v} \rVert = \sqrt{\mathbf{v} \cdot \mathbf{v}}$ | Distance, speed, size of an error |
+| Matrix times vector | $(A\mathbf{x})_i = \sum_j A_{ij} x_j$ | Applying a rotation, a [[Jacobian_Matrix\|Jacobian]] or a camera model |
+| Transpose | $(A^T)_{ij} = A_{ji}$ | Undoing a rotation, since $R^{-1} = R^T$ |
 
-**Robotics interpretation of the Jacobian null space:** If $J(\mathbf{q})$ is a $6 \times n$ manipulator Jacobian, then $\dot{\mathbf{q}} \in \mathcal{N}(J)$ means "joint velocities that produce zero end-effector motion" — i.e. **redundant** motions the robot can execute without disturbing the task. A 7-DoF arm exploits a 1-dimensional null space to reconfigure around obstacles while holding the tool fixed.
+### Changing frames
+
+A camera reports a cup at $(0.3, 0.1)$ m in its own frame. The camera sits at $(0.5, 0.2)$ m from the robot's base, turned 90° to the left. Where is the cup for the robot? Rotate first, then shift:
+
+$$
+\mathbf{p}_{\text{base}} = R\,\mathbf{p}_{\text{cam}} + \mathbf{t}
+= \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix} \begin{bmatrix} 0.3 \\ 0.1 \end{bmatrix} + \begin{bmatrix} 0.5 \\ 0.2 \end{bmatrix}
+= \begin{bmatrix} 0.4 \\ 0.5 \end{bmatrix}
+$$
+
+A [[Homogeneous_Transformation]] packs $R$ and $\mathbf{t}$ into one matrix, so chains of frames become a product:
+
+$$
+T_{\text{base,cup}} = T_{\text{base,cam}}\; T_{\text{cam,cup}}
+$$
+
+**A habit that prevents bugs:** write both frames on every transform. Neighbouring labels must match, and they cancel.
+
+### Solving for what you want
+
+Most robot questions run backwards: *I know the result I want. What input gives it?* That is $A\mathbf{x} = \mathbf{b}$, with $\mathbf{x}$ unknown.
+
+Take the two-link arm from [[Torque_and_Force_Calculations|Torque and Force Calculations]], with links of 0.4 m and 0.3 m. The upper arm is level and the forearm points straight up. The [[Jacobian_Matrix|Jacobian]] $J$ turns joint speeds into hand velocity:
+
+$$
+\begin{bmatrix} v_x \\ v_y \end{bmatrix} = \begin{bmatrix} -0.3 & -0.3 \\ 0.4 & 0 \end{bmatrix} \begin{bmatrix} \dot q_1 \\ \dot q_2 \end{bmatrix}
+$$
+
+We want the hand to rise straight up at 0.2 m/s, so $v_x = 0$ and $v_y = 0.2$.
+
+- Second row: $0.4\,\dot q_1 = 0.2$, so $\dot q_1 = 0.5$ rad/s.
+- First row: $-0.3(\dot q_1 + \dot q_2) = 0$, so $\dot q_2 = -0.5$ rad/s.
+
+The shoulder lifts and the elbow turns back by the same amount, which keeps the forearm vertical.
+
+### When there is no exact answer
+
+| Shape of $A$ | Meaning | What to compute |
+|---|---|---|
+| Square, invertible | One answer | Solve directly |
+| Tall: more equations than unknowns | Noisy measurements that disagree | Least squares: the smallest total squared error |
+| Wide: fewer equations than unknowns | Many answers, as with a 7-joint arm | The smallest $\mathbf{x}$ that works |
+| Singular | A direction is lost | See the advanced section |
+
+The **determinant** tests a square matrix. It is the factor by which areas grow, so zero means "squashed flat". For the arm above, $\det J = 0.12$. For any pose of this arm, $\det J = 0.4 \times 0.3 \times \sin q_2$, which is zero exactly when the arm is straight or folded back on itself.
+
+**Check yourself**
+
+1. With the same arm in the same pose, what joint speeds move the hand straight back at 0.3 m/s ($v_x = -0.3$, $v_y = 0$)?
+2. A rotation matrix $R$ takes camera directions to base directions. What takes them back?
+3. You need $\mathbf{x}$ in $A\mathbf{x} = \mathbf{b}$. Why do programmers call `solve(A, b)` rather than compute $A^{-1}$?
+
+> [!success]- Answers
+> 1. Second row: $\dot q_1 = 0$. First row: $\dot q_2 = 1$ rad/s. Only the elbow moves.
+> 2. $R^T$. For a rotation, the transpose is the inverse, so nothing needs to be solved.
+> 3. It takes less work and usually loses less accuracy to rounding.
+
+**Stop here** if you can now move between frames and solve small systems. **Go on** if you want to know what happens when solving fails.
 
 ---
 
-## Matrix decompositions
+## Advanced: derive it
 
-Decompositions factor a matrix into simpler pieces that expose structure.
+### Every matrix is a turn, a stretch and a turn
 
-### Singular Value Decomposition (SVD)
+Which directions does $A$ stretch most? Maximise $\lVert A\mathbf{v} \rVert^2 = \mathbf{v}^T A^T A\,\mathbf{v}$ over unit vectors $\mathbf{v}$. With a Lagrange multiplier $\lambda$ for $\mathbf{v}^T\mathbf{v} = 1$, setting the gradient to zero gives
 
-Every real matrix $A \in \mathbb{R}^{m \times n}$ factors as:
+$$
+A^T A\,\mathbf{v} = \lambda \mathbf{v}
+$$
+
+So the special directions are eigenvectors of $A^T A$. That matrix is symmetric, so its eigenvectors $\mathbf{v}_i$ can be chosen orthonormal, and $\lambda_i = \lVert A\mathbf{v}_i \rVert^2 \ge 0$. Define the **singular values** $\sigma_i = \sqrt{\lambda_i}$ and, where $\sigma_i > 0$, set $\mathbf{u}_i = A\mathbf{v}_i / \sigma_i$. The $\mathbf{u}_i$ are orthonormal too:
+
+$$
+\mathbf{u}_i^T \mathbf{u}_j = \frac{\mathbf{v}_i^T A^T A\,\mathbf{v}_j}{\sigma_i \sigma_j} = \frac{\lambda_j\,\mathbf{v}_i^T \mathbf{v}_j}{\sigma_i \sigma_j} = \begin{cases} 1 & i = j \\ 0 & i \ne j \end{cases}
+$$
+
+Collect the columns, filling out $U$ with extra orthonormal vectors if needed, and you have the **singular value decomposition** (SVD):
 
 $$
 A = U \Sigma V^T
 $$
 
-where $U \in \mathbb{R}^{m \times m}$ and $V \in \mathbb{R}^{n \times n}$ are orthogonal and $\Sigma$ is diagonal with non-negative **singular values** $\sigma_1 \geq \sigma_2 \geq \ldots \geq 0$.
+Turn ($V^T$), stretch along the axes ($\Sigma$), turn again ($U$); either turn may include a reflection. Every real matrix has this form.
 
-SVD is the single most useful decomposition in robotics:
+### What it tells you about a robot
 
-- **Jacobian analysis:** The singular values of $J$ measure manipulability. A singular value near zero signals a **kinematic singularity** (the robot loses a DoF of end-effector motion).
-- **Pseudo-inverse:** $J^+ = V \Sigma^+ U^T$ solves the least-squares problem $\min \lVert J\dot{\mathbf{q}} - \mathbf{v}_{\text{ee}} \rVert^2$.
-- **Rank-deficient estimation:** SVD provides numerically stable least-squares solutions even when the design matrix is nearly singular.
-- **Procrustes alignment:** Given two point clouds, SVD gives the closed-form optimal rotation aligning them.
+For $\mathbf{v} = J\dot{\mathbf{q}}$:
 
-### Eigen-decomposition
+- **Lost directions.** If $\sigma_i = 0$, no joint speed moves the hand along $\mathbf{u}_i$.
+- **Free motion.** Joint speeds in the null space of $J$ move the arm but not the hand. A 7-joint arm has at least one such direction, which it can use to swing its elbow around an obstacle.
+- **Cost.** Moving along $\mathbf{u}_i$ at speed $s$ takes joint speeds of size $s / \sigma_i$. As $\sigma_i \to 0$, that blows up.
 
-For a symmetric matrix $A \in \mathbb{R}^{n \times n}$:
+### Taming the blow-up
 
-$$
-A = Q \Lambda Q^T
-$$
-
-where $Q$ is orthogonal (columns are eigenvectors) and $\Lambda$ is diagonal (eigenvalues). This works cleanly for **covariance matrices** (always symmetric PSD), **mass matrices** (symmetric PD), and stability-analysis matrices.
-
-### QR decomposition
-
-$A = QR$ with $Q$ orthogonal and $R$ upper triangular. The workhorse of least-squares regression: solving $A\mathbf{x} = \mathbf{b}$ becomes $R\mathbf{x} = Q^T\mathbf{b}$, which is fast by back-substitution.
-
-### Cholesky decomposition
-
-For a symmetric positive-definite $A$: $A = L L^T$ with $L$ lower triangular. Used everywhere in Kalman filtering and in solving the normal equations of Gauss-Newton optimization.
-
----
-
-## Linear transformations in 3D robotics
-
-### Rotations
-
-A **rotation matrix** $R \in SO(3)$ satisfies:
+The pseudoinverse $J^+ = V\Sigma^+U^T$ divides by each non-zero $\sigma_i$. Near a singularity it asks for huge joint speeds. **Damped least squares** adds a price for joint speed:
 
 $$
-R^T R = I, \quad \det(R) = +1
+\min_{\dot{\mathbf{q}}}\; \lVert J\dot{\mathbf{q}} - \mathbf{v} \rVert^2 + \mu^2 \lVert \dot{\mathbf{q}} \rVert^2
 $$
 
-SO(3) is a 3-dimensional manifold embedded in the 9-dimensional space of $3 \times 3$ matrices — rotations have 3 degrees of freedom. Rotations compose by multiplication and invert by transposition: $R^{-1} = R^T$. Representations include matrices, Euler angles, axis-angle (Rodrigues), and quaternions — see [[Rotation_Matrix]], [[Euler_Angles]], [[Axis_Angle]], [[Quaternions]].
-
-### Rigid-body transformations
-
-A **rigid-body transformation** combines a rotation and a translation. In homogeneous coordinates it is a $4 \times 4$ matrix:
+Setting the gradient to zero gives $(J^TJ + \mu^2 I)\,\dot{\mathbf{q}} = J^T\mathbf{v}$. In the SVD this replaces each factor $1/\sigma_i$ by
 
 $$
-T = \begin{bmatrix} R & \mathbf{t} \\ \mathbf{0}^T & 1 \end{bmatrix} \in SE(3)
+\frac{\sigma_i}{\sigma_i^2 + \mu^2}
 $$
 
-Composition is matrix multiplication: $T_{AC} = T_{AB} \, T_{BC}$. Inversion is closed-form:
+For $\sigma_i \gg \mu$ this is almost $1/\sigma_i$. For $\sigma_i \to 0$ it goes to zero, and it never exceeds $1/(2\mu)$. The price is accuracy: near the singularity the hand moves more slowly than you asked.
 
-$$
-T^{-1} = \begin{bmatrix} R^T & -R^T \mathbf{t} \\ \mathbf{0}^T & 1 \end{bmatrix}
-$$
+### Verify it
 
-SE(3) is the configuration space of any free-floating rigid body in 3D — the state space of a drone, a free-flying end-effector, or a camera. See [[Homogeneous_Transformation]] and [[Lie_Groups]].
+Install with `pip install numpy`.
 
----
+```python
+import numpy as np
 
-## Solving linear systems
+def jacobian(q1, q2, L1=0.4, L2=0.3):
+    s1, c1, s12, c12 = np.sin(q1), np.cos(q1), np.sin(q1 + q2), np.cos(q1 + q2)
+    return np.array([[-L1*s1 - L2*s12, -L2*s12], [L1*c1 + L2*c12, L2*c12]])
 
-The canonical problem $A\mathbf{x} = \mathbf{b}$ underlies much of robotics numerics:
+def damped(J, v, mu):
+    return np.linalg.solve(J.T @ J + mu**2 * np.eye(J.shape[1]), J.T @ v)
 
-| Shape | Name | Method |
-|---|---|---|
-| $A$ square, non-singular | Exact solve | LU decomposition, Cholesky (if SPD) |
-| $A$ tall (over-determined) | Least squares | Normal equations $A^T A \mathbf{x} = A^T \mathbf{b}$, QR, or SVD |
-| $A$ wide (under-determined) | Minimum-norm solution | Pseudo-inverse $\mathbf{x} = A^T(AA^T)^{-1}\mathbf{b}$ |
-| $A$ rank-deficient | Regularized solve | Truncated SVD, ridge regression $(A^T A + \lambda I)^{-1} A^T \mathbf{b}$ |
+# The worked example: forearm up, hand rising at 0.2 m/s
+J = jacobian(0, np.pi/2)
+print("joint speeds    ", np.linalg.solve(J, [0, 0.2]).round(2))
 
-**Robotics examples:**
-- **Forward kinematics to Cartesian velocity:** $\mathbf{v}_{\text{ee}} = J(\mathbf{q}) \dot{\mathbf{q}}$ — direct matrix-vector product.
-- **Inverse differential kinematics:** $\dot{\mathbf{q}} = J^+ \mathbf{v}_{\text{ee}}$ — pseudo-inverse. For redundant robots use damped least squares $\dot{\mathbf{q}} = (J^T J + \lambda^2 I)^{-1} J^T \mathbf{v}_{\text{ee}}$ to regularize near singularities.
-- **ICP (Iterative Closest Point) alignment:** at each iteration, solve for the rigid transform via SVD of the cross-covariance matrix.
-- **Pose graph SLAM:** factor the sparse information matrix via Cholesky to solve the maximum a posteriori (MAP) estimate of all poses.
+# The SVD rebuilds J, and the determinant is the product of the singular values
+U, S, Vt = np.linalg.svd(J)
+print("U S Vt == J     ", np.allclose(U @ np.diag(S) @ Vt, J), " product of S:", S.prod().round(3))
 
----
+# Elbow bent by only 2 degrees: ask the hand to reach outward at 0.1 m/s
+J = jacobian(0, np.radians(2)); v = np.array([0.1, 0])
+print("singular values ", np.linalg.svd(J)[1].round(4))
+exact, safe = np.linalg.pinv(J) @ v, damped(J, v, mu=0.05)
+print("exact speeds    ", exact.round(1), "rad/s")
+print("damped speeds   ", safe.round(2), "rad/s, hand moves at", (J @ safe).round(4))
 
-## Numerical hygiene
-
-Floating-point arithmetic introduces error. For robotics code:
-
-1. **Never compute $A^{-1}$ explicitly** when you only need $A^{-1}\mathbf{b}$. Use a solver (`solve(A, b)` in most libraries).
-2. **Check orthogonality** of rotation matrices by computing $\lVert R^T R - I \rVert_F$ and re-orthogonalize via SVD or quaternion-renormalization when it drifts.
-3. **Prefer Cholesky** over explicit inverse for SPD systems — twice as fast and more stable.
-4. **Condition number** $\kappa(A) = \sigma_{\max}/\sigma_{\min}$ predicts error amplification. $\kappa > 10^{12}$ in double precision means you have lost most of your significant digits.
-5. **Regularize** near singularities. Naive pseudo-inverses explode; damped least squares bounds the joint velocities.
-
----
-
-## Applications across the stack
-
-- **State representation:** robot poses ([[Pose_Representation]]), sensor readings, joint configurations
-- **Kinematics:** [[Forward_Kinematics]], [[Inverse_Kinematics]], [[Jacobian_Matrix]]
-- **Dynamics:** mass-matrix form of the [[Manipulator_Dynamics]] equation
-- **Estimation:** [[Kalman_Filter]], [[Extended_Kalman_Filter]], pose-graph [[SLAM]]
-- **Perception:** camera projection matrices, essential/fundamental matrices in multi-view geometry
-- **Learning:** gradient descent on neural network weights is linear algebra at scale
-
----
-
-## Recommended references
-
-- Gilbert Strang, *Introduction to Linear Algebra* — the standard accessible textbook
-- Sheldon Axler, *Linear Algebra Done Right* — abstract, proof-based; builds strong intuition
-- Kevin Lynch & Frank Park, *Modern Robotics*, Chapter 3 — linear algebra specifically for SE(3)
-- Gene Golub & Charles Van Loan, *Matrix Computations* — the numerical-analysis bible
-
----
-
-## Dataview Plugin Features
-
-### List of related concepts
-
-```dataview
-LIST FROM #mathematics OR #linear-algebra WHERE contains(file.outlinks, [[Linear_Algebra_for_Robotics]])
+# Aligning two point clouds: the best rotation also comes from an SVD (Kabsch)
+rng = np.random.default_rng(0); P = rng.normal(size=(50, 3))
+R_true, _ = np.linalg.qr(rng.normal(size=(3, 3))); R_true *= np.sign(np.linalg.det(R_true))
+Q = P @ R_true.T + [0.5, -0.2, 1.0]
+U, _, Vt = np.linalg.svd((P - P.mean(0)).T @ (Q - Q.mean(0)))
+D = np.diag([1, 1, np.sign(np.linalg.det(Vt.T @ U.T))])      # keeps a rotation from becoming a reflection
+print("rotation found  ", np.allclose(Vt.T @ D @ U.T, R_true))
 ```
+
+Expected output:
+
+```
+joint speeds     [ 0.5 -0.5]
+U S Vt == J      True  product of S: 0.12
+singular values  [0.7615 0.0055]
+exact speeds     [  7.2 -16.7] rad/s
+damped speeds    [ 0.08 -0.2 ] rad/s, hand moves at [ 0.0012 -0.0018]
+rotation found   True
+```
+
+Read the middle three lines closely. The exact answer asks the elbow for almost 17 rad/s to creep outward at 0.1 m/s. Damping cuts that to 0.2 rad/s, but the hand now barely moves outward at all, and it drifts slightly sideways. Damping does not remove the singularity. It chooses a safe failure over a violent one.
+
+### Which decomposition when
+
+| Decomposition | Needs | Use it for |
+|---|---|---|
+| LU | Square, invertible | One-off solves |
+| Cholesky, $A = LL^T$ | Symmetric positive definite | Mass matrices, covariances, [[Kalman_Filter\|Kalman filters]]; about half the work of LU |
+| QR, $A = QR$ | Any | Least squares, more accurately than forming $A^TA$ |
+| Eigen, $A = Q\Lambda Q^T$ | Symmetric | Principal axes of inertia or uncertainty |
+| SVD | Any | Rank, singularities, pseudoinverse, alignment |
+
+### Where it breaks
+
+- **Mixed units.** A full Jacobian has rows in metres and rows in radians. Its singular values then change when you switch from metres to millimetres, so compare them only after choosing a length scale.
+- **Rounding.** The condition number $\kappa = \sigma_{\max}/\sigma_{\min}$ says how much errors can grow. Double precision carries about 16 digits, and you can lose about $\log_{10}\kappa$ of them. Forming $A^TA$ squares $\kappa$.
+- **Drifting rotations.** Multiplying many rotation matrices slowly spoils $R^TR = I$. Re-orthogonalise from time to time, or use [[Quaternions]].
+- **Rotations are not a vector space.** Adding two rotation matrices does not give a rotation. That is where [[Lie_Groups]] begin.
+
+**Check yourself**
+
+1. Show that damped least squares never asks for more than $\lVert\mathbf{v}\rVert / (2\mu)$ of joint speed.
+2. The hand of a straight arm cannot move outward. What does the same SVD say about pushing outward?
+3. In the code, set `mu=0.005`. What do you gain and what do you risk?
+
+> [!success]- Answers
+> 1. The factor $\sigma/(\sigma^2 + \mu^2)$ is largest where its derivative is zero, at $\sigma = \mu$, where it equals $1/(2\mu)$. $U$ and $V$ do not change lengths, so the bound carries over to $\lVert\dot{\mathbf{q}}\rVert$.
+> 2. Torques are $J^T\mathbf{F} = V\Sigma^T U^T\mathbf{F}$. Along the lost direction $\sigma = 0$, so the push needs no joint torque. What you cannot move, you can brace against for free.
+> 3. The hand reaches about 0.055 m/s, over half of what you asked. The joints now need up to 9 rad/s, which may exceed what your motors can do. Real controllers often raise $\mu$ only as the arm nears a singularity.
+
+---
+
+## Where to go next
+
+- **Backward:** [[Torque_and_Force_Calculations|Torque and Force Calculations]] uses the same arm.
+- **Sideways:** [[Calculus_for_Robotics]], [[Probability_and_Statistics_for_Robotics]]
+- **Forward:** [[Rotation_Matrix]], [[Homogeneous_Transformation]], [[Jacobian_Matrix]], [[Singularities]]
+
+**Books:** Gilbert Strang, *Introduction to Linear Algebra*. Sheldon Axler, *Linear Algebra Done Right*. Kevin Lynch and Frank Park, *Modern Robotics*, chapter 3. Gene Golub and Charles Van Loan, *Matrix Computations*.

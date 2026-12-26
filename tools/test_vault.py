@@ -105,8 +105,14 @@ class LearningPaths(unittest.TestCase):
                 for p in b.prereq[n.path]:
                     self.assertIn(p.path, seen, f'{n.name} comes before its prerequisite {p.name}')
                 seen.add(n.path)
-        self.assertTrue(any(n.path.startswith('02_') for n in stages[1][2]))
+        for stage in stages[:2]:
+            self.assertTrue(any(n.path.startswith('02_') for n in stage[2]), f'no maths in {stage[0]}')
         self.assertEqual({n.frontmatter['level'] for n in stages[0][2]}, {'beginner'})
+
+
+    def test_layered_notes_link_to_the_right_depth(self):
+        b = vault.Book(vault.Vault()); n = next(n for n in b.notes if n.name == 'Torque_and_Force_Calculations')
+        self.assertIn('[[Torque_and_Force_Calculations#Intermediate use it|', vault.depth_link(b, n, 'intermediate'))
 
 
 class Tags(unittest.TestCase):

@@ -1133,9 +1133,9 @@ def page_frontier(b: Book) -> str:
 # `with_prerequisites` adds whatever these notes build on.
 STUDENT_PATH = [
     ('Beginner: feel it', 'School maths is enough. Stop here with a sound picture of how a robot moves and corrects itself.',
-     ['Robotics', 'Degrees_of_Freedom', 'Torque_and_Force_Calculations', 'Control_Theory_Overview', 'PID_Control']),
+     ['Robotics', 'Degrees_of_Freedom', 'Linear_Algebra_for_Robotics', 'Torque_and_Force_Calculations', 'Control_Theory_Overview', 'PID_Control']),
     ('Intermediate: use it', 'Maths first, then motion, sensing, planning and control. Stop here able to calculate and program the core of a robot.',
-     ['Linear_Algebra_for_Robotics', 'Calculus_for_Robotics', 'Probability_and_Statistics_for_Robotics', 'Rotation_Matrix',
+     ['Calculus_for_Robotics', 'Probability_and_Statistics_for_Robotics', 'Rotation_Matrix',
       'Forward_Kinematics', 'Jacobian_Matrix', 'Inverse_Kinematics', 'Dynamics', 'Sensors', 'Kalman_Filter', 'Localization',
       'Path_Planning', 'Trajectory_Planning', 'State_Space_Representation']),
     ('Advanced: derive it', 'Where the methods come from, how they are optimised, and where they fail.',
@@ -1157,6 +1157,14 @@ def with_prerequisites(b: Book, names: list, seen: set) -> list:
     for name in names:
         visit(by[name])
     return out
+
+
+def depth_link(b: Book, n: Note, depth: str) -> str:
+    """A link to one depth of a layered note, or to the whole note if it is not layered."""
+    if depth not in (n.frontmatter.get('depths') or []):
+        return b.link(n)
+    head = re.search(rf'^## ({depth.capitalize()}\b.*)$', n.body, re.M).group(1).strip()
+    return f'[[{n.name}#{re.sub(r"[:#|^]", "", head)}|{b.title(n)}: {depth} section]]'      # Obsidian ignores these characters in heading links
 
 
 def student_stages(b: Book) -> list:
@@ -1204,9 +1212,13 @@ def page_paths(b: Book) -> str:
     for name, desc, ns in personas:
         if ns is None:
             L.append(f'### {name}\n\n{desc}\n'); i = 1
-            for title, about, stage in student_stages(b):
-                rows = '\n'.join(f'{k}. {b.link(n)} · *{n.frontmatter.get("level")}*' for k, n in enumerate(stage, i)); i += len(stage)
-                L.append(f'#### {title}\n\n{about}\n\n{rows}\n')
+            met = []
+            for depth, (title, about, stage) in zip(DEPTHS, student_stages(b)):
+                deeper = ' · '.join(depth_link(b, n, depth) for n in met if depth in n.frontmatter['depths'])
+                deeper = f'**Go deeper first,** in notes you have met: {deeper}\n\n' if deeper else ''
+                rows = '\n'.join(f'{k}. {depth_link(b, n, depth)} · *{n.frontmatter.get("level")}*' for k, n in enumerate(stage, i)); i += len(stage)
+                L.append(f'#### {title}\n\n{about}\n\n{deeper}{rows}\n')
+                met += [n for n in stage if n.frontmatter.get('depths')]
             continue
         L.append(f'### {name}\n\n{desc}\n{read_first(ns)}\n{path(ns)}\n')
     L.append('## Paths through each subfield\n')
