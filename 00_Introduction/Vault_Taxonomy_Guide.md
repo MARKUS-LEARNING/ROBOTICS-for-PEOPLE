@@ -152,6 +152,7 @@ key_takeaways:
 | `related` | no | 2–5 wikilinks | Graph edges without cluttering prose |
 | `key_takeaways` | no | 3–5 short lines | The summary agents read first |
 | `aliases` | no | alternative names | Obsidian link suggestions |
+| `depths` | no | 2 or 3 of beginner, intermediate, advanced | A layered note: one idea taught at several depths, each in its own section (`## Beginner`, `## Intermediate`, `## Advanced`). `level` is the first depth. |
 | `as_of` | no (expected in fast-moving subfields) | `YYYY-MM` | When the note's state-of-the-art content was last checked against current sources. Drives the site's "Current as of" badge, [[Whats_New\|What's New]] and the Frontier's "Behind the cutting edge" list |
 | `sources` | at least 3 with `as_of` | `"Author or org (Year). Title. URL"` | Citations for people and agents; every URL is checked |
 
@@ -180,6 +181,8 @@ python3 tools/vault.py obsidian-check   # compare with Obsidian's own index (nee
 python3 tools/vault.py pages --write    # rebuild Subfield_Atlas, Frontier and Learning_Paths from the notes
 python3 tools/vault.py fix-links        # find links that misspell an existing note; --write repoints them
 python3 tools/vault.py trim-related     # find related: links to missing notes nothing else mentions; --write removes them
+python3 tools/vault.py queue            # notes still to bring up to date (as_of + 3 sources), most urgent first
+python3 tools/vault.py suggest-tags     # vocabulary tags a note discusses but does not carry (you decide which to add)
 ```
 
 The [[Subfield_Atlas]], [[Learning_Paths]], [[Frontier]] and [[Whats_New|What's New]] pages are generated from every note's frontmatter. After adding or editing notes, run `pages --write` and commit the result; CI fails if they are out of date.
@@ -196,7 +199,12 @@ python3 tools/sitebuild.py prep --quartz .quartz        # copy the vault, compil
 python3 tools/sitebuild.py export --out .quartz/public  # llms.txt, graph.json, raw/, explore/
 ```
 
-Every citation in a note's `sources:` is checked by `python3 tools/check_sources.py`: each URL must answer, and arXiv titles must match arXiv's own record. CI runs it on every pull request.
+Every citation in a note's `sources:` is checked by `python3 tools/check_sources.py`, and CI runs it on every pull request:
+
+- A link that is gone (404, 410, unknown host, refused connection) fails the check.
+- An arXiv citation whose title does not match arXiv's own record fails the check.
+- A site that refuses or cannot serve automated requests (403, a timeout, a server error, an unverifiable certificate) is listed as *blocked* and does not fail; check those by hand.
+- Prefer stable links: a DOI or the publisher's page over a university repository copy.
 
 On the site, each note opens with a strip showing its level, status, subfields and what to read first. Dataview queries are compiled to static lists and tables, and links to notes not written yet show as plain text.
 

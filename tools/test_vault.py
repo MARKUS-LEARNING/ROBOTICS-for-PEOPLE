@@ -80,6 +80,22 @@ class Freshness(unittest.TestCase):
         self.assertIn('## Recently added', out)
 
 
+class Depths(unittest.TestCase):
+    FM = 'title: T\nlevel: beginner\ndepths:\n  - beginner\n  - intermediate\n  - advanced\n'
+
+    def rules(self, body, fm=FM):
+        L = vault.Lint(); vault.check_depths(note(body, fm=fm), L)
+        return {r for _, r, _, _ in L.items}
+
+    def test_matching_sections_pass(self):
+        self.assertEqual(self.rules('## Beginner: feel it\n\n## Intermediate: use it\n\n## Advanced: derive it\n'), set())
+
+    def test_missing_section_and_wrong_level_fail(self):
+        self.assertEqual(self.rules('## Beginner\n\n## Advanced\n'), {'depths-sections'})
+        self.assertEqual(self.rules('## Intermediate\n\n## Advanced\n', 'title: T\nlevel: advanced\ndepths:\n  - intermediate\n  - advanced\n'), {'depths-level'})
+        self.assertEqual(self.rules('', 'title: T\ndepths:\n  - advanced\n  - beginner\n'), {'depths-value'})
+
+
 class Tags(unittest.TestCase):
     def test_inline_tags_need_whitespace(self):
         n = note('#start and mid #ok, "#quoted" x#no `#code` #123 #v2/sub')
@@ -97,6 +113,14 @@ class Tags(unittest.TestCase):
         self.assertEqual(tm.canonical('human factors'), 'human-factors')
         self.assertIsNone(tm.canonical('robotics'))
         self.assertIsNone(tm.canonical('tutorial'))   # becomes `type: tutorial`
+
+
+class SuggestTags(unittest.TestCase):
+    def test_phrases_headings_and_existing(self):
+        n = note('# Model Predictive Control\nMPC solves an optimal control problem. Optimal control again.\n'
+                 'A word on kalman.\n', fm='title: T\ntags:\n  - mpc\n')
+        got = vault.suggest_tags(n, ['mpc', 'optimal-control', 'kalman-filter', 'model-predictive-control'], min_hits=2)
+        self.assertEqual(got, ['model-predictive-control', 'optimal-control'])   # mpc already tagged; kalman alone is not "kalman filter"
 
 
 if __name__ == '__main__':

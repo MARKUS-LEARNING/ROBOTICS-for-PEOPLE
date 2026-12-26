@@ -36,7 +36,7 @@ related:
 
 ## Key Components of Robotics
 
-1. **Mechanical Design**: The physical structure of a robot — its [[Links_(DoF)|links]], [[Joints_(DoF)|joints]], and [[Actuator|actuators]] — determines what it can physically do. A 6-axis industrial arm like the FANUC M-20iA has a 1,811 mm reach and 35 kg payload capacity; those numbers come directly from link lengths, joint ranges, and structural stiffness.
+1. **Mechanical Design**: The physical structure of a robot — its [[Links|links]], [[Joints|joints]], and [[Actuator|actuators]] — determines what it can physically do. A 6-axis industrial arm like the FANUC M-20iA has a 1,811 mm reach and 35 kg payload capacity; those numbers come directly from link lengths, joint ranges, and structural stiffness.
 
 2. **[[Sensors]]**: Robots perceive the world through sensors — [[Camera_Systems|cameras]], [[LIDAR]], [[IMU_Sensors|IMUs]], force/torque sensors, encoders. A joint encoder on a servo motor typically provides 4,096–262,144 counts per revolution, giving position resolution on the order of $0.001°$. Sensor fusion combines these modalities into a coherent state estimate.
 
@@ -46,7 +46,7 @@ related:
 
 5. **[[Artificial_Intelligence|Artificial Intelligence]]**: Enables robots to handle uncertainty and adapt. Classical AI provides path planning (e.g., [[Path_Planning|A*, RRT]]); modern deep learning enables vision-based grasping, [[Reinforcement_Learning_for_Robots|reinforcement learning]] for locomotion, and [[Vision-Language-Action_Models|foundation models]] for task planning from natural language.
 
-6. **[[Human-Robot_Interaction|Human-Robot Interaction]]**: [[Collaborative_Robots|Cobots]] like the Universal Robots UR5e limit contact forces to < 150 N (per ISO/TS 15066) via force-limited joints and power monitoring, enabling cage-free operation alongside humans.
+6. **[[Human-Robot_Interaction|Human-Robot Interaction]]**: [[Collaborative_Robots|Cobots]] like the Universal Robots UR5e can limit their own power and contact force. That does not make an application safe by itself. ISO/TS 15066 (a technical specification from the International Organization for Standardization) sets different limits for each body region, for example 65 N on the face and 140 N on the hands in sustained contact. Whether a robot may run without a fence depends on a risk assessment of the whole application: tool, workpiece, speed and layout ([force limits by body region](https://arxiv.org/abs/2311.13814)).
 
 ---
 

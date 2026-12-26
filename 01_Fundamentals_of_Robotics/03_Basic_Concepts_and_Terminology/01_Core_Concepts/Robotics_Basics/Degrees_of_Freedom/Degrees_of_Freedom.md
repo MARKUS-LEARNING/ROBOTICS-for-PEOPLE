@@ -19,8 +19,8 @@ author: Jordan_Smith
 date: 2025-04-27
 last_reviewed: 2026-04-25
 related:
-  - "[[Joints_(DoF)]]"
-  - "[[Links_(DoF)]]"
+  - "[[Joints]]"
+  - "[[Links]]"
   - "[[Grübler's_Formula]]"
   - "[[Configuration_Space]]"
   - "[[Workspace_Analysis]]"

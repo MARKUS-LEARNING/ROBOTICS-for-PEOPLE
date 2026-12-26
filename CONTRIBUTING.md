@@ -55,6 +55,11 @@ Commit what `pages --write` changes. Continuous integration runs the same checks
 
 - **Writing style:** clear, concise and technical, but written so a newcomer can follow. Explain from first principles before the formalism.
 - **Structure:** the deepest entries follow the keystone template: where the word comes from → first principles → maths and physics → a worked example → tooling → a reading list.
+- **Three depths:** core notes teach one idea at three depths, so readers can stop where they like. See [Torque and Force Calculations](03_Kinematics_and_Dynamics/02_Dynamics_of_Robot_Manipulators/02_Formulations_and_Calculation/Torque_and_Force_Calculations.md) for the pattern.
+  - `## Beginner`: feel it. School maths only, one physical picture.
+  - `## Intermediate`: use it. The working equation, a worked example and numbers you can check.
+  - `## Advanced`: derive it. Where the equation comes from, code that verifies it, and where it breaks.
+  - Each depth says what it needs, ends with a few questions and answers, and tells the reader whether to stop or go on. List the depths in `depths:` and set `level:` to the first one. Put only the beginner section's needs in `prerequisites:`.
 - **Formatting:** Markdown, with LaTeX maths (`$...$`, `$$...$$`) and fenced code blocks that are always closed.
 - **Citations:** always cite your sources and give credit to original authors.
 
@@ -62,9 +67,9 @@ Commit what `pages --write` changes. Continuous integration runs the same checks
 
 This project is licensed under the MIT License. By contributing, you agree that your contributions will be licensed under its terms.
 
-## AI Agent
+## How notes are made
 
-I built an AI agent in Mistral, accessing an extensive dataset of top robotics textbooks, research papers, and deep research conducted by Gemini 2.5, ChatGPT, Claude. Each tool is used to cross-reference content, equations, and linting code for syntax. This is an opportunity for contributions from the community to build out content as the field continues to grow rapidly.
+Notes are researched and drafted with Claude, then checked before merging: equations and examples recomputed, code run, sources verified with `tools/check_sources.py`. Contributions are reviewed the same way.
 
 ## Review Process
 

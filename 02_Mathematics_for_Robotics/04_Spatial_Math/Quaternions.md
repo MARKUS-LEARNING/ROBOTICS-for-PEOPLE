@@ -68,7 +68,7 @@ $$
 
 For unit quaternions, $q^{-1} = q^* = [w, -x, -y, -z]$ (the conjugate).
 
-In practice libraries give you a single `rotate(q, v)` function that does the sandwich product in-place with $\sim 15$ floating-point multiplies — cheaper than the $9$ mul + $6$ add of a rotation-matrix multiply only when the rotation is constructed fresh each call.
+In practice libraries give you a single `rotate(q, v)` function that does the sandwich product in-place with about 15 to 18 multiplications, depending on how it is written. A rotation matrix needs only 9, so to rotate many vectors by the same rotation, convert to a matrix first. Quaternions win when you *compose* rotations: 16 multiplications against 27.
 
 ---
 
@@ -119,7 +119,7 @@ Several numerically stable formulations exist (Shepperd's method, the trace-base
 **Advantages over Euler angles:**
 - No [[Gimbal_Lock]] singularities
 - Smooth interpolation (SLERP) between two orientations
-- Convention-free — there are 24 Euler-angle conventions and they disagree
+- Convention-free — there are 24 Euler-angle conventions (12 axis sequences, each intrinsic or extrinsic) and they disagree
 
 **Advantages over rotation matrices:**
 - 4 numbers instead of 9
