@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" font-family="Helvetica, Arial, sans-serif" font-size="16" role="img" aria-label="A square grid before and after a matrix. The right arrow lands at (1, 1), the up arrow at (-1, 1), and the point (2, 1) lands at (1, 3).">
+<defs><marker id="b" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" viewBox="0 0 8 8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1d4ed8"/></marker><marker id="r" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" viewBox="0 0 8 8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c2410c"/></marker><marker id="g" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" viewBox="0 0 8 8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#475569"/></marker></defs>
+<rect width="660" height="300" fill="#ffffff"/>
+<line x1="70.0" y1="250.0" x2="70.0" y2="162.0" stroke="#cbd5e1" stroke-width="1.5" />
+<line x1="114.0" y1="250.0" x2="114.0" y2="162.0" stroke="#cbd5e1" stroke-width="1.5" />
+<line x1="158.0" y1="250.0" x2="158.0" y2="162.0" stroke="#cbd5e1" stroke-width="1.5" />
+<line x1="202.0" y1="250.0" x2="202.0" y2="162.0" stroke="#cbd5e1" stroke-width="1.5" />
+<line x1="70.0" y1="250.0" x2="202.0" y2="250.0" stroke="#cbd5e1" stroke-width="1.5" />
+<line x1="70.0" y1="206.0" x2="202.0" y2="206.0" stroke="#cbd5e1" stroke-width="1.5" />
+<line x1="70.0" y1="162.0" x2="202.0" y2="162.0" stroke="#cbd5e1" stroke-width="1.5" />
+<line x1="70.0" y1="250.0" x2="158.0" y2="250.0" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="158.0" y1="250.0" x2="158.0" y2="206.0" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="70.0" y1="250.0" x2="114.0" y2="250.0" stroke="#1d4ed8" stroke-width="5" marker-end="url(#b)"/>
+<line x1="70.0" y1="250.0" x2="70.0" y2="206.0" stroke="#c2410c" stroke-width="5" marker-end="url(#r)"/>
+<circle cx="158.0" cy="206.0" r="7" fill="#0f172a"/>
+<line x1="470.0" y1="250.0" x2="382.0" y2="162.0" stroke="#cbd5e1" stroke-width="1.5" />
+<line x1="514.0" y1="206.0" x2="426.0" y2="118.0" stroke="#cbd5e1" stroke-width="1.5" />
+<line x1="558.0" y1="162.0" x2="470.0" y2="74.0" stroke="#cbd5e1" stroke-width="1.5" />
+<line x1="602.0" y1="118.0" x2="514.0" y2="30.0" stroke="#cbd5e1" stroke-width="1.5" />
+<line x1="470.0" y1="250.0" x2="602.0" y2="118.0" stroke="#cbd5e1" stroke-width="1.5" />
+<line x1="426.0" y1="206.0" x2="558.0" y2="74.0" stroke="#cbd5e1" stroke-width="1.5" />
+<line x1="382.0" y1="162.0" x2="514.0" y2="30.0" stroke="#cbd5e1" stroke-width="1.5" />
+<line x1="470.0" y1="250.0" x2="558.0" y2="162.0" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="558.0" y1="162.0" x2="514.0" y2="118.0" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="470.0" y1="250.0" x2="514.0" y2="206.0" stroke="#1d4ed8" stroke-width="5" marker-end="url(#b)"/>
+<line x1="470.0" y1="250.0" x2="426.0" y2="206.0" stroke="#c2410c" stroke-width="5" marker-end="url(#r)"/>
+<circle cx="514.0" cy="118.0" r="7" fill="#0f172a"/>
+<text x="136" y="40" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle" aria-hidden="true">Before</text><text x="136" y="40" fill="#0f172a" text-anchor="middle">Before</text>
+<text x="400" y="40" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle" aria-hidden="true">After</text><text x="400" y="40" fill="#0f172a" text-anchor="middle">After</text>
+<text x="106" y="276" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle" aria-hidden="true">right</text><text x="106" y="276" fill="#1d4ed8" text-anchor="middle">right</text>
+<text x="62" y="210" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="end" aria-hidden="true">up</text><text x="62" y="210" fill="#c2410c" text-anchor="end">up</text>
+<text x="168" y="194" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="start" aria-hidden="true">(2, 1)</text><text x="168" y="194" fill="#0f172a" text-anchor="start">(2, 1)</text>
+<text x="528" y="216" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="start" aria-hidden="true">(1, 1)</text><text x="528" y="216" fill="#1d4ed8" text-anchor="start">(1, 1)</text>
+<text x="414" y="212" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="end" aria-hidden="true">(-1, 1)</text><text x="414" y="212" fill="#c2410c" text-anchor="end">(-1, 1)</text>
+<text x="528" y="112" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="start" aria-hidden="true">(1, 3)</text><text x="528" y="112" fill="#0f172a" text-anchor="start">(1, 3)</text>
+<line x1="262" y1="180" x2="350" y2="180" stroke="#475569" stroke-width="3" marker-end="url(#g)"/>
+<text x="304" y="166" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle" aria-hidden="true">matrix</text><text x="304" y="166" fill="#475569" text-anchor="middle">matrix</text>
+</svg>
