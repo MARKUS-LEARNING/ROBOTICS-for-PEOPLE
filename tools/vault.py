@@ -338,6 +338,25 @@ def wikilink_target(s) -> Link | None:
     return parse_link(m.group(2), False, 'frontmatter') if m else None
 
 
+DEPTHS = ['beginner', 'intermediate', 'advanced']
+
+
+def check_depths(n: Note, L: Lint):
+    """A layered note teaches one idea at several depths. Its `depths:` must match its `## Beginner`,
+    `## Intermediate` and `## Advanced` sections, in that order, and `level` must be the first depth."""
+    depths = n.frontmatter.get('depths')
+    if not isinstance(depths, list):
+        return
+    bad = [d for d in depths if d not in DEPTHS]
+    if bad or depths != sorted(set(depths), key=DEPTHS.index):
+        L.add('error', 'depths-value', n.path, f'`depths` must be in the order {DEPTHS}, without repeats'); return
+    found = [m.lower() for m in re.findall(r'^## (Beginner|Intermediate|Advanced)\b', strip_code(n.body), re.M)]
+    if found != depths:
+        L.add('error', 'depths-sections', n.path, f'`depths` is {depths} but the sections found are {found}')
+    if n.frontmatter.get('level') != depths[0]:
+        L.add('error', 'depths-level', n.path, f'`level` must be the first depth, `{depths[0]}`')
+
+
 def check_note(n: Note, v: Vault, schema: dict, tm: TagMap, subfields: set, L: Lint):
     if n.fm_text is None:
         L.add('error', 'frontmatter-missing', n.path, 'no YAML frontmatter'); return
@@ -391,6 +410,7 @@ def check_note(n: Note, v: Vault, schema: dict, tm: TagMap, subfields: set, L: L
                         L.add('warning' if f == 'related' else 'error', f'{f}-unresolved', n.path, f'`{f}` points to missing note [[{lk.target}]]')
     if fm.get('as_of') and len(fm.get('sources') or []) < 3:
         L.add('error', 'sources-required', n.path, f'a note with `as_of` needs at least 3 `sources` (has {len(fm.get("sources") or [])})')
+    check_depths(n, L)
     if unclosed_fence(n.body):
         L.add('error', 'fence-unclosed', n.path, 'the note ends inside a code block that is never closed (run `vault.py fix-fences --write`)')
     for t in n.invalid_tags:

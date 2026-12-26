@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="16" role="img" aria-label="A straight two-link arm held level. Weights of 19.6, 9.8 and 14.7 newtons pull down at 0.2, 0.55 and 0.7 metres from the shoulder.">
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" viewBox="0 0 8 8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c2410c"/></marker>
+<marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#475569"/></marker></defs>
+<rect width="760" height="330" fill="#ffffff"/>
+<rect x="30" y="60" width="26" height="90" fill="#cbd5e1"/>
+<line x1="70" y1="105" x2="390" y2="105" stroke="#1e3a8a" stroke-width="20" stroke-linecap="round"/>
+<line x1="390" y1="105" x2="630" y2="105" stroke="#3b82f6" stroke-width="16" stroke-linecap="round"/>
+<rect x="612" y="82" width="46" height="46" rx="4" fill="#0f172a"/>
+<circle cx="70" cy="105" r="17" fill="#fff" stroke="#0f172a" stroke-width="4"/><circle cx="390" cy="105" r="14" fill="#fff" stroke="#0f172a" stroke-width="4"/>
+<g fill="#0f172a" text-anchor="middle"><text x="80" y="42">Shoulder</text><text x="390" y="42">Elbow</text><text x="635" y="42">Payload 1.5 kg</text><text x="230" y="78">Link 1: 2 kg</text><text x="510" y="78">Link 2: 1 kg</text></g>
+<g stroke="#c2410c" stroke-width="4" marker-end="url(#a)"><line x1="230" y1="118" x2="230" y2="188"/><line x1="510" y1="118" x2="510" y2="158"/><line x1="630" y1="132" x2="630" y2="176"/></g>
+<g fill="#9a3412"><text x="240" y="172">19.6 N</text><text x="520" y="162">9.8 N</text><text x="642" y="172">14.7 N</text></g>
+<g stroke="#475569" stroke-width="1.5" marker-start="url(#b)" marker-end="url(#b)"><line x1="70" y1="215" x2="230" y2="215"/><line x1="70" y1="252" x2="510" y2="252"/><line x1="70" y1="289" x2="630" y2="289"/></g>
+<g fill="#334155"><text x="125" y="208">0.20 m</text><text x="265" y="245">0.55 m</text><text x="325" y="282">0.70 m</text></g>
+</svg>

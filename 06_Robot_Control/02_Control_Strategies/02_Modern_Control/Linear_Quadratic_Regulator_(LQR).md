@@ -72,7 +72,7 @@ $$
 A^T P + PA - PBR^{-1}B^T P + Q = 0
 $$
 
-where $P$ is the solution to the ARE, which is a symmetric positive definite matrix.
+where $P$ is the solution to the ARE, the symmetric positive semi-definite stabilizing solution. It exists when $(A, B)$ is **stabilizable** (every unstable mode can be reached by the input) and $(A, Q^{1/2})$ is **detectable** (every unstable mode shows up in the cost).
 
 ### Optimal Control Law
 
@@ -88,7 +88,7 @@ $$
 K = R^{-1} B^T P
 $$
 
-This control law ensures that the system is stabilized and the cost function is minimized.
+Under those two conditions, this law stabilizes the linear model and minimizes the cost. On a real, nonlinear robot the guarantee holds only near the point where you linearized, and only while the actuators are not saturated.
 
 ---
 
