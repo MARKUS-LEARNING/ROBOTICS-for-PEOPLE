@@ -1136,11 +1136,10 @@ def page_frontier(b: Book) -> str:
 # `with_prerequisites` adds whatever these notes build on.
 STUDENT_PATH = [
     ('Beginner: feel it', 'School maths is enough. Stop here with a sound picture of how a robot moves and corrects itself.',
-     ['Robotics', 'Degrees_of_Freedom', 'Linear_Algebra_for_Robotics', 'Calculus_for_Robotics', 'Torque_and_Force_Calculations', 'Control_Theory_Overview', 'PID_Control',
+     ['Robotics', 'Degrees_of_Freedom', 'Linear_Algebra_for_Robotics', 'Rotation_Matrix', 'Homogeneous_Transformation', 'Calculus_for_Robotics', 'Torque_and_Force_Calculations', 'Control_Theory_Overview', 'PID_Control',
       'Probability_and_Statistics_for_Robotics']),
-    ('Intermediate: use it', 'Maths first, then motion, sensing, planning and control. Stop here able to calculate and program the core of a robot.',
-     ['Rotation_Matrix',
-      'Forward_Kinematics', 'Jacobian_Matrix', 'Inverse_Kinematics', 'Dynamics', 'Sensors', 'Kalman_Filter', 'Localization',
+    ('Intermediate: use it', 'The same maths one level deeper, then motion, sensing, planning and control. Stop here able to calculate and program the core of a robot.',
+     ['Forward_Kinematics', 'Jacobian_Matrix', 'Inverse_Kinematics', 'Dynamics', 'Sensors', 'Kalman_Filter', 'Localization',
       'Path_Planning', 'Trajectory_Planning', 'State_Space_Representation']),
     ('Advanced: derive it', 'Where the methods come from, how they are optimised, and where they fail.',
      ['Lie_Groups', 'Product_of_Exponentials', 'Singularities', 'Computed_Torque_Control', 'Linear_Quadratic_Regulator_(LQR)',

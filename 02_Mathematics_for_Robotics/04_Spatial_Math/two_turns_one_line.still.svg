@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 340" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Animation: an arm with two equal links. The shoulder turns one way and the elbow turns back twice as fast. The hand slides back and forth along a straight line.">
+<style>.o{transform:translate(330px,170px) rotate(-36.0deg);}.i{transform:translate(431.1px,96.5px) rotate(36.0deg);}</style><defs></defs>
+<rect width="660" height="340" fill="#fff"/>
+<path d="M455 170 L454.5 159.1 L453.1 148.3 L450.7 137.6 L447.5 127.2 L443.3 117.2 L438.3 107.5 L432.4 98.3 L425.8 89.7 L418.4 81.6 L410.3 74.2 L401.7 67.6 L392.5 61.7 L382.8 56.7 L372.8 52.5 L362.4 49.3 L351.7 46.9 L340.9 45.5 L330 45 L319.1 45.5 L308.3 46.9 L297.6 49.3 L287.2 52.5 L277.2 56.7 L267.5 61.7 L258.3 67.6 L249.7 74.2 L241.6 81.6 L234.2 89.7 L227.6 98.3 L221.7 107.5 L216.7 117.2 L212.5 127.2 L209.3 137.6 L206.9 148.3 L205.5 159.1 L205 170 L205.5 180.9 L206.9 191.7 L209.3 202.4 L212.5 212.8 L216.7 222.8 L221.7 232.5 L227.6 241.7 L234.2 250.3 L241.6 258.4 L249.7 265.8 L258.3 272.4 L267.5 278.3 L277.2 283.3 L287.2 287.5 L297.6 290.7 L308.3 293.1 L319.1 294.5 L330 295 L340.9 294.5 L351.7 293.1 L362.4 290.7 L372.8 287.5 L382.8 283.3 L392.5 278.3 L401.7 272.4 L410.3 265.8 L418.4 258.4 L425.8 250.3 L432.4 241.7 L438.3 232.5 L443.3 222.8 L447.5 212.8 L450.7 202.4 L453.1 191.7 L454.5 180.9 L455 170" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<line x1="80" y1="170" x2="580" y2="170" stroke="#15803d" stroke-width="3" stroke-dasharray="8 6"/>
+<g class="o">
+<line x1="0" y1="0" x2="125" y2="0" stroke="#1e3a8a" stroke-width="13"/>
+</g>
+<g class="i">
+<line x1="0" y1="0" x2="125" y2="0" stroke="#3b82f6" stroke-width="10"/>
+<circle cx="0" cy="0" r="9" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+<circle cx="125" cy="0" r="10" fill="#15803d" stroke="#0f172a" stroke-width="3"/>
+</g>
+<circle cx="330" cy="170" r="10" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+<text x="20" y="32" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">two turns, one straight line</text><text x="20" y="32" text-anchor="start" font-size="20" fill="#0f172a">two turns, one straight line</text>
+<text x="640" y="325" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">dashed circle: path of the elbow</text><text x="640" y="325" text-anchor="end" font-size="18" fill="#475569">dashed circle: path of the elbow</text>
+</svg>

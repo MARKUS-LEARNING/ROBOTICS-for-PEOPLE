@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Hand error caused by a small angle error, against reach. One degree costs 14 millimetres at 0.8 metres of reach.">
+<defs></defs>
+<rect width="660" height="300" fill="#fff"/>
+<line x1="70" y1="50" x2="70" y2="230" stroke="#cbd5e1" stroke-width="1"/>
+<text x="70" y="252" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0</text><text x="70" y="252" text-anchor="middle" font-size="18" fill="#475569">0</text>
+<line x1="182.5" y1="50" x2="182.5" y2="230" stroke="#cbd5e1" stroke-width="1"/>
+<text x="182.5" y="252" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0.25</text><text x="182.5" y="252" text-anchor="middle" font-size="18" fill="#475569">0.25</text>
+<line x1="295" y1="50" x2="295" y2="230" stroke="#cbd5e1" stroke-width="1"/>
+<text x="295" y="252" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0.5</text><text x="295" y="252" text-anchor="middle" font-size="18" fill="#475569">0.5</text>
+<line x1="407.5" y1="50" x2="407.5" y2="230" stroke="#cbd5e1" stroke-width="1"/>
+<text x="407.5" y="252" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0.75</text><text x="407.5" y="252" text-anchor="middle" font-size="18" fill="#475569">0.75</text>
+<line x1="520" y1="50" x2="520" y2="230" stroke="#cbd5e1" stroke-width="1"/>
+<text x="520" y="252" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">1</text><text x="520" y="252" text-anchor="middle" font-size="18" fill="#475569">1</text>
+<line x1="70" y1="230" x2="520" y2="230" stroke="#cbd5e1" stroke-width="1"/>
+<text x="62" y="235" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0</text><text x="62" y="235" text-anchor="end" font-size="18" fill="#475569">0</text>
+<line x1="70" y1="180" x2="520" y2="180" stroke="#cbd5e1" stroke-width="1"/>
+<text x="62" y="185" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">10</text><text x="62" y="185" text-anchor="end" font-size="18" fill="#475569">10</text>
+<line x1="70" y1="130" x2="520" y2="130" stroke="#cbd5e1" stroke-width="1"/>
+<text x="62" y="135" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">20</text><text x="62" y="135" text-anchor="end" font-size="18" fill="#475569">20</text>
+<line x1="70" y1="80" x2="520" y2="80" stroke="#cbd5e1" stroke-width="1"/>
+<text x="62" y="85" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">30</text><text x="62" y="85" text-anchor="end" font-size="18" fill="#475569">30</text>
+<line x1="70" y1="50" x2="70" y2="230" stroke="#475569" stroke-width="1.5"/>
+<line x1="70" y1="230" x2="520" y2="230" stroke="#475569" stroke-width="1.5"/>
+<text x="520" y="274" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">reach (m)</text><text x="520" y="274" text-anchor="end" font-size="18" fill="#475569">reach (m)</text>
+<text x="70" y="40" text-anchor="start" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">miss at the hand (mm)</text><text x="70" y="40" text-anchor="start" font-size="18" fill="#0f172a">miss at the hand (mm)</text>
+<path d="M70 230 L520 186.4" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="528" y="192.4" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0.5° error</text><text x="528" y="192.4" text-anchor="start" font-size="20" fill="#15803d">0.5° error</text>
+<path d="M70 230 L520 142.7" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="528" y="148.7" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">1° error</text><text x="528" y="148.7" text-anchor="start" font-size="20" fill="#1d4ed8">1° error</text>
+<path d="M70 230 L520 55.5" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="528" y="61.5" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">2° error</text><text x="528" y="61.5" text-anchor="start" font-size="20" fill="#c2410c">2° error</text>
+<circle cx="430" cy="160.2" r="6" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="3"/>
+<text x="426" y="188" text-anchor="middle" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">14 mm</text><text x="426" y="188" text-anchor="middle" font-size="19" fill="#1d4ed8">14 mm</text>
+</svg>

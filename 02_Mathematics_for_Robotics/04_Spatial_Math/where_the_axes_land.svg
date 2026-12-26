@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 380" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="After a turn of 30 degrees, the right arrow lands at (cos, sin) = (0.87, 0.50) and the up arrow at (minus sin, cos) = (-0.50, 0.87).">
+<defs><marker id="a1d4ed8" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" viewBox="0 0 8 8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#1d4ed8"/></marker><marker id="ac2410c" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" viewBox="0 0 8 8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#c2410c"/></marker></defs>
+<rect width="660" height="380" fill="#fff"/>
+<path d="M500 310 L499.7 298 L498.7 286 L497.2 274 L495 262.2 L492.2 250.5 L488.7 238.9 L484.7 227.6 L480.1 216.5 L474.9 205.6 L469.2 195 L462.9 184.7 L456.1 174.8 L448.7 165.3 L440.9 156.1 L432.6 147.4 L423.9 139.1 L414.7 131.3 L405.2 123.9 L395.3 117.1 L385 110.8 L374.4 105.1 L363.5 99.9 L352.4 95.3 L341.1 91.3 L329.5 87.8 L317.8 85 L306 82.8 L294 81.3 L282 80.3 L270 80 L258 80.3 L246 81.3 L234 82.8 L222.2 85 L210.5 87.8 L198.9 91.3 L187.6 95.3 L176.5 99.9 L165.6 105.1 L155 110.8 L144.7 117.1 L134.8 123.9 L125.3 131.3 L116.1 139.1 L107.4 147.4" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="270" y1="310" x2="500" y2="310" stroke="#93c5fd" stroke-width="4"/>
+<line x1="270" y1="310" x2="270" y2="80" stroke="#fdba74" stroke-width="4"/>
+<line x1="469.2" y1="195" x2="469.2" y2="310" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="155" y1="110.8" x2="155" y2="310" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="270" y1="310" x2="469.2" y2="195" stroke="#1d4ed8" stroke-width="6" marker-end="url(#a1d4ed8)"/>
+<line x1="270" y1="310" x2="155" y2="110.8" stroke="#c2410c" stroke-width="6" marker-end="url(#ac2410c)"/>
+<path d="M339 310 L338.9 306.4 L338.6 302.8 L338.2 299.2 L337.5 295.7 L336.6 292.1 L335.6 288.7 L334.4 285.3 L333 281.9 L331.5 278.7 L329.8 275.5" fill="none" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="345.9" y="293.9" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">30°</text><text x="345.9" y="293.9" text-anchor="start" font-size="20" fill="#0f172a">30°</text>
+<text x="481.2" y="189" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">(0.87, 0.50)</text><text x="481.2" y="189" text-anchor="start" font-size="20" fill="#1d4ed8">(0.87, 0.50)</text>
+<text x="143" y="102.8" text-anchor="end" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">(-0.50, 0.87)</text><text x="143" y="102.8" text-anchor="end" font-size="20" fill="#c2410c">(-0.50, 0.87)</text>
+<text x="508" y="316" text-anchor="start" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">right</text><text x="508" y="316" text-anchor="start" font-size="18" fill="#475569">right</text>
+<text x="274.6" y="70.8" text-anchor="start" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">up</text><text x="274.6" y="70.8" text-anchor="start" font-size="18" fill="#475569">up</text>
+<text x="461.2" y="336" text-anchor="middle" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">cos</text><text x="461.2" y="336" text-anchor="middle" font-size="19" fill="#1d4ed8">cos</text>
+<text x="155" y="336" text-anchor="middle" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">-sin</text><text x="155" y="336" text-anchor="middle" font-size="19" fill="#c2410c">-sin</text>
+</svg>

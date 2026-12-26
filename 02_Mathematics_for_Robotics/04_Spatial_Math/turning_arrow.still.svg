@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Animation: an arrow of length one turns about its tail. Its shadow on the horizontal axis is the cosine of the angle, and on the vertical axis the sine.">
+<style>.w{transform:translate(230px,200px) rotate(-35.0deg);}.c{transform:translate(344.7px,200px);}.s{transform:translate(230px,119.7px);}</style><defs><marker id="a0f172a" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" viewBox="0 0 8 8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#0f172a"/></marker></defs>
+<rect width="680" height="380" fill="#fff"/>
+<path d="M370 200 L369.5 187.8 L367.9 175.7 L365.2 163.8 L361.6 152.1 L356.9 140.8 L351.2 130 L344.7 119.7 L337.2 110 L329 101 L320 92.8 L310.3 85.3 L300 78.8 L289.2 73.1 L277.9 68.4 L266.2 64.8 L254.3 62.1 L242.2 60.5 L230 60 L217.8 60.5 L205.7 62.1 L193.8 64.8 L182.1 68.4 L170.8 73.1 L160 78.8 L149.7 85.3 L140 92.8 L131 101 L122.8 110 L115.3 119.7 L108.8 130 L103.1 140.8 L98.4 152.1 L94.8 163.8 L92.1 175.7 L90.5 187.8 L90 200 L90.5 212.2 L92.1 224.3 L94.8 236.2 L98.4 247.9 L103.1 259.2 L108.8 270 L115.3 280.3 L122.8 290 L131 299 L140 307.2 L149.7 314.7 L160 321.2 L170.8 326.9 L182.1 331.6 L193.8 335.2 L205.7 337.9 L217.8 339.5 L230 340 L242.2 339.5 L254.3 337.9 L266.2 335.2 L277.9 331.6 L289.2 326.9 L300 321.2 L310.3 314.7 L320 307.2 L329 299 L337.2 290 L344.7 280.3 L351.2 270 L356.9 259.2 L361.6 247.9 L365.2 236.2 L367.9 224.3 L369.5 212.2 L370 200" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="60" y1="200" x2="405" y2="200" stroke="#475569" stroke-width="1.5"/>
+<line x1="230" y1="370" x2="230" y2="25" stroke="#475569" stroke-width="1.5"/>
+<g class="w">
+<line x1="0" y1="0" x2="140" y2="0" stroke="#0f172a" stroke-width="6" marker-end="url(#a0f172a)"/>
+</g>
+<g class="c">
+<circle cx="0" cy="0" r="9" fill="#1d4ed8" stroke="#0f172a" stroke-width="3"/>
+</g>
+<g class="s">
+<circle cx="0" cy="0" r="9" fill="#c2410c" stroke="#0f172a" stroke-width="3"/>
+</g>
+<text x="430" y="150" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">blue: how far right</text><text x="430" y="150" text-anchor="start" font-size="20" fill="#1d4ed8">blue: how far right</text>
+<text x="430" y="176" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">= cosine</text><text x="430" y="176" text-anchor="start" font-size="20" fill="#1d4ed8">= cosine</text>
+<text x="430" y="226" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">red: how far up</text><text x="430" y="226" text-anchor="start" font-size="20" fill="#c2410c">red: how far up</text>
+<text x="430" y="252" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">= sine</text><text x="430" y="252" text-anchor="start" font-size="20" fill="#c2410c">= sine</text>
+<text x="430" y="80" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">length always 1</text><text x="430" y="80" text-anchor="start" font-size="20" fill="#0f172a">length always 1</text>
+</svg>
