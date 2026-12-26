@@ -64,7 +64,7 @@ Measure the distance at a right angle to the force. For a hanging weight, that i
 **With numbers.** Gravity pulls on each kilogram with about 9.81 newtons (N). Hold 1 kg at 0.5 m from the shoulder:
 
 $$
-9.81 \times 0.5 \approx 4.9 \text{ newton-metres (N·m)}
+9.81 \times 0.5 \approx 4.9 \text{ newton-metres (N}{\cdot}\text{m)}
 $$
 
 - Twice the weight gives twice the torque.
@@ -99,11 +99,11 @@ Each joint holds up everything beyond it. Add up weight times horizontal distanc
 The links are 0.4 m and 0.3 m long, and each link's weight acts at its middle. With the arm straight and level:
 
 $$
-\tau_{\text{shoulder}} = 9.81\,(2 \times 0.20 + 1 \times 0.55 + 1.5 \times 0.70) = 19.62 \text{ N·m}
+\tau_{\text{shoulder}} = 9.81\,(2 \times 0.20 + 1 \times 0.55 + 1.5 \times 0.70) = 19.62 \text{ N}{\cdot}\text{m}
 $$
 
 $$
-\tau_{\text{elbow}} = 9.81\,(1 \times 0.15 + 1.5 \times 0.30) = 5.89 \text{ N·m}
+\tau_{\text{elbow}} = 9.81\,(1 \times 0.15 + 1.5 \times 0.30) = 5.89 \text{ N}{\cdot}\text{m}
 $$
 
 Almost half of the shoulder's effort goes into holding up the arm itself.
@@ -258,7 +258,7 @@ Lifting from the level pose at only 4 rad/s² raises the shoulder torque from 19
 > [!success]- Answers
 > 1. 19.62 / 5000 = 0.0039 rad. Over 0.7 m that is about 2.7 mm, invisible to an encoder on the motor side.
 > 2. With $q_2 = 0$, the centrifugal pull on the forearm points along the arm, straight through the elbow, so it has no lever arm there. It is the beginner's door-hinge question again.
-> 3. Without the payload, lifting adds 1.67 N·m instead of 4.61 N·m. The payload is less than half of the moving mass, but it sits farthest out, and inertia grows with distance squared.
+> 3. Without the payload, lifting adds 1.67 N·m instead of 4.61 N·m. The payload is only a third of the moving mass, but it sits farthest out, and inertia grows with distance squared.
 
 ---
 

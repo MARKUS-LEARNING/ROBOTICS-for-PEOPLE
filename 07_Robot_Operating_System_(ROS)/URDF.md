@@ -199,7 +199,7 @@ For common primitives (computed about the center of mass):
 
 **Worked example (the arm above).** The upper arm is a 0.5 kg box, 0.05 × 0.05 × 0.3 m:
 
-$$I_{xx} = I_{yy} = \tfrac{0.5}{12}(0.05^2 + 0.3^2) = \tfrac{0.5}{12}(0.0925) = 0.00385\ \text{kg·m}^2, \qquad I_{zz} = \tfrac{0.5}{12}(0.05^2+0.05^2) = 0.000208\ \text{kg·m}^2$$
+$$I_{xx} = I_{yy} = \tfrac{0.5}{12}(0.05^2 + 0.3^2) = \tfrac{0.5}{12}(0.0925) = 0.00385\ \text{kg}{\cdot}\text{m}^2, \qquad I_{zz} = \tfrac{0.5}{12}(0.05^2+0.05^2) = 0.000208\ \text{kg}{\cdot}\text{m}^2$$
 
 These are about the link's centre of mass, which is why `<inertial>` carries `<origin xyz="0 0 0.15"/>`. Placeholder values such as 0.01 everywhere make the arm 2.6 times "heavier" to rotate than it is, so a simulated controller tuned on it will be badly tuned on the real robot. CAD tools (Onshape, SolidWorks, Fusion) export exact inertias; for primitives, compute them.
 
