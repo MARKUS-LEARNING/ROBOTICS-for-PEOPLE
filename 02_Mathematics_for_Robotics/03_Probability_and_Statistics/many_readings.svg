@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Animation: a distance sensor reads the same wall again and again. The reading jumps about. Counted up, 400 readings form a bell shape around 50 centimetres.">
+<style>@keyframes r{0%{transform:translate(480.9px,251.0px)}4.167%{transform:translate(313.2px,251.0px)}8.333%{transform:translate(235.0px,251.0px)}12.5%{transform:translate(284.6px,251.0px)}16.67%{transform:translate(317.5px,251.0px)}20.83%{transform:translate(227.6px,251.0px)}25%{transform:translate(460.7px,251.0px)}29.17%{transform:translate(334.9px,251.0px)}33.33%{transform:translate(421.6px,251.0px)}37.5%{transform:translate(365.1px,251.0px)}41.67%{transform:translate(390.1px,251.0px)}45.83%{transform:translate(287.8px,251.0px)}50%{transform:translate(227.4px,251.0px)}54.17%{transform:translate(251.2px,251.0px)}58.33%{transform:translate(281.7px,251.0px)}62.5%{transform:translate(321.3px,251.0px)}66.67%{transform:translate(345.4px,251.0px)}70.83%{transform:translate(290.9px,251.0px)}75%{transform:translate(256.0px,251.0px)}79.17%{transform:translate(220.5px,251.0px)}83.33%{transform:translate(438.3px,251.0px)}87.5%{transform:translate(347.7px,251.0px)}91.67%{transform:translate(434.6px,251.0px)}95.83%{transform:translate(267.7px,251.0px)}100%{transform:translate(480.9px,251.0px)}}.r{transform:translate(480.9px,251.0px);animation:r 22s linear infinite}</style><defs></defs>
+<rect width="660" height="330" fill="#fff"/>
+<line x1="60" y1="70" x2="60" y2="260" stroke="#cbd5e1" stroke-width="1"/>
+<text x="60" y="282" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">42</text><text x="60" y="282" text-anchor="middle" font-size="18" fill="#475569">42</text>
+<line x1="195" y1="70" x2="195" y2="260" stroke="#cbd5e1" stroke-width="1"/>
+<text x="195" y="282" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">46</text><text x="195" y="282" text-anchor="middle" font-size="18" fill="#475569">46</text>
+<line x1="330" y1="70" x2="330" y2="260" stroke="#cbd5e1" stroke-width="1"/>
+<text x="330" y="282" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">50</text><text x="330" y="282" text-anchor="middle" font-size="18" fill="#475569">50</text>
+<line x1="465" y1="70" x2="465" y2="260" stroke="#cbd5e1" stroke-width="1"/>
+<text x="465" y="282" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">54</text><text x="465" y="282" text-anchor="middle" font-size="18" fill="#475569">54</text>
+<line x1="600" y1="70" x2="600" y2="260" stroke="#cbd5e1" stroke-width="1"/>
+<text x="600" y="282" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">58</text><text x="600" y="282" text-anchor="middle" font-size="18" fill="#475569">58</text>
+<line x1="60" y1="70" x2="60" y2="260" stroke="#475569" stroke-width="1.5"/>
+<line x1="60" y1="260" x2="600" y2="260" stroke="#475569" stroke-width="1.5"/>
+<text x="600" y="304" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">reading (cm)</text><text x="600" y="304" text-anchor="end" font-size="18" fill="#475569">reading (cm)</text>
+<text x="60" y="60" text-anchor="start" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">how often each reading came up, out of 400</text><text x="60" y="60" text-anchor="start" font-size="18" fill="#0f172a">how often each reading came up, out of 400</text>
+<rect x="60" y="260" width="33.8" height="0" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="93.8" y="260" width="33.8" height="0" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="127.5" y="255.9" width="33.8" height="4.1" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="161.2" y="239.3" width="33.8" height="20.7" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="195" y="229" width="33.8" height="31" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="228.8" y="193.9" width="33.8" height="66.1" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="262.5" y="109.2" width="33.8" height="150.8" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="296.2" y="117.5" width="33.8" height="142.5" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="330" y="113.4" width="33.8" height="146.6" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="363.8" y="154.7" width="33.8" height="105.3" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="397.5" y="177.4" width="33.8" height="82.6" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="431.2" y="210.4" width="33.8" height="49.6" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="465" y="241.4" width="33.8" height="18.6" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="498.8" y="255.9" width="33.8" height="4.1" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="532.5" y="255.9" width="33.8" height="4.1" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="566.2" y="260" width="33.8" height="0" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<path d="M60 259.9 L66.8 259.9 L73.5 259.9 L80.3 259.8 L87 259.7 L93.8 259.6 L100.5 259.5 L107.2 259.3 L114 259 L120.7 258.7 L127.5 258.2 L134.3 257.5 L141 256.7 L147.8 255.7 L154.5 254.4 L161.2 252.8 L168 250.8 L174.7 248.3 L181.5 245.3 L188.2 241.8 L195 237.7 L201.8 232.9 L208.5 227.4 L215.3 221.2 L222 214.2 L228.8 206.5 L235.5 198.2 L242.2 189.2 L249 179.8 L255.7 170 L262.5 160.1 L269.3 150.1 L276 140.3 L282.8 131 L289.5 122.4 L296.2 114.6 L303 107.9 L309.7 102.5 L316.5 98.5 L323.2 96 L330 95.2 L336.8 96 L343.5 98.5 L350.3 102.5 L357 107.9 L363.8 114.6 L370.5 122.4 L377.2 131 L384 140.3 L390.7 150.1 L397.5 160.1 L404.3 170 L411 179.8 L417.8 189.2 L424.5 198.2 L431.2 206.5 L438 214.2 L444.7 221.2 L451.5 227.4 L458.2 232.9 L465 237.7 L471.8 241.8 L478.5 245.3 L485.3 248.3 L492 250.8 L498.8 252.8 L505.5 254.4 L512.2 255.7 L519 256.7 L525.7 257.5 L532.5 258.2 L539.3 258.7 L546 259 L552.8 259.3 L559.5 259.5 L566.2 259.6 L573 259.7 L579.8 259.8 L586.5 259.9 L593.2 259.9 L600 259.9" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="330" y1="260" x2="330" y2="74" stroke="#15803d" stroke-width="2" stroke-dasharray="6 5"/>
+<g class="r">
+<circle cx="0" cy="0" r="8" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+</g>
+<text x="338" y="92" text-anchor="start" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">true distance</text><text x="338" y="92" text-anchor="start" font-size="18" fill="#15803d">true distance</text>
+<text x="60" y="26" text-anchor="start" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">yellow dot: one reading at a time</text><text x="60" y="26" text-anchor="start" font-size="18" fill="#475569">yellow dot: one reading at a time</text>
+</svg>
