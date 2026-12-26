@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three tests that each show 90 percent success. After 10 tries the true rate could be 60 to 98 percent. After 100, 83 to 94. After 1000, 88 to 92.">
+<defs></defs>
+<rect width="700" height="280" fill="#fff"/>
+<line x1="170" y1="45" x2="170" y2="220" stroke="#cbd5e1" stroke-width="1"/>
+<text x="170" y="244" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">50%</text><text x="170" y="244" text-anchor="middle" font-size="18" fill="#475569">50%</text>
+<line x1="266" y1="45" x2="266" y2="220" stroke="#cbd5e1" stroke-width="1"/>
+<text x="266" y="244" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">60%</text><text x="266" y="244" text-anchor="middle" font-size="18" fill="#475569">60%</text>
+<line x1="362" y1="45" x2="362" y2="220" stroke="#cbd5e1" stroke-width="1"/>
+<text x="362" y="244" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">70%</text><text x="362" y="244" text-anchor="middle" font-size="18" fill="#475569">70%</text>
+<line x1="458" y1="45" x2="458" y2="220" stroke="#cbd5e1" stroke-width="1"/>
+<text x="458" y="244" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">80%</text><text x="458" y="244" text-anchor="middle" font-size="18" fill="#475569">80%</text>
+<line x1="554" y1="45" x2="554" y2="220" stroke="#cbd5e1" stroke-width="1"/>
+<text x="554" y="244" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">90%</text><text x="554" y="244" text-anchor="middle" font-size="18" fill="#475569">90%</text>
+<line x1="650" y1="45" x2="650" y2="220" stroke="#cbd5e1" stroke-width="1"/>
+<text x="650" y="244" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">100%</text><text x="650" y="244" text-anchor="middle" font-size="18" fill="#475569">100%</text>
+<line x1="262" y1="80" x2="632.8" y2="80" stroke="#1d4ed8" stroke-width="9"/>
+<circle cx="554" cy="80" r="7" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+<text x="150" y="86" text-anchor="end" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">9 of 10</text><text x="150" y="86" text-anchor="end" font-size="20" fill="#0f172a">9 of 10</text>
+<text x="254" y="68" text-anchor="start" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">60 to 98%</text><text x="254" y="68" text-anchor="start" font-size="19" fill="#1d4ed8">60 to 98%</text>
+<line x1="482.6" y1="135" x2="597" y2="135" stroke="#1d4ed8" stroke-width="9"/>
+<circle cx="554" cy="135" r="7" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+<text x="150" y="141" text-anchor="end" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">90 of 100</text><text x="150" y="141" text-anchor="end" font-size="20" fill="#0f172a">90 of 100</text>
+<text x="474.6" y="123" text-anchor="start" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">83 to 94%</text><text x="474.6" y="123" text-anchor="start" font-size="19" fill="#1d4ed8">83 to 94%</text>
+<line x1="534.7" y1="190" x2="570.4" y2="190" stroke="#1d4ed8" stroke-width="9"/>
+<circle cx="554" cy="190" r="7" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+<text x="150" y="196" text-anchor="end" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">900 of 1,000</text><text x="150" y="196" text-anchor="end" font-size="20" fill="#0f172a">900 of 1,000</text>
+<text x="526.7" y="178" text-anchor="start" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">88 to 92%</text><text x="526.7" y="178" text-anchor="start" font-size="19" fill="#1d4ed8">88 to 92%</text>
+<text x="30" y="28" text-anchor="start" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">True success rate the test cannot rule out (95%)</text><text x="30" y="28" text-anchor="start" font-size="19" fill="#475569">True success rate the test cannot rule out (95%)</text>
+<text x="650" y="270" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">success rate</text><text x="650" y="270" text-anchor="end" font-size="18" fill="#475569">success rate</text>
+</svg>

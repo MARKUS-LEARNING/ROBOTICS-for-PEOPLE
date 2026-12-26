@@ -18,6 +18,7 @@ BLUE, RED, GREEN, SOFT = '#1d4ed8', '#c2410c', '#15803d', '#dbeafe'
 L1, L2 = 0.4, 0.3                                        # the two-link arm used throughout the notes
 LA = '02_Mathematics_for_Robotics/01_Linear_Algebra/'
 CA = '02_Mathematics_for_Robotics/02_Calculus/'
+PR = '02_Mathematics_for_Robotics/03_Probability_and_Statistics/'
 TQ = '03_Kinematics_and_Dynamics/02_Dynamics_of_Robot_Manipulators/02_Formulations_and_Calculation/'
 
 
@@ -348,12 +349,154 @@ def ik_fig():
     return f
 
 
+# ---------------------------------------------------------------------------------------------------------- probability
+bell = lambda x, m, s: math.exp(-.5*((x - m)/s)**2)/(s*math.sqrt(2*math.pi))
+
+
+def gauss(seed, count):
+    """Normal random numbers from a small fixed generator, so every computer draws the same picture."""
+    a, out = seed, []
+    for _ in range(20):                                  # let the generator settle
+        a = (a*48271) % 2147483647
+    while len(out) < count:
+        u = []
+        for _ in range(2):
+            a = (a*48271) % 2147483647; u.append(a/2147483647)
+        r = math.sqrt(-2*math.log(u[0])); out += [r*math.cos(2*math.pi*u[1]), r*math.sin(2*math.pi*u[1])]
+    return out[:count]
+
+
+def readings():
+    f = Fig(660, 330, 'Animation: a distance sensor reads the same wall again and again. The reading jumps about. Counted up, 400 readings form a bell shape around 50 centimetres.')
+    zs = [50 + 2*z for z in gauss(7, 400)]; w = 1; fx, fy = f.plot(60, 70, 540, 190, (42, 58), (0, 92), 'reading (cm)', 'how often each reading came up, out of 400', [(v, str(v)) for v in (42, 46, 50, 54, 58)])
+    for k in range(42, 58):
+        c = sum(k <= z < k + w for z in zs); f.rect(fx(k), fy(c), fx(k + w) - fx(k), fy(0) - fy(c), SOFT, '#60a5fa')
+    f.path([(fx(42 + 16*i/80), fy(400*w*bell(42 + 16*i/80, 50, 2))) for i in range(81)], RED); f.line(fx(50), fy(0), fx(50), 74, GREEN, 2, '6 5')
+    run = [z for z in zs[:24]]; run.append(run[0])
+    f.animate('r', [f'translate({fx(z):.1f}px,{fy(0) - 9:.1f}px)' for z in run], 22, lambda: f.dot(0, 0, 8, INK, '#facc15'), still=0)
+    f.text(fx(50) + 8, 92, 'true distance', GREEN, size=14); f.text(60, 26, 'yellow dot: one reading at a time', GREY, size=14)
+    return f
+
+
+def streaks():
+    f = Fig(700, 330, 'Chance of finishing a run of picks with no failure. At 90 percent success per pick it is 35 percent after 10. At 99 percent it is 37 percent after 100. At 99.9 percent it is 90 percent after 100.')
+    fx, fy = f.plot(75, 50, 450, 210, (0, 100), (0, 1), 'picks in a row', 'chance that every pick worked', [(v, str(v)) for v in (0, 25, 50, 75, 100)], [(v/4, f'{25*v}%') for v in range(5)])
+    for p, c, s, y in ((.9, RED, '90% each', .06), (.99, BLUE, '99% each', .37), (.999, GREEN, '99.9% each', .9)):
+        f.path([(fx(k), fy(p**k)) for k in range(101)], c); f.text(fx(100) + 10, fy(y) + 5, s, c, size=15)
+    f.dot(fx(100), fy(.99**100), 5, BLUE); return f
+
+
+def false_alarms():
+    f = Fig(700, 430, 'One thousand parts as small squares. 20 are bad, and 18 of those are flagged. Of the 980 good parts, 98 are flagged by mistake. So only 18 of 116 flagged parts are really bad.')
+    n0 = 0
+    for k, c in ((18, RED), (2, '#fca5a5'), (98, '#60a5fa'), (882, '#e2e8f0')):
+        for _ in range(k):
+            f.rect(30 + 12.8*(n0//20), 60 + 12.8*(n0 % 20), 10.5, 10.5, c); n0 += 1
+    f.text(30, 36, '1,000 parts, one square each')
+    for i, (c, s) in enumerate(((RED, '18 bad, flagged'), ('#fca5a5', '2 bad, missed'), ('#60a5fa', '98 good, flagged anyway'), ('#e2e8f0', '882 good, passed'))):
+        x, y = 30 + 340*(i % 2), 336 + 30*(i//2); f.rect(x, y, 17, 17, c, GREY); f.text(x + 26, y + 15, s, size=15)
+    f.text(30, 420, 'Flagged: 18 + 98 = 116. Really bad: 18 of 116, about 1 in 6.', bold=True, size=15)
+    return f
+
+
+def sigma_bands():
+    f = Fig(660, 365, 'A bell curve with bands. 68 percent of readings fall within one standard deviation of the mean, 95 percent within two, and 99.7 percent within three.')
+    fx, fy = f.plot(40, 40, 580, 200, (-3.6, 3.6), (0, .43), '', '', [(v, f'{v:+d}σ' if v else 'mean') for v in range(-3, 4)])
+    for k, c in ((3, '#eff6ff'), (2, '#bfdbfe'), (1, '#60a5fa')):
+        f.path([(fx(-k), fy(0))] + [(fx(-k + 2*k*i/60), fy(bell(-k + 2*k*i/60, 0, 1))) for i in range(61)] + [(fx(k), fy(0))], c, 0, c, True)
+    f.path([(fx(-3.6 + 7.2*i/100), fy(bell(-3.6 + 7.2*i/100, 0, 1))) for i in range(101)], BLUE)
+    for k, s in ((1, '68% of readings'), (2, '95%'), (3, '99.7%')):
+        y = 268 + 26*k - 6; f.line(fx(-k), y, fx(k), y, GREY, 1.5, both=True); f.text(fx(0), y + 5, s, INK, 'middle', 14)
+    return f
+
+
+def fusion():
+    f = Fig(660, 330, 'Two bell curves: a camera reading of 52 centimetres, wide, and a laser reading of 49, narrower. Combined they give 49.6, narrower than either.')
+    fx, fy = f.plot(40, 50, 580, 210, (45, 59), (0, .5), 'distance to the cup (cm)', '', [(v, str(v)) for v in range(46, 60, 2)])
+    for m, s, c, w in ((52, 2, RED, 3), (49, 1, BLUE, 3), (49.6, math.sqrt(.8), GREEN, 4.5)): f.path([(fx(45 + 14*i/140), fy(bell(45 + 14*i/140, m, s))) for i in range(141)], c, w)
+    f.text(fx(53.6), fy(.17), 'camera: 52 ± 2', RED); f.text(fx(48.2), fy(.33), 'laser: 49 ± 1', BLUE, 'end'); f.text(fx(50.4), fy(.42), 'both: 49.6 ± 0.9', GREEN, bold=True)
+    return f
+
+
+def averaging():
+    f = Fig(660, 330, 'Typical error of an average against the number of readings. Without bias it falls as one over the square root. With a 0.5 centimetre bias it levels off at 0.5.')
+    fx, fy = f.plot(70, 50, 540, 210, (0, 100), (0, 2.1), 'readings averaged', 'typical error (cm)', [(v, str(v)) for v in (1, 25, 50, 75, 100)], [(v/2, f'{v/2:g}') for v in range(5)])
+    f.path([(fx(k), fy(math.sqrt(4/k + .25))) for k in range(1, 101)], RED); f.path([(fx(k), fy(2/math.sqrt(k))) for k in range(1, 101)], BLUE); f.line(fx(0), fy(.5), fx(100), fy(.5), RED, 1.5, '6 5')
+    f.text(fx(30), fy(.84), 'sensor also reads 0.5 cm long', RED); f.text(fx(58), fy(.05), 'random noise only', BLUE, size=15); return f
+
+
+def wilson(k, m, z=1.96):
+    p, d = k/m, 1 + z*z/m; c, h = (p + z*z/(2*m))/d, z*math.sqrt(p*(1 - p)/m + z*z/(4*m*m))/d
+    return c - h, c + h
+
+
+def trials():
+    f = Fig(700, 280, 'Three tests that each show 90 percent success. After 10 tries the true rate could be 60 to 98 percent. After 100, 83 to 94. After 1000, 88 to 92.')
+    fx = lambda v: 170 + 480*(v - .5)/.5
+    for v in (.5, .6, .7, .8, .9, 1): f.line(fx(v), 45, fx(v), 220, GRID, 1); f.text(fx(v), 244, f'{100*v:.0f}%', GREY, 'middle', 14)
+    for i, (k, m) in enumerate(((9, 10), (90, 100), (900, 1000))):
+        a, b = wilson(k, m); y = 80 + 55*i; f.line(fx(a), y, fx(b), y, BLUE, 9); f.dot(fx(k/m), y, 7, INK, '#fff'); f.text(150, y + 6, f'{k:,} of {m:,}', at='end'); f.text(fx(a) - 8, y - 12, f'{100*a:.0f} to {100*b:.0f}%', BLUE, size=15)
+    f.text(30, 28, 'True success rate the test cannot rule out (95%)', GREY, size=15); f.text(650, 270, 'success rate', GREY, 'end', 14)
+    return f
+
+
+DOORS = (3, 6, 14)
+
+
+def corridor():
+    """A grid Bayes filter on a 20-cell corridor. Returns the belief after each stage."""
+    m = 20; b = [1/m]*m; out = [('1. Lost: every place is equally likely', b)]
+    def see(b): c = [p*(.8 if i in DOORS else .1) for i, p in enumerate(b)]; s = sum(c); return [p/s for p in c]
+    def move(b, k): return [.8*b[(i - k) % m] + .1*b[(i - k + 1) % m] + .1*b[(i - k - 1) % m] for i in range(m)]
+    b = see(b); out.append(('2. It sees a door: three candidates', b)); b = move(b, 3); out.append(('3. It rolls 3 cells: belief shifts and blurs', b)); b = see(b); out.append(('4. It sees a door again: one place fits', b))
+    return out
+
+
+def corridor_fig():
+    f = Fig(660, 590, 'A robot in a corridor with three doors. Its belief starts flat, peaks at three doors after seeing one, shifts and blurs as it moves, then peaks at a single door after seeing a second.')
+    for i, (s, b) in enumerate(corridor()):
+        y = 40 + 128*i; f.text(30, y - 8, s, size=15)
+        for k, p in enumerate(b): f.rect(30 + 30*k, y + 88 - 88*p/.65, 27, 88*p/.65, GREEN if i == 3 and p == max(b) else '#60a5fa')
+        f.line(30, y + 88, 630, y + 88, GREY, 1.5)
+    for k in DOORS: f.rect(32 + 30*k, 520, 23, 40, '#fde68a', INK); f.dot(50 + 30*k, 541, 1.5, INK)
+    f.line(30, 560, 630, 560, INK, 3); f.text(30, 584, 'the corridor, with its three doors', GREY, size=14)
+    return f
+
+
+def hand_cloud():
+    f = Fig(700, 370, 'Left: the two-link arm with its forearm up. Right: a close-up of the hand. Small random joint errors spread it into a tilted oval cloud, and the oval computed from the Jacobian fits.')
+    s = .02; J = (-.3, -.3, .4, 0); f.arm(70, 300, 0, math.pi/2, 480, wall=True); f.dot(262, 156, 8, INK, GREEN); f.text(70, 340, 'joint error: 0.02 rad each', GREY, size=14)
+    ox, oy, S = 510, 180, 6.2; f.rect(355, 40, 310, 280, '#f8fafc', GRID); f.line(274, 150, 355, 60, GREY, 1.5, '5 5'); f.line(274, 162, 355, 300, GREY, 1.5, '5 5')
+    f.line(355, oy, 665, oy, GRID, 1); f.line(ox, 40, ox, 320, GRID, 1); z = gauss(11, 600)
+    for a, b in zip(z[::2], z[1::2]):
+        if abs(S*1000*s*(J[0]*a + J[1]*b)) < 150 and abs(S*1000*s*(J[2]*a + J[3]*b)) < 135: f.add(f'<circle cx="{n(ox + S*1000*s*(J[0]*a + J[1]*b))}" cy="{n(oy - S*1000*s*(J[2]*a + J[3]*b))}" r="2.2" fill="#60a5fa"/>')
+    f.path([(ox + S*2000*s*(J[0]*math.cos(t) + J[1]*math.sin(t)), oy - S*2000*s*(J[2]*math.cos(t) + J[3]*math.sin(t))) for t in [2*math.pi*i/72 for i in range(72)]], RED, 3, close=True)
+    f.line(375, 303, 375 + 10*S, 303, INK, 3); f.text(375, 294, '10 mm', size=14); f.text(355, 30, 'the hand, close up', bold=True, size=15); f.text(355, 348, 'red: two-sigma oval from J', RED, size=15)
+    return f
+
+
+def recursive():
+    f = Fig(660, 370, 'Twenty noisy readings of a fixed distance, and a running estimate that starts uncertain and closes in on the true value as its band narrows.')
+    fx, fy = f.plot(65, 50, 545, 220, (0, 20), (43, 57), 'reading number', 'distance (cm)', [(v, str(v)) for v in (0, 5, 10, 15, 20)], [(v, str(v)) for v in (46, 50, 54)])
+    m, v, z, up, lo, mid = 53.0, 16.0, [50 + 2*g for g in gauss(29, 20)], [], [], []
+    for i in range(21):
+        up.append((fx(i), fy(min(57, m + 2*math.sqrt(v))))); lo.append((fx(i), fy(max(43, m - 2*math.sqrt(v))))); mid.append((fx(i), fy(m)))
+        if i < 20: k = v/(v + 4); m, v = m + k*(z[i] - m), (1 - k)*v
+    f.path(up + lo[::-1], SOFT, 0, SOFT, True); f.line(fx(0), fy(50), fx(20), fy(50), GREEN, 2, '6 5'); f.path(mid, BLUE)
+    for i, y in enumerate(z): f.dot(fx(i + 1), fy(y), 4, RED)
+    f.text(65, 350, 'red: readings', RED, size=15); f.text(235, 350, 'blue: estimate ± 2σ', BLUE, size=15); f.text(490, 350, 'green: truth', GREEN, size=15)
+    return f
+
+
 FIGURES = {
     LA + 'matrix_moves_the_grid.svg': matrix_moves, LA + 'matrix_in_motion.svg': matrix_animated, LA + 'order_matters.svg': order_matters, LA + 'squashed_flat.svg': squash,
     LA + 'camera_to_base.svg': frames_fig, LA + 'turn_stretch_turn.svg': svd_steps, LA + 'damping_near_singularity.svg': damping,
     TQ + 'near_and_far.svg': near_far, TQ + 'steelyard_and_arm.svg': steelyard, TQ + 'torque_as_the_arm_swings.svg': torque_swing, TQ + 'shoulder_torque_budget.svg': torque_budget,
     CA + 'slope_is_speed.svg': slope_speed, CA + 'area_is_distance.svg': area_distance, CA + 'drift_from_a_small_error.svg': drift, CA + 'smooth_move.svg': smooth_move,
     CA + 'jacobian_columns.svg': jac_columns, CA + 'step_size_error.svg': step_error, CA + 'energy_of_integrators.svg': integrators, CA + 'reaching_by_slopes.svg': ik_fig,
+    PR + 'many_readings.svg': readings, PR + 'picks_in_a_row.svg': streaks, PR + 'false_alarms.svg': false_alarms, PR + 'one_two_three_sigma.svg': sigma_bands,
+    PR + 'two_sensors_one_answer.svg': fusion, PR + 'limits_of_averaging.svg': averaging, PR + 'how_many_trials.svg': trials, PR + 'finding_itself_in_a_corridor.svg': corridor_fig,
+    PR + 'joint_error_to_hand_error.svg': hand_cloud, PR + 'estimate_closing_in.svg': recursive,
 }
 
 

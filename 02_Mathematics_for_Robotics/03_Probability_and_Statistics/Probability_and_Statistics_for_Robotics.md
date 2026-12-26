@@ -1,6 +1,6 @@
 ---
 title: Probability and Statistics for Robotics
-description: The mathematics of uncertainty. Every sensor is noisy, every model is approximate, and every action has unpredictable consequences. Probability gives a robot a principled way to reason under those conditions.
+description: "Reasoning when nothing is certain, taught at three depths: why readings wobble and success rates mislead, how to combine sensors and size a test, and the Bayes filter that lets a lost robot find itself."
 tags:
   - mathematics
   - probability
@@ -8,207 +8,340 @@ tags:
   - bayesian-inference
   - state-estimation
 type: concept
-level: intermediate
+level: beginner
+depths:
+  - beginner
+  - intermediate
+  - advanced
 subfield:
   - mathematics
-status: reviewed
+status: draft
 author: Jordan_Smith
 date: 2025-05-02
-last_reviewed: 2026-04-25
 related:
   - "[[Bayesian_Inference]]"
   - "[[Kalman_Filter]]"
   - "[[Sensor_Fusion]]"
-  - "[[SLAM]]"
-  - "[[Machine_Learning]]"
+  - "[[Localization]]"
+  - "[[Linear_Algebra_for_Robotics]]"
+key_takeaways:
+  - "A measurement is not a number. It is a number with a spread."
+  - "Weigh each source by how much you trust it: by one over its variance."
+  - "Averaging removes random noise. It never removes a constant error."
+  - "A good success rate on few trials proves little."
+sources:
+  - "Broemeling, L. D. (2011). An Account of Early Statistical Inference in Arab Cryptology. https://search.worldcat.org/oclc/9970718930"
+  - "Lynch, K. M. and Park, F. C. (2017). Modern Robotics: Mechanics, Planning, and Control. http://modernrobotics.org"
 ---
 
 # Probability and Statistics for Robotics
 
-**Probability** is the branch of mathematics that quantifies *uncertainty*. **Statistics** is the applied discipline that uses probability to reason from data back to the mechanisms that produced it. In robotics these are inseparable: the robot collects noisy data (statistics) in order to update its beliefs about the world (probability), and then acts.
+**The question:** every sensor is a little wrong and every action a little off. How can a robot still make good decisions?
 
-> **Etymology.** *Probability* comes from Latin *probabilis*, "worthy of approval, likely" — from *probare*, "to test, to prove". *Statistics* comes from Italian *statistica*, via German *Statistik*, originally referring to "the science of the state" — numerical facts kept by governments. Today both words point at the same underlying object: the mathematics of reasoning under incomplete information.
-
----
-
-## Why probability owns robot autonomy
-
-A deterministic robot can't exist in the real world. Consider the layers of uncertainty a mobile robot confronts at every control cycle:
-
-- **Sensor noise.** A LiDAR range reading has millimeter-to-centimeter standard deviation. A wheel encoder accumulates error with every rotation.
-- **Model error.** No robot matches its URDF (Unified Robot Description Format) exactly — link masses are slightly wrong, joint friction is nonlinear, tires flex.
-- **Environment stochasticity.** A human walks into the lab. A door closes. Lighting changes.
-- **Action noise.** A commanded torque of 2.3 Nm produces something close to, but not exactly, 2.3 Nm of actual torque.
-
-Probability gives the robot a single currency — a distribution — to represent all of these together, and Bayesian updating gives it a single mathematical operation for fusing them.
-
----
-
-## The core axioms (Kolmogorov)
-
-Probability is built on three axioms over a sample space $\Omega$ and a collection of events:
-
-1. $P(A) \geq 0$ for every event $A$
-2. $P(\Omega) = 1$
-3. For disjoint events $A_1, A_2, \ldots$: $P(\cup_i A_i) = \sum_i P(A_i)$
-
-Every theorem — Bayes, law of large numbers, central limit theorem — is derived from these three lines and the machinery of measure theory.
-
----
-
-## Random variables and distributions
-
-A **random variable** $X$ is a measurable function from the sample space to $\mathbb{R}$ (or $\mathbb{R}^n$). Instead of describing outcomes directly, we describe $X$'s **distribution**.
-
-### Discrete distributions
-
-Characterized by a probability mass function $p(x) = P(X = x)$.
-
-| Distribution | Models | Robotics use |
+| Depth | You will be able to | You need |
 |---|---|---|
-| Bernoulli | Single coin flip | Grasp success / failure |
-| Binomial | $k$ successes in $n$ trials | Sample efficiency analysis |
-| Categorical | One of $K$ classes | Object classification |
-| Poisson | Count of rare events | Sensor drop-out events |
+| [Beginner](#beginner-feel-it) | Read a spread, and spot when a percentage misleads | Fractions and percentages |
+| [Intermediate](#intermediate-use-it) | Combine two sensors, use Bayes' rule, and judge a robot test | Square roots, simple algebra |
+| [Advanced](#advanced-derive-it) | Derive the fusion and error formulas, and build a filter that finds a lost robot | Calculus, matrices |
 
-### Continuous distributions
+Stop at any depth. Each one is complete by itself.
 
-Characterized by a probability density function $f(x)$ with $P(a \leq X \leq b) = \int_a^b f(x)\,dx$.
-
-| Distribution | Density | Robotics use |
-|---|---|---|
-| Uniform | Constant on $[a,b]$ | Particle filter initialization |
-| Gaussian (normal) | $\mathcal{N}(\mu, \sigma^2)$ | Sensor noise, Kalman filters |
-| Multivariate Gaussian | $\mathcal{N}(\boldsymbol{\mu}, \Sigma)$ | State estimates, covariance |
-| Exponential | $\lambda e^{-\lambda x}$ | Time between events |
-| Beta | $\text{Beta}(\alpha, \beta)$ on $[0,1]$ | Bayesian prior on success rates |
-| Dirichlet | Multivariate Beta on simplex | Bayesian prior on categorical |
-
-**The Gaussian dominates robotics** for two reasons: (1) it is the maximum-entropy distribution with a given mean and variance (so picking Gaussian is the least-committal choice), and (2) linear functions of Gaussians are Gaussian, which gives closed-form Bayesian updates — the mathematical foundation of the Kalman filter.
-
-### Multivariate Gaussian
-
-For $\mathbf{x} \in \mathbb{R}^n$ with mean $\boldsymbol{\mu} \in \mathbb{R}^n$ and covariance $\Sigma \in \mathbb{R}^{n \times n}$ (symmetric, positive definite):
-
-$$
-\mathcal{N}(\mathbf{x}; \boldsymbol{\mu}, \Sigma) = \frac{1}{\sqrt{(2\pi)^n |\Sigma|}} \exp\left( -\tfrac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^T \Sigma^{-1} (\mathbf{x}-\boldsymbol{\mu}) \right)
-$$
-
-Contours of constant density are ellipsoids whose axes are eigenvectors of $\Sigma$. This is how a robot's state uncertainty is usually visualized — the famous "uncertainty ellipse" around an estimated pose.
+> **Etymology.** *Probability* is from Latin *probare*, "to test": what is probable is what stands up to testing. *Statistics* once meant facts about the *state*. The practice is older than both words. In ninth-century Baghdad, al-Kindī broke secret messages by counting letters: the commonest symbol probably stands for the commonest letter. It is the oldest known use of statistical reasoning. The word *cipher* is itself Arabic, from *ṣifr* (صفر), "empty, zero". And *hazard*, first a dice game, is often traced to Arabic *az-zahr* (الزهر), "the die", though scholars dispute it.
 
 ---
 
-## Bayes' theorem
+## Beginner: feel it
 
-The mathematical heart of probabilistic robotics:
+### A reading is a spread, not a number
+
+**Try this.** Measure your desk with a ruler, to the nearest millimetre, ten times. Start fresh each time. You probably won't get the same number every time.
+
+A robot's sensors do the same. Here one sensor measures the same wall 400 times:
+
+![Animation: single readings jump about, while the count of 400 readings forms a bell shape around the true distance](many_readings.svg)
+
+No single reading can be trusted to the last digit, but the *pattern* is steady: most are near the middle, few are far out. So a careful robot stores two numbers, the middle and the **spread**.
+
+### Small failures add up
+
+A robot picks up a part correctly 99 times out of 100. That sounds excellent. What is the chance that it gets through 100 picks with no failure?
+
+Two picks in a row both work with chance $0.99 \times 0.99$. For 100 picks, multiply 0.99 by itself 100 times:
 
 $$
-\underbrace{P(\mathbf{x} \mid \mathbf{z})}_{\text{posterior}} = \frac{\overbrace{P(\mathbf{z} \mid \mathbf{x})}^{\text{likelihood}} \, \overbrace{P(\mathbf{x})}^{\text{prior}}}{\underbrace{P(\mathbf{z})}_{\text{evidence}}}
+0.99^{100} \approx 0.37
 $$
 
-Read it this way: **what you believed before** ($P(\mathbf{x})$), **multiplied by** **how consistent the data are with each hypothesis** ($P(\mathbf{z} \mid \mathbf{x})$), **normalized**, gives you **what you should believe now** ($P(\mathbf{x} \mid \mathbf{z})$).
+Only about one run in three.
 
-**Recursive Bayesian filtering.** For time-indexed state $\mathbf{x}_t$ and measurement $\mathbf{z}_t$:
+![Chance of an unbroken run of picks, for robots that are right 90, 99 and 99.9 percent of the time](picks_in_a_row.svg)
 
-$$
-\underbrace{\text{bel}(\mathbf{x}_t)}_{\text{posterior}} = \eta \, P(\mathbf{z}_t \mid \mathbf{x}_t) \int P(\mathbf{x}_t \mid \mathbf{x}_{t-1}, \mathbf{u}_t) \, \text{bel}(\mathbf{x}_{t-1}) \, d\mathbf{x}_{t-1}
-$$
+This is why factories care about the difference between 99% and 99.9%.
 
-This single equation is the Bayes filter. Every localization, tracking, and SLAM algorithm is a special case:
+### A warning is not a verdict
 
-| Algorithm | Special case of Bayes filter |
-|---|---|
-| Kalman filter | Linear Gaussian dynamics + Gaussian measurements |
-| Extended Kalman filter | Linearized nonlinear dynamics + Gaussian |
-| Unscented Kalman filter | Sigma-point linearization |
-| Particle filter | Nonparametric (samples) — handles any distribution |
-| Histogram filter | Discretized grid |
+A camera checks 1,000 parts. It catches 90% of the bad ones, and wrongly flags 10% of the good ones. Only 2% of the parts are really bad. The camera flags a part. How likely is it to be bad?
+
+Most people guess about 90%. Count the squares:
+
+![A thousand squares. Of 116 flagged parts only 18 are bad](false_alarms.svg)
+
+About 1 in 6. There are so many good parts that even a small share of them outnumbers the bad ones. When something is rare, most alarms about it are false.
+
+**Check yourself**
+
+1. A robot opens a door correctly 9 times in 10. What is the chance that it opens two doors in a row?
+2. The camera above is used in a factory where *half* the parts are bad. Is a flag now more or less convincing?
+3. Two sensors both read 50 cm. One spreads by 1 cm, the other by 5 cm. Which would you use near a person?
+
+> [!success]- Answers
+> 1. 0.9 × 0.9 = 0.81, or 81%.
+> 2. Far more. Of 1,000 parts, 450 bad ones and 50 good ones are flagged, so a flag is right 9 times in 10. The same camera gives a different answer, because the starting point changed.
+> 3. The one that spreads by 1 cm. The other could easily be 5 or even 10 cm wrong.
+
+**Stop here** if you wanted the idea. **Go on** if you want to put numbers on trust.
 
 ---
 
-## Gaussian fusion — the workhorse
+## Intermediate: use it
 
-Two independent Gaussian measurements of the same quantity combine optimally:
+### Measure the spread
+
+Five readings of one distance, in metres: 0.50, 0.53, 0.49, 0.52, 0.51.
+
+- **Mean:** add them and divide by 5. $\bar x = 0.51$ m.
+- **Variance:** the average squared distance from the mean, dividing by $n - 1$:
 
 $$
-\mu_{\text{fused}} = \frac{\sigma_2^2 \mu_1 + \sigma_1^2 \mu_2}{\sigma_1^2 + \sigma_2^2}, \quad \sigma_{\text{fused}}^2 = \frac{\sigma_1^2 \sigma_2^2}{\sigma_1^2 + \sigma_2^2}
+s^2 = \frac{(-0.01)^2 + 0.02^2 + (-0.02)^2 + 0.01^2 + 0^2}{5 - 1} = 0.00025 \text{ m}^2
 $$
 
-The fused variance is smaller than either input variance — two noisy sensors together beat either alone, *provided the noise sources are independent*. This is the mathematical basis for multi-sensor fusion: IMU + wheel odometry + LiDAR + GPS all streaming into a single Kalman filter.
+- **Standard deviation:** its square root, back in metres. $s = 0.016$ m.
+
+We divide by $n - 1$ and not $n$ because the mean was fitted to the same readings, which makes them look slightly tidier than they are.
+
+When many small, independent errors add up, the result tends to follow the bell-shaped **normal** (or Gaussian) curve. Then $\sigma$, the standard deviation, tells you how often to expect a miss:
+
+![Bell curve: 68 percent within one sigma, 95 percent within two, 99.7 percent within three](one_two_three_sigma.svg)
+
+### Averaging helps, up to a point
+
+The average of $n$ independent readings has standard deviation $\sigma/\sqrt{n}$. Four readings halve the noise. A hundred cut it to a tenth.
+
+But averaging cannot see a **bias**, an error that is the same every time:
+
+![Error of an average against number of readings. Noise fades, a constant bias stays](limits_of_averaging.svg)
+
+A sensor mounted half a centimetre too far back stays half a centimetre wrong forever. Noise is cured by averaging, bias by [[Sensor_Calibration_Techniques|calibration]].
+
+### Combine two sensors
+
+A camera says the cup is at 52 cm, give or take 2. A laser says 49 cm, give or take 1. Which do you believe? Both, weighted by trust. The weight of each is one over its variance:
+
+$$
+w_{\text{cam}} = \frac{1}{2^2} = 0.25, \qquad w_{\text{laser}} = \frac{1}{1^2} = 1
+$$
+
+$$
+\hat x = \frac{0.25 \times 52 + 1 \times 49}{0.25 + 1} = 49.6 \text{ cm}, \qquad \hat\sigma = \frac{1}{\sqrt{0.25 + 1}} = 0.89 \text{ cm}
+$$
+
+![Two bell curves combine into one that is narrower than either](two_sensors_one_answer.svg)
+
+The answer sits nearer the laser, and is *more certain than either sensor alone*. Even a poor sensor helps, provided its errors are independent and its spread is honest. This one calculation is the core of [[Sensor_Fusion]] and the [[Kalman_Filter]].
+
+### Bayes' rule
+
+Write $P(A \mid B)$ for "the chance of $A$, given that $B$ happened". The parts camera again:
+
+$$
+P(\text{bad} \mid \text{flag}) = \frac{P(\text{flag} \mid \text{bad})\,P(\text{bad})}{P(\text{flag})} = \frac{0.9 \times 0.02}{0.9 \times 0.02 + 0.1 \times 0.98} = 0.155
+$$
+
+The same 1 in 6, without counting squares. In words: **new belief = old belief × how well it explains the evidence**, rescaled so that the total is 1.
+
+### How many trials are enough?
+
+Your robot succeeds 9 times out of 10. Is it a 90% robot?
+
+![Three tests with 90 percent success. The range of true rates they allow shrinks from 60 to 98 percent down to 88 to 92 percent](how_many_trials.svg)
+
+After 10 trials, a true rate anywhere from 60% to 98% is still plausible. Halving the range takes about four times as many trials. And if you saw *no* failures in $n$ trials, the true failure rate could still be as high as about $3/n$ (the **rule of three**).
+
+**Check yourself**
+
+1. A flagged part goes past a second camera, just as good and independent of the first. It is flagged again. How likely is it to be bad now?
+2. A third sensor reads 50 cm with $\sigma = 2$ cm. Add it to the 49.6 cm estimate.
+3. A new gripper works 30 times out of 30. What can you honestly claim?
+
+> [!success]- Answers
+> 1. The old answer becomes the new starting point: $\frac{0.9 \times 0.155}{0.9 \times 0.155 + 0.1 \times 0.845} = 0.62$. Two weak witnesses are much better than one.
+> 2. The weights are 1.25 and 0.25, so $\hat x = (1.25 \times 49.6 + 0.25 \times 50)/1.5 = 49.7$ cm and $\hat\sigma = 1/\sqrt{1.5} = 0.82$ cm.
+> 3. That its failure rate is probably below about 3/30, or 10%. Not that it never fails.
+
+**Stop here** if you can now combine sensors and judge a test. **Go on** if you want to know where the formulas come from.
 
 ---
 
-## Information theory in brief
+## Advanced: derive it
 
-Tightly related to probability, frequently used in robotics estimation and decision making:
+### Three axioms and one definition
 
-- **Entropy** $H(X) = -\sum p(x) \log p(x)$ — information content / uncertainty
-- **Mutual information** $I(X; Y) = H(X) - H(X \mid Y)$ — how much $Y$ tells you about $X$
-- **KL divergence** $D_{\mathrm{KL}}(p \Vert q) = \sum p(x) \log \frac{p(x)}{q(x)}$ — asymmetric distance between distributions
+Probability rests on three rules (Kolmogorov, 1933): $P(A) \ge 0$; $P(\text{everything}) = 1$; and for events that cannot happen together, probabilities add. Conditional probability is a definition, $P(A \mid B) = P(A, B)/P(B)$. Write the joint probability both ways and Bayes' rule falls out:
 
-**Robotics use:**
-- Active SLAM picks sensing actions that maximize mutual information between the map and future observations.
-- Variational inference minimizes KL divergence between tractable and true posteriors.
-- Information-gain exploration drives a robot toward regions of map uncertainty.
+$$
+P(A \mid B)\,P(B) = P(A, B) = P(B \mid A)\,P(A)
+$$
 
----
+### Why weights are one over variance
 
-## Statistics: reasoning from data
+Two independent readings $z_1, z_2$ of $x$ have Gaussian errors, and we start with no preference about $x$. Multiply the likelihoods and collect the exponent:
 
-The inverse problem: given a sample $\mathbf{x}_1, \ldots, \mathbf{x}_N$ drawn from an unknown distribution, infer that distribution.
+$$
+p(x \mid z_1, z_2) \propto \exp\!\left(-\frac{(x - z_1)^2}{2\sigma_1^2} - \frac{(x - z_2)^2}{2\sigma_2^2}\right)
+$$
 
-### Point estimators
+The exponent is quadratic in $x$, so the result is Gaussian too. Its curvature gives the new variance, and the point where its slope is zero gives the new mean:
 
-- **Sample mean** $\bar{\mathbf{x}} = \tfrac{1}{N}\sum_i \mathbf{x}_i$ — unbiased estimator of $\boldsymbol{\mu}$
-- **Sample covariance** $\hat{\Sigma} = \tfrac{1}{N-1} \sum_i (\mathbf{x}_i - \bar{\mathbf{x}})(\mathbf{x}_i - \bar{\mathbf{x}})^T$
+$$
+\frac{1}{\hat\sigma^2} = \frac{1}{\sigma_1^2} + \frac{1}{\sigma_2^2}, \qquad \hat x = \hat\sigma^2\left(\frac{z_1}{\sigma_1^2} + \frac{z_2}{\sigma_2^2}\right)
+$$
 
-### Fundamental laws
+One over variance is called **information**, and information adds. Rewrite the mean as a correction and you have the scalar [[Kalman_Filter|Kalman]] update:
 
-- **Law of large numbers:** sample averages converge to the true mean
-- **Central limit theorem:** sums of independent random variables tend to Gaussian, regardless of the underlying distribution
+$$
+\hat x = z_1 + K(z_2 - z_1), \qquad K = \frac{\sigma_1^2}{\sigma_1^2 + \sigma_2^2}
+$$
 
-The CLT is why Gaussian noise models are so often justified even when the micro-physics of a sensor is non-Gaussian — many independent error sources add up, so the aggregate looks normal.
+Repeat it for each new reading, and the estimate closes in:
 
-### Estimation frameworks
+![Twenty noisy readings and a running estimate whose band narrows around the truth](estimate_closing_in.svg)
 
-| Framework | Estimator |
-|---|---|
-| Maximum likelihood (MLE) | $\hat{\theta} = \arg\max_\theta P(\mathbf{data} \mid \theta)$ |
-| Maximum a posteriori (MAP) | $\hat{\theta} = \arg\max_\theta P(\theta \mid \mathbf{data})$ |
-| Minimum mean squared error (MMSE) | $\hat{\theta} = \mathbb{E}[\theta \mid \mathbf{data}]$ |
+### From joint error to hand error
 
-MLE ignores priors. MAP incorporates them. MMSE gives the Bayes-optimal point estimate under squared loss.
+For several uncertain quantities at once, variance becomes a **covariance matrix** $\Sigma = E\big[(\mathbf{x} - \boldsymbol\mu)(\mathbf{x} - \boldsymbol\mu)^T\big]$. Small joint errors $\delta\mathbf{q}$ move the hand by $\delta\mathbf{x} \approx J\,\delta\mathbf{q}$, so
 
----
+$$
+\Sigma_x = E\big[J\,\delta\mathbf{q}\,\delta\mathbf{q}^T J^T\big] = J\,\Sigma_q\,J^T
+$$
 
-## Probabilistic algorithms in the robotics stack
+Take the two-link arm from [[Linear_Algebra_for_Robotics|Linear Algebra]], forearm up, with independent errors of 0.02 rad in each joint:
 
-| Layer | Probabilistic method |
-|---|---|
-| Localization | Particle filter (MCL), EKF-localization |
-| SLAM | GraphSLAM, EKF-SLAM, FastSLAM (particle filter over poses + Gaussian map) |
-| Sensor fusion | Kalman filter, UKF, factor graphs with iSAM2 |
-| Object tracking | Multi-hypothesis tracking, JPDA |
-| Grasping | Uncertainty-aware grasp planning, GraspNet |
-| Learning | Gaussian processes, Bayesian neural networks |
-| Decision making | POMDPs (partially observable Markov decision processes) |
-| Exploration | Information-gain-maximizing policies |
+$$
+\Sigma_x = 0.02^2 \begin{bmatrix} 0.18 & -0.12 \\ -0.12 & 0.16 \end{bmatrix} \text{ m}^2
+$$
 
----
+![Joint errors spread the hand into a tilted oval, matched by the oval computed from the Jacobian](joint_error_to_hand_error.svg)
 
-## Recommended references
+The errors are independent at the joints but *correlated* at the hand: too far left tends to come with too high. The oval's axes are the eigenvectors of $\Sigma_x$. One warning: in two dimensions a two-sigma oval holds about 86% of the points, not 95%.
 
-- Thrun, Burgard & Fox, *Probabilistic Robotics* — the canonical text for this topic
-- Timothy Barfoot, *State Estimation for Robotics* — modern, matrix-Lie-group aware
-- Christopher Bishop, *Pattern Recognition and Machine Learning* — strong Bayesian foundations
-- Kevin Murphy, *Probabilistic Machine Learning* — comprehensive and current
+### The Bayes filter: finding yourself
 
----
+A robot has a map of a corridor with three doors, and no idea where it is. It keeps a belief: one probability per cell. Two steps repeat forever.
 
-## Dataview Plugin Features
-
-### List of related concepts
-
-```dataview
-LIST FROM #probability OR #bayesian-inference WHERE contains(file.outlinks, [[Probability_and_Statistics_for_Robotics]])
+```mermaid
+flowchart LR
+    B["Belief"] -->|"move"| P["Predict: shift and blur"]
+    P -->|"look"| U["Update: multiply by how well<br/>each place explains the view"]
+    U -->|"rescale to 1"| B
 ```
+
+$$
+\overline{\text{bel}}(x_t) = \sum_{x_{t-1}} P(x_t \mid u_t, x_{t-1})\,\text{bel}(x_{t-1}), \qquad
+\text{bel}(x_t) = \eta\,P(z_t \mid x_t)\,\overline{\text{bel}}(x_t)
+$$
+
+Here $u_t$ is the motion command, $z_t$ the observation, and $\eta$ rescales the total to 1. The recursion assumes that the present state holds all that matters about the past (the **Markov** assumption).
+
+![Belief over a corridor in four stages: flat, three peaks at the doors, shifted and blurred, then one clear peak](finding_itself_in_a_corridor.svg)
+
+Seeing one door leaves three candidates. Rolling three cells and seeing *another* door leaves one, because only one pair of doors is three cells apart. Change how the belief is stored and you get the famous filters:
+
+| Belief stored as | Filter |
+|---|---|
+| One number per cell | Histogram filter (the one above) |
+| A mean and covariance | [[Kalman_Filter]]; extended or unscented versions for curved models |
+| A cloud of samples | Particle filter, used in [[Localization]] |
+
+### Which single answer?
+
+| Estimate | Picks | Note |
+|---|---|---|
+| Maximum likelihood (MLE) | The $x$ that best explains the data | Ignores what you knew before |
+| Maximum a posteriori (MAP) | The peak of the belief | Adds the prior |
+| Minimum mean squared error (MMSE) | The mean of the belief | Can land between two peaks, where the robot surely is not |
+
+### Verify it
+
+Install with `pip install numpy`.
+
+```python
+import numpy as np
+rng = np.random.default_rng(0); N = 200_000
+
+# 1. Parts camera: simulate instead of using Bayes' rule
+bad = rng.random(N) < 0.02
+flag = np.where(bad, rng.random(N) < 0.9, rng.random(N) < 0.1)
+print("bad, given a flag   ", round(bad[flag].mean(), 3))
+
+# 2. Fusing camera and laser: is the claimed spread honest?
+cam, laser = rng.normal(50, 2, N), rng.normal(50, 1, N)
+print("fused spread        ", ((0.25*cam + laser) / 1.25).std().round(2), "cm, predicted", round(1/np.sqrt(1.25), 2))
+
+# 3. Hand error from joint error, through the full (curved) kinematics
+q = np.array([0, np.pi/2]) + rng.normal(0, 0.02, (N, 2))
+hand = np.c_[0.4*np.cos(q[:, 0]) + 0.3*np.cos(q.sum(1)), 0.4*np.sin(q[:, 0]) + 0.3*np.sin(q.sum(1))]
+J = np.array([[-0.3, -0.3], [0.4, 0.0]]); S = 0.02**2 * J @ J.T
+print("simulated cov / s^2 ", (np.cov(hand.T) / 0.02**2).round(2).tolist())
+print("J J^T               ", (J @ J.T).round(2).tolist())
+d = hand - hand.mean(0)
+print("inside 2-sigma oval ", round((np.einsum("ij,jk,ik->i", d, np.linalg.inv(S), d) < 4).mean(), 2))
+
+# 4. The lost robot
+doors = np.isin(np.arange(20), [3, 6, 14])
+see = lambda b: (lambda c: c / c.sum())(b * np.where(doors, 0.8, 0.1))
+move = lambda b, k: 0.8*np.roll(b, k) + 0.1*np.roll(b, k + 1) + 0.1*np.roll(b, k - 1)
+b = see(move(see(np.full(20, 1/20)), 3))
+print("most likely cell    ", b.argmax(), "with probability", b.max().round(2))
+```
+
+Expected output:
+
+```
+bad, given a flag    0.152
+fused spread         0.9 cm, predicted 0.89
+simulated cov / s^2  [[0.18, -0.12], [-0.12, 0.16]]
+J J^T                [[0.18, -0.12], [-0.12, 0.16]]
+inside 2-sigma oval  0.87
+most likely cell     6 with probability 0.52
+```
+
+The corridor is treated as a loop, so a robot leaving one end enters the other.
+
+### Where it breaks
+
+- **Shared errors.** Fusion assumes independence. Two cameras fooled by the same glare are one witness, not two, and counting them twice makes the robot overconfident.
+- **Outliers.** Real sensors sometimes fail wildly, far more often than a Gaussian allows. Reject readings that disagree too strongly with the prediction, or use a heavier-tailed model.
+- **Curvature.** $J\Sigma J^T$ is a straight-line approximation. With large errors, or near a [[Singularities|singularity]], the cloud bends like a banana and no oval fits.
+- **A prior of zero.** Bayes' rule multiplies. If you give something probability 0, no evidence can ever bring it back.
+
+**Check yourself**
+
+1. In the corridor, what would the robot believe if it had rolled three cells and seen *no* door?
+2. Two cameras share the same lens fault, so their errors are identical. What is the true spread of their average?
+3. Show that the fused variance is always smaller than the smaller of the two.
+
+> [!success]- Answers
+> 1. Cells 9 and 17 become the favourites: three past the doors at 6 and 14, with no door there. Cell 6 drops, because a door should have been visible. Seeing nothing is evidence too.
+> 2. The same as one camera, $\sigma$. The formula would claim $\sigma/\sqrt{2}$, and be wrong.
+> 3. $1/\hat\sigma^2 = 1/\sigma_1^2 + 1/\sigma_2^2$ is larger than either term alone, so $\hat\sigma^2$ is smaller than either variance.
+
+---
+
+## Where to go next
+
+- **Backward:** [[Linear_Algebra_for_Robotics|Linear Algebra]], [[Calculus_for_Robotics|Calculus]]
+- **Sideways:** [[Bayesian_Inference]], [[Machine_Learning]]
+- **Forward:** [[Kalman_Filter]], [[Sensor_Fusion]], [[Localization]], [[SLAM]]
+
+**Books:** Sebastian Thrun, Wolfram Burgard and Dieter Fox, *Probabilistic Robotics*. Timothy Barfoot, *State Estimation for Robotics*. Kevin Murphy, *Probabilistic Machine Learning*.

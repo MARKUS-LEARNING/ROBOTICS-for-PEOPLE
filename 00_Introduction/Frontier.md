@@ -102,7 +102,7 @@ Have an idea for a part of robotics that is not on the list at all? Propose it: 
 |---|---:|---:|---:|---:|
 | 00 Introduction | 1 | 0 | 1 | 0 |
 | 01 Fundamentals of Robotics | 34 | 0 | 34 | 0 |
-| 02 Mathematics for Robotics | 9 | 2 | 7 | 0 |
+| 02 Mathematics for Robotics | 9 | 3 | 6 | 0 |
 | 03 Kinematics and Dynamics | 74 | 1 | 63 | 10 |
 | 04 Sensors and Perception | 22 | 0 | 12 | 10 |
 | 05 AI and Machine Learning | 39 | 0 | 28 | 11 |

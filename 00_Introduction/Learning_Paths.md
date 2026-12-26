@@ -61,14 +61,14 @@ School maths is enough. Stop here with a sound picture of how a robot moves and 
 7. [[Control_Theory_Overview|Control Theory Overview]] · *beginner*
 8. [[Feedback_Control|Feedback Control]] · *beginner*
 9. [[PID_Control|PID Control]] · *beginner*
+10. [[Probability_and_Statistics_for_Robotics#Beginner feel it|Probability and Statistics for Robotics: beginner section]] · *beginner*
 
 #### Intermediate: use it
 
 Maths first, then motion, sensing, planning and control. Stop here able to calculate and program the core of a robot.
 
-**Go deeper first,** in notes you have met: [[Linear_Algebra_for_Robotics#Intermediate use it|Linear Algebra for Robotics: intermediate section]] · [[Calculus_for_Robotics#Intermediate use it|Calculus for Robotics: intermediate section]] · [[Torque_and_Force_Calculations#Intermediate use it|Torque and Force Calculations: intermediate section]]
+**Go deeper first,** in notes you have met: [[Linear_Algebra_for_Robotics#Intermediate use it|Linear Algebra for Robotics: intermediate section]] · [[Calculus_for_Robotics#Intermediate use it|Calculus for Robotics: intermediate section]] · [[Torque_and_Force_Calculations#Intermediate use it|Torque and Force Calculations: intermediate section]] · [[Probability_and_Statistics_for_Robotics#Intermediate use it|Probability and Statistics for Robotics: intermediate section]]
 
-10. [[Probability_and_Statistics_for_Robotics|Probability and Statistics for Robotics]] · *intermediate*
 11. [[Rotation_Matrix|Rotation Matrix]] · *intermediate*
 12. [[Pose_Representation|Pose Representation]] · *beginner*
 13. [[Homogeneous_Transformation|Homogeneous Transformation]] · *intermediate*
@@ -92,7 +92,7 @@ Maths first, then motion, sensing, planning and control. Stop here able to calcu
 
 Where the methods come from, how they are optimised, and where they fail.
 
-**Go deeper first,** in notes you have met: [[Linear_Algebra_for_Robotics#Advanced derive it|Linear Algebra for Robotics: advanced section]] · [[Calculus_for_Robotics#Advanced derive it|Calculus for Robotics: advanced section]] · [[Torque_and_Force_Calculations#Advanced derive it|Torque and Force Calculations: advanced section]]
+**Go deeper first,** in notes you have met: [[Linear_Algebra_for_Robotics#Advanced derive it|Linear Algebra for Robotics: advanced section]] · [[Calculus_for_Robotics#Advanced derive it|Calculus for Robotics: advanced section]] · [[Torque_and_Force_Calculations#Advanced derive it|Torque and Force Calculations: advanced section]] · [[Probability_and_Statistics_for_Robotics#Advanced derive it|Probability and Statistics for Robotics: advanced section]]
 
 29. [[Lie_Groups|Lie Groups (SO(3), SE(3))]] · *intermediate*
 30. [[Product_of_Exponentials|Product of Exponentials (PoE)]] · *intermediate*
@@ -157,7 +157,7 @@ How robots are put to work in factories: arms, work cells, controllers, welding,
 
 From machine learning basics to deep and reinforcement learning on real robots.
 
-**Assumes you know:** [[Robots]] · [[Optimization]] · [[Open_Loop_vs_Closed_Loop|Open Loop vs Closed Loop]] · [[Neural_Networks|Neural Networks]] · [[Supervised_Learning|Supervised Learning]] · [[Path_Planning_Algorithms|Path Planning Algorithms]] · [[Perception]] · [[Probability_and_Statistics_for_Robotics|Probability and Statistics for Robotics]] · [[Kinematics]] · [[Dynamics]] · [[Deep_Learning|Deep Learning]] · [[Knowledge_Representation_and_Reasoning|Knowledge Representation and Reasoning]] · [[Transfer_Learning|Transfer Learning]]
+**Assumes you know:** [[Robots]] · [[Optimization]] · [[Open_Loop_vs_Closed_Loop|Open Loop vs Closed Loop]] · [[Probability_and_Statistics_for_Robotics|Probability and Statistics for Robotics]] · [[Neural_Networks|Neural Networks]] · [[Supervised_Learning|Supervised Learning]] · [[Path_Planning_Algorithms|Path Planning Algorithms]] · [[Perception]] · [[Kinematics]] · [[Dynamics]] · [[Deep_Learning|Deep Learning]] · [[Knowledge_Representation_and_Reasoning|Knowledge Representation and Reasoning]] · [[Transfer_Learning|Transfer Learning]]
 
 1. [[Artificial_Intelligence|Artificial Intelligence]] · *beginner*
 2. [[Machine_Learning|Machine Learning]] · *beginner*
@@ -249,8 +249,8 @@ Every subfield with three or more notes, in reading order. The [[Subfield_Atlas|
 4. [[Euclidean_Space|Euclidean Space]] · *beginner*
 5. [[Linear_Algebra_for_Robotics|Linear Algebra for Robotics]] · *beginner*
 6. [[Calculus_for_Robotics|Calculus for Robotics]] · *beginner*
-7. [[Lie_Groups|Lie Groups (SO(3), SE(3))]] · *intermediate*
-8. [[Probability_and_Statistics_for_Robotics|Probability and Statistics for Robotics]] · *intermediate*
+7. [[Probability_and_Statistics_for_Robotics|Probability and Statistics for Robotics]] · *beginner*
+8. [[Lie_Groups|Lie Groups (SO(3), SE(3))]] · *intermediate*
 9. [[Quaternions]] · *intermediate*
 10. [[Euler_Angles|Euler Angles]] · *intermediate*
 11. [[Rotation_Matrix|Rotation Matrix]] · *intermediate*
@@ -393,9 +393,9 @@ Every subfield with three or more notes, in reading order. The [[Subfield_Atlas|
 7. [[LIDAR|LIDAR (Light Detection and Ranging)]] · *intermediate*
 8. [[IMU_Sensors|IMU Sensors (Inertial Measurement Unit)]] · *intermediate*
 9. [[Obstacle_Avoidance|Obstacle Avoidance]] · *intermediate*
-10. [[Computer_Vision|Computer Vision]] · *intermediate*
-11. [[RGB-D_Sensor|RGB-D Sensor]] · *intermediate*
-12. [[Sensor_Calibration_Techniques|Sensor Calibration Techniques]] · *intermediate*
+10. [[Sensor_Calibration_Techniques|Sensor Calibration Techniques]] · *intermediate*
+11. [[Computer_Vision|Computer Vision]] · *intermediate*
+12. [[RGB-D_Sensor|RGB-D Sensor]] · *intermediate*
 13. [[Encoders]] · *intermediate*
 14. [[Range_Sensor|Range Sensor]] · *intermediate*
 15. [[Ultrasonic_Sensors|Ultrasonic Sensors]] · *intermediate*
