@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 305" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Speed against time, with the area under the curve filled by 5 wide bars that miss, then 20 narrow bars that nearly fit.">
+<defs></defs>
+<rect width="700" height="305" fill="#fff"/>
+<line x1="60" y1="60" x2="60" y2="200" stroke="#cbd5e1" stroke-width="1"/>
+<text x="60" y="222" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0</text><text x="60" y="222" text-anchor="middle" font-size="18" fill="#475569">0</text>
+<line x1="190" y1="60" x2="190" y2="200" stroke="#cbd5e1" stroke-width="1"/>
+<text x="190" y="222" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">1</text><text x="190" y="222" text-anchor="middle" font-size="18" fill="#475569">1</text>
+<line x1="320" y1="60" x2="320" y2="200" stroke="#cbd5e1" stroke-width="1"/>
+<text x="320" y="222" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">2</text><text x="320" y="222" text-anchor="middle" font-size="18" fill="#475569">2</text>
+<line x1="60" y1="200" x2="320" y2="200" stroke="#cbd5e1" stroke-width="1"/>
+<text x="52" y="205" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0</text><text x="52" y="205" text-anchor="end" font-size="18" fill="#475569">0</text>
+<line x1="60" y1="60" x2="60" y2="200" stroke="#475569" stroke-width="1.5"/>
+<line x1="60" y1="200" x2="320" y2="200" stroke="#475569" stroke-width="1.5"/>
+<text x="320" y="244" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">time (s)</text><text x="320" y="244" text-anchor="end" font-size="18" fill="#475569">time (s)</text>
+<text x="60" y="50" text-anchor="start" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">5 slices</text><text x="60" y="50" text-anchor="start" font-size="18" fill="#0f172a">5 slices</text>
+<rect x="60" y="200" width="52" height="0" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="112" y="119.4" width="52" height="80.6" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="164" y="79" width="52" height="121" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="216" y="79" width="52" height="121" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="268" y="119.4" width="52" height="80.6" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<path d="M60 200 L64.3 191.7 L68.7 183.8 L73 176.1 L77.3 168.6 L81.7 161.5 L86 154.6 L90.3 148.1 L94.7 141.8 L99 135.7 L103.3 130 L107.7 124.5 L112 119.4 L116.3 114.5 L120.7 109.8 L125 105.5 L129.3 101.4 L133.7 97.7 L138 94.2 L142.3 90.9 L146.7 88 L151 85.3 L155.3 83 L159.7 80.9 L164 79 L168.3 77.5 L172.7 76.2 L177 75.3 L181.3 74.6 L185.7 74.1 L190 74 L194.3 74.1 L198.7 74.6 L203 75.3 L207.3 76.2 L211.7 77.5 L216 79 L220.3 80.9 L224.7 83 L229 85.3 L233.3 88 L237.7 90.9 L242 94.2 L246.3 97.7 L250.7 101.4 L255 105.5 L259.3 109.8 L263.7 114.5 L268 119.4 L272.3 124.5 L276.7 130 L281 135.7 L285.3 141.8 L289.7 148.1 L294 154.6 L298.3 161.5 L302.7 168.6 L307 176.1 L311.3 183.8 L315.7 191.7 L320 200" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60" y="288" text-anchor="start" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">sum 0.576 m, exact 0.6 m</text><text x="60" y="288" text-anchor="start" font-size="19" fill="#0f172a">sum 0.576 m, exact 0.6 m</text>
+<line x1="400" y1="60" x2="400" y2="200" stroke="#cbd5e1" stroke-width="1"/>
+<text x="400" y="222" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0</text><text x="400" y="222" text-anchor="middle" font-size="18" fill="#475569">0</text>
+<line x1="530" y1="60" x2="530" y2="200" stroke="#cbd5e1" stroke-width="1"/>
+<text x="530" y="222" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">1</text><text x="530" y="222" text-anchor="middle" font-size="18" fill="#475569">1</text>
+<line x1="660" y1="60" x2="660" y2="200" stroke="#cbd5e1" stroke-width="1"/>
+<text x="660" y="222" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">2</text><text x="660" y="222" text-anchor="middle" font-size="18" fill="#475569">2</text>
+<line x1="400" y1="200" x2="660" y2="200" stroke="#cbd5e1" stroke-width="1"/>
+<text x="392" y="205" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0</text><text x="392" y="205" text-anchor="end" font-size="18" fill="#475569">0</text>
+<line x1="400" y1="60" x2="400" y2="200" stroke="#475569" stroke-width="1.5"/>
+<line x1="400" y1="200" x2="660" y2="200" stroke="#475569" stroke-width="1.5"/>
+<text x="660" y="244" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">time (s)</text><text x="660" y="244" text-anchor="end" font-size="18" fill="#475569">time (s)</text>
+<text x="400" y="50" text-anchor="start" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">20 slices</text><text x="400" y="50" text-anchor="start" font-size="18" fill="#0f172a">20 slices</text>
+<rect x="400" y="200" width="13" height="0" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="413" y="176.1" width="13" height="23.9" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="426" y="154.6" width="13" height="45.4" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="439" y="135.7" width="13" height="64.3" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="452" y="119.4" width="13" height="80.6" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="465" y="105.5" width="13" height="94.5" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="478" y="94.2" width="13" height="105.8" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="491" y="85.3" width="13" height="114.7" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="504" y="79" width="13" height="121" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="517" y="75.3" width="13" height="124.7" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="530" y="74" width="13" height="126" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="543" y="75.3" width="13" height="124.7" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="556" y="79" width="13" height="121" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="569" y="85.3" width="13" height="114.7" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="582" y="94.2" width="13" height="105.8" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="595" y="105.5" width="13" height="94.5" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="608" y="119.4" width="13" height="80.6" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="621" y="135.7" width="13" height="64.3" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="634" y="154.6" width="13" height="45.4" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="647" y="176.1" width="13" height="23.9" rx="0" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<path d="M400 200 L404.3 191.7 L408.7 183.8 L413 176.1 L417.3 168.6 L421.7 161.5 L426 154.6 L430.3 148.1 L434.7 141.8 L439 135.7 L443.3 130 L447.7 124.5 L452 119.4 L456.3 114.5 L460.7 109.8 L465 105.5 L469.3 101.4 L473.7 97.7 L478 94.2 L482.3 90.9 L486.7 88 L491 85.3 L495.3 83 L499.7 80.9 L504 79 L508.3 77.5 L512.7 76.2 L517 75.3 L521.3 74.6 L525.7 74.1 L530 74 L534.3 74.1 L538.7 74.6 L543 75.3 L547.3 76.2 L551.7 77.5 L556 79 L560.3 80.9 L564.7 83 L569 85.3 L573.3 88 L577.7 90.9 L582 94.2 L586.3 97.7 L590.7 101.4 L595 105.5 L599.3 109.8 L603.7 114.5 L608 119.4 L612.3 124.5 L616.7 130 L621 135.7 L625.3 141.8 L629.7 148.1 L634 154.6 L638.3 161.5 L642.7 168.6 L647 176.1 L651.3 183.8 L655.7 191.7 L660 200" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="400" y="288" text-anchor="start" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">sum 0.599 m, exact 0.6 m</text><text x="400" y="288" text-anchor="start" font-size="19" fill="#0f172a">sum 0.599 m, exact 0.6 m</text>
+</svg>

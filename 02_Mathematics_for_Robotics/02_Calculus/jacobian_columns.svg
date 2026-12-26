@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The two-link arm with its forearm up. Turning the shoulder moves the hand up and back, at right angles to the line from shoulder to hand. Turning the elbow moves the hand straight back.">
+<defs><marker id="a1d4ed8" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" viewBox="0 0 8 8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#1d4ed8"/></marker><marker id="ac2410c" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" viewBox="0 0 8 8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#c2410c"/></marker></defs>
+<rect width="660" height="400" fill="#fff"/>
+<rect x="106" y="305" width="20" height="80" rx="0" fill="#cbd5e1" stroke="none" stroke-width="1.5"/>
+<line x1="140" y1="345" x2="364" y2="345" stroke="#1e3a8a" stroke-width="14" stroke-linecap="round"/>
+<line x1="364" y1="345" x2="364" y2="177" stroke="#3b82f6" stroke-width="11" stroke-linecap="round"/>
+<circle cx="140" cy="345" r="8.68" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+<circle cx="364" cy="345" r="8.68" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+<line x1="140" y1="345" x2="364" y2="177" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="364" y1="177" x2="265" y2="45" stroke="#1d4ed8" stroke-width="5" marker-end="url(#a1d4ed8)"/>
+<line x1="364" y1="177" x2="265" y2="177" stroke="#c2410c" stroke-width="5" marker-end="url(#ac2410c)"/>
+<circle cx="364" cy="177" r="8" fill="#15803d" stroke="#0f172a" stroke-width="3"/>
+<text x="304" y="65" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">column 1: shoulder only</text><text x="304" y="65" text-anchor="start" font-size="20" fill="#1d4ed8">column 1: shoulder only</text>
+<text x="304" y="87" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">(-0.3, 0.4)</text><text x="304" y="87" text-anchor="start" font-size="20" fill="#1d4ed8">(-0.3, 0.4)</text>
+<text x="252" y="171" text-anchor="end" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">column 2: elbow only</text><text x="252" y="171" text-anchor="end" font-size="20" fill="#c2410c">column 2: elbow only</text>
+<text x="252" y="193" text-anchor="end" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">(-0.3, 0)</text><text x="252" y="193" text-anchor="end" font-size="20" fill="#c2410c">(-0.3, 0)</text>
+<text x="380" y="185" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">hand</text><text x="380" y="185" text-anchor="start" font-size="20" fill="#15803d">hand</text>
+<text x="380" y="351" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">elbow</text><text x="380" y="351" text-anchor="start" font-size="20" fill="#0f172a">elbow</text>
+<text x="130" y="381" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">shoulder</text><text x="130" y="381" text-anchor="start" font-size="20" fill="#0f172a">shoulder</text>
+</svg>

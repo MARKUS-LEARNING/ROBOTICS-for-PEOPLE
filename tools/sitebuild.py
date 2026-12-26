@@ -13,7 +13,7 @@ The vault itself is never modified: everything happens on copies.
 """
 from __future__ import annotations
 
-import argparse, collections, datetime, json, os, re, shutil, sys, urllib.parse
+import argparse, collections, datetime, html, json, os, re, shutil, sys, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import vault as V
@@ -261,6 +261,17 @@ def unlink_missing(body: str, v: V.Vault, n: V.Note) -> tuple[str, int]:
     return '\n'.join(out), count
 
 
+def offer_stills(body: str, v: V.Vault, n: V.Note, base: str) -> str:
+    """Animated figures have a still copy, NAME.still.svg. Give it to readers who ask their device for reduced motion."""
+    def repl(m):
+        still = os.path.join(os.path.dirname(n.path), m.group(2)[:-4] + '.still.svg')
+        if still not in v.attachments:
+            return m.group(0)
+        return (f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="{url(still, base)}">'
+                f'<img src="{m.group(2)}" alt="{html.escape(m.group(1), quote=True)}"></picture>')
+    return re.sub(r'^!\[([^\]]*)\]\(([^)\s/]+\.svg)\)$', repl, body, flags=re.M)
+
+
 def next_up(b: V.Book) -> dict:
     """path -> notes that list it as a prerequisite (what this note unlocks), in reading order."""
     out = collections.defaultdict(list)
@@ -397,6 +408,7 @@ def cmd_prep(a):
             fm['tags'] = list(fm.get('tags') or []) + facet_tags(n.frontmatter)
         body = compile_dataview(body, q, stats)
         body, c = unlink_missing(body, v, n); stats['unlinked'] += c
+        body = offer_stills(body, v, n, base)
         if n.frontmatter and n.frontmatter.get('type') != 'guide' and n.path in b.prereq:
             body = replace_h1(body, meta_strip(n, b, nxt, base))
         else:

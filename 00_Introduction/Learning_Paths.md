@@ -55,19 +55,19 @@ School maths is enough. Stop here with a sound picture of how a robot moves and 
 1. [[Robotics]] · *beginner*
 2. [[Degrees_of_Freedom|Degrees of Freedom (DoF)]] · *beginner*
 3. [[Linear_Algebra_for_Robotics#Beginner feel it|Linear Algebra for Robotics: beginner section]] · *beginner*
-4. [[Torque_and_Force_Calculations#Beginner feel it|Torque and Force Calculations: beginner section]] · *beginner*
-5. [[Robots]] · *beginner*
-6. [[Control_Theory_Overview|Control Theory Overview]] · *beginner*
-7. [[Feedback_Control|Feedback Control]] · *beginner*
-8. [[PID_Control|PID Control]] · *beginner*
+4. [[Calculus_for_Robotics#Beginner feel it|Calculus for Robotics: beginner section]] · *beginner*
+5. [[Torque_and_Force_Calculations#Beginner feel it|Torque and Force Calculations: beginner section]] · *beginner*
+6. [[Robots]] · *beginner*
+7. [[Control_Theory_Overview|Control Theory Overview]] · *beginner*
+8. [[Feedback_Control|Feedback Control]] · *beginner*
+9. [[PID_Control|PID Control]] · *beginner*
 
 #### Intermediate: use it
 
 Maths first, then motion, sensing, planning and control. Stop here able to calculate and program the core of a robot.
 
-**Go deeper first,** in notes you have met: [[Linear_Algebra_for_Robotics#Intermediate use it|Linear Algebra for Robotics: intermediate section]] · [[Torque_and_Force_Calculations#Intermediate use it|Torque and Force Calculations: intermediate section]]
+**Go deeper first,** in notes you have met: [[Linear_Algebra_for_Robotics#Intermediate use it|Linear Algebra for Robotics: intermediate section]] · [[Calculus_for_Robotics#Intermediate use it|Calculus for Robotics: intermediate section]] · [[Torque_and_Force_Calculations#Intermediate use it|Torque and Force Calculations: intermediate section]]
 
-9. [[Calculus_for_Robotics|Calculus for Robotics]] · *intermediate*
 10. [[Probability_and_Statistics_for_Robotics|Probability and Statistics for Robotics]] · *intermediate*
 11. [[Rotation_Matrix|Rotation Matrix]] · *intermediate*
 12. [[Pose_Representation|Pose Representation]] · *beginner*
@@ -92,7 +92,7 @@ Maths first, then motion, sensing, planning and control. Stop here able to calcu
 
 Where the methods come from, how they are optimised, and where they fail.
 
-**Go deeper first,** in notes you have met: [[Linear_Algebra_for_Robotics#Advanced derive it|Linear Algebra for Robotics: advanced section]] · [[Torque_and_Force_Calculations#Advanced derive it|Torque and Force Calculations: advanced section]]
+**Go deeper first,** in notes you have met: [[Linear_Algebra_for_Robotics#Advanced derive it|Linear Algebra for Robotics: advanced section]] · [[Calculus_for_Robotics#Advanced derive it|Calculus for Robotics: advanced section]] · [[Torque_and_Force_Calculations#Advanced derive it|Torque and Force Calculations: advanced section]]
 
 29. [[Lie_Groups|Lie Groups (SO(3), SE(3))]] · *intermediate*
 30. [[Product_of_Exponentials|Product of Exponentials (PoE)]] · *intermediate*
@@ -248,14 +248,14 @@ Every subfield with three or more notes, in reading order. The [[Subfield_Atlas|
 3. [[Graph_Theory|Graph Theory]] · *beginner*
 4. [[Euclidean_Space|Euclidean Space]] · *beginner*
 5. [[Linear_Algebra_for_Robotics|Linear Algebra for Robotics]] · *beginner*
-6. [[Calculus_for_Robotics|Calculus for Robotics]] · *intermediate*
+6. [[Calculus_for_Robotics|Calculus for Robotics]] · *beginner*
 7. [[Lie_Groups|Lie Groups (SO(3), SE(3))]] · *intermediate*
 8. [[Probability_and_Statistics_for_Robotics|Probability and Statistics for Robotics]] · *intermediate*
 9. [[Quaternions]] · *intermediate*
 10. [[Euler_Angles|Euler Angles]] · *intermediate*
 11. [[Rotation_Matrix|Rotation Matrix]] · *intermediate*
-12. [[Bayesian_Inference|Bayesian Inference]] · *intermediate*
-13. [[Optimization_for_Robotics|Optimization for Robotics]] · *intermediate*
+12. [[Optimization_for_Robotics|Optimization for Robotics]] · *intermediate*
+13. [[Bayesian_Inference|Bayesian Inference]] · *intermediate*
 14. [[Homogeneous_Transformation|Homogeneous Transformation]] · *intermediate*
 15. [[Product_of_Exponentials|Product of Exponentials (PoE)]] · *intermediate*
 16. [[Markov_Decision_Process|Markov Decision Process (MDP)]] · *intermediate*
@@ -298,14 +298,14 @@ Every subfield with three or more notes, in reading order. The [[Subfield_Atlas|
 27. [[Kinematic_Chains|Kinematic Chains]] · *intermediate*
 28. [[Links]] · *intermediate*
 29. [[Rigid_Body_Dynamics|Rigid Body Dynamics]] · *intermediate*
-30. [[Manipulator_Dynamics|Manipulator Dynamics]] · *intermediate*
-31. [[Nonholonomic_Constraint|Nonholonomic Constraint]] · *intermediate*
-32. [[Stiffness]] · *intermediate*
-33. [[Torque]] · *intermediate*
-34. [[DH_Parameters|DH Parameters (Denavit-Hartenberg)]] · *intermediate*
-35. [[Inertia]] · *intermediate*
-36. [[Joints]] · *intermediate*
-37. [[Manipulability]] · *intermediate*
+30. [[Nonholonomic_Constraint|Nonholonomic Constraint]] · *intermediate*
+31. [[Stiffness]] · *intermediate*
+32. [[Torque]] · *intermediate*
+33. [[DH_Parameters|DH Parameters (Denavit-Hartenberg)]] · *intermediate*
+34. [[Inertia]] · *intermediate*
+35. [[Joints]] · *intermediate*
+36. [[Manipulability]] · *intermediate*
+37. [[Manipulator_Dynamics|Manipulator Dynamics]] · *intermediate*
 38. [[Newton-Euler_Equations|Newton-Euler Equations]] · *intermediate*
 39. [[Joint_Kinematics|Joint Kinematics]] · *intermediate*
 40. [[Parallel_Mechanisms_and_Robots|Parallel Mechanisms and Robots]] · *intermediate*
@@ -315,12 +315,12 @@ Every subfield with three or more notes, in reading order. The [[Subfield_Atlas|
 44. [[Angular_Momentum|Angular Momentum]] · *intermediate*
 45. [[Cartesian_Space|Cartesian Space]] · *intermediate*
 46. [[Robot_Gaits|Robot Gaits]] · *intermediate*
-47. [[Analytical_IK_Solutions|Analytical IK Solutions]] · *intermediate*
-48. [[Instantaneous_Center_of_Rotation_(ICR)|Instantaneous Center of Rotation (ICR)]] · *intermediate*
-49. [[Motion_Control|Motion Control]] · *intermediate*
-50. [[Nonholonomic_Systems|Nonholonomic Systems]] · *intermediate*
-51. [[Numerical_IK_Solutions|Numerical IK Solutions]] · *intermediate*
-52. [[Stability]] · *intermediate*
+47. [[Stability]] · *intermediate*
+48. [[Analytical_IK_Solutions|Analytical IK Solutions]] · *intermediate*
+49. [[Instantaneous_Center_of_Rotation_(ICR)|Instantaneous Center of Rotation (ICR)]] · *intermediate*
+50. [[Motion_Control|Motion Control]] · *intermediate*
+51. [[Nonholonomic_Systems|Nonholonomic Systems]] · *intermediate*
+52. [[Numerical_IK_Solutions|Numerical IK Solutions]] · *intermediate*
 53. [[Stewart_Platform|Stewart Platform]] · *intermediate*
 54. [[Ball_Screw|Ball Screw]] · *intermediate*
 55. [[Brushless_DC_Motors|Brushless DC Motors]] · *intermediate*
@@ -465,8 +465,8 @@ Every subfield with three or more notes, in reading order. The [[Subfield_Atlas|
 7. [[PID_Control|PID Control]] · *beginner*
 8. [[MATLAB]] · *beginner*
 9. [[Robot_Control|Robot Control]] · *intermediate*
-10. [[Motion_Control|Motion Control]] · *intermediate*
-11. [[Stability]] · *intermediate*
+10. [[Stability]] · *intermediate*
+11. [[Motion_Control|Motion Control]] · *intermediate*
 12. [[Encoders]] · *intermediate*
 13. [[Resolvers]] · *intermediate*
 14. [[Reinforcement_Learning|Reinforcement Learning]] · *intermediate*

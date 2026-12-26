@@ -1,7 +1,7 @@
 """Edge cases where vault.py must agree with Obsidian. Run: python3 -m unittest discover -s tools"""
 import os, sys, tempfile, textwrap, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import vault
+import figures, vault
 
 
 def note(body, fm='title: T\ntags:\n  - a\n'):
@@ -88,12 +88,18 @@ class Depths(unittest.TestCase):
         return {r for _, r, _, _ in L.items}
 
     def test_matching_sections_pass(self):
-        self.assertEqual(self.rules('## Beginner: feel it\n\n## Intermediate: use it\n\n## Advanced: derive it\n'), set())
+        self.assertEqual(self.rules('## Beginner: feel it\n![a](a.svg)\n## Intermediate: use it\n```mermaid\nx\n```\n## Advanced: derive it\n![c](c.svg)\n'), set())
 
     def test_missing_section_and_wrong_level_fail(self):
-        self.assertEqual(self.rules('## Beginner\n\n## Advanced\n'), {'depths-sections'})
-        self.assertEqual(self.rules('## Intermediate\n\n## Advanced\n', 'title: T\nlevel: advanced\ndepths:\n  - intermediate\n  - advanced\n'), {'depths-level'})
+        self.assertEqual(self.rules('## Beginner\n![a](a.svg)\n## Advanced\n![b](b.svg)\n'), {'depths-sections'})
+        self.assertEqual(self.rules('## Beginner\n![a](a.svg)\n## Intermediate\nwords\n## Advanced\n![](c.svg)\n'), {'depths-visual'})
+        self.assertEqual(self.rules('## Intermediate\n![a](a.svg)\n## Advanced\n![b](b.svg)\n', 'title: T\nlevel: advanced\ndepths:\n  - intermediate\n  - advanced\n'), {'depths-level'})
         self.assertEqual(self.rules('', 'title: T\ndepths:\n  - advanced\n  - beginner\n'), {'depths-value'})
+
+
+class Figures(unittest.TestCase):
+    def test_committed_figures_match_the_script(self):
+        self.assertEqual(figures.main(['--check']), 0, 'run `python3 tools/figures.py` and commit the result')
 
 
 class LearningPaths(unittest.TestCase):

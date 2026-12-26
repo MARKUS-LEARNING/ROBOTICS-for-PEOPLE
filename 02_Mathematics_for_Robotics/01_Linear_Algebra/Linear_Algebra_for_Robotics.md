@@ -88,13 +88,21 @@ $$
 
 That is all matrix multiplication is.
 
+Here is the same matrix in motion:
+
+![Animation: a grid with a small house on it turns and grows as the matrix is applied, then returns](matrix_in_motion.svg)
+
 ### Order matters
 
 **Try this.** Stand up. Turn left, then walk three steps. Go back. Walk three steps, then turn left. You end up in different places. Matrices behave the same way: $AB$ is usually not $BA$.
 
+![Turning left then walking ends in a different place from walking then turning left](order_matters.svg)
+
 ### Some moves cannot be undone
 
 Turning the paper can be undone by turning it back. Squashing it flat onto a line cannot: many points land on the same spot, and you can no longer tell them apart.
+
+![A grid collapses onto one line, and two different points land on the same spot](squashed_flat.svg)
 
 Robots meet this in real life. Hold your arm out perfectly straight. Now try to move your hand farther away without leaning or pushing your shoulder forward. You can't. In that pose, one direction has been squashed flat. It is called a [[Singularities|singularity]].
 
@@ -127,7 +135,11 @@ Robots meet this in real life. Hold your arm out perfectly straight. Now try to 
 
 ### Changing frames
 
-A camera reports a cup at $(0.3, 0.1)$ m in its own frame. The camera sits at $(0.5, 0.2)$ m from the robot's base, turned 90° to the left. Where is the cup for the robot? Rotate first, then shift:
+A camera reports a cup at $(0.3, 0.1)$ m in its own frame. The camera sits at $(0.5, 0.2)$ m from the robot's base, turned 90° to the left. Where is the cup for the robot?
+
+![The robot base, a camera turned 90 degrees, and a cup that each describes with different numbers](camera_to_base.svg)
+
+Rotate first, then shift:
 
 $$
 \mathbf{p}_{\text{base}} = R\,\mathbf{p}_{\text{cam}} + \mathbf{t}
@@ -210,6 +222,8 @@ $$
 
 Turn ($V^T$), stretch along the axes ($\Sigma$), turn again ($U$); either turn may include a reflection. Every real matrix has this form.
 
+![A circle with two marked directions is turned, stretched into an ellipse, and turned again](turn_stretch_turn.svg)
+
 ### What it tells you about a robot
 
 For $\mathbf{v} = J\dot{\mathbf{q}}$:
@@ -233,6 +247,8 @@ $$
 $$
 
 For $\sigma_i \gg \mu$ this is almost $1/\sigma_i$. For $\sigma_i \to 0$ it goes to zero, and it never exceeds $1/(2\mu)$. The price is accuracy: near the singularity the hand moves more slowly than you asked.
+
+![Joint speed per unit of hand speed against singular value: the exact answer has no limit, the damped one peaks at 10](damping_near_singularity.svg)
 
 ### Verify it
 

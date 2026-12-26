@@ -60,6 +60,11 @@ Commit what `pages --write` changes. Continuous integration runs the same checks
   - `## Intermediate`: use it. The working equation, a worked example and numbers you can check.
   - `## Advanced`: derive it. Where the equation comes from, code that verifies it, and where it breaks.
   - Each depth says what it needs, ends with a few questions and answers, and tells the reader whether to stop or go on. List the depths in `depths:` and set `level:` to the first one. Put only the beginner section's needs in `prerequisites:`.
+- **Show it, too:** put a visual next to each main idea, so a reader can meet it in words, in a picture and in numbers. Every depth of a three-depth note needs at least one, and lint checks this.
+  - Curves and geometry: add a function to `tools/figures.py` and run `python3 tools/figures.py`. Compute the curve from its equation, so the picture cannot be wrong.
+  - Processes and data flow: a `mermaid` diagram.
+  - Motion: animate it only if the movement is the point. The still frame must make sense by itself.
+  - Always describe the figure in its alt text, and never rely on colour alone: label the parts.
 - **Formatting:** Markdown, with LaTeX maths (`$...$`, `$$...$$`) and fenced code blocks that are always closed.
 - **Citations:** always cite your sources and give credit to original authors.
 
