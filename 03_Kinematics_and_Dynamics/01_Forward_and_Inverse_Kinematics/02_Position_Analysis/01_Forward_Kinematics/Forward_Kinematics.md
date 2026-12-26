@@ -39,7 +39,6 @@ key_takeaways:
 sources:
   - "Lynch, K. M. and Park, F. C. (2017). Modern Robotics: Mechanics, Planning, and Control. http://modernrobotics.org"
   - "Denavit, J. and Hartenberg, R. S. (1955). A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices. https://doi.org/10.1115/1.4011045"
-  - "Horn, B. K. P. (1987). New Notation for Serial Kinematic Chains. https://ocw.mit.edu/courses/6-801-machine-vision-fall-2004/08967a8a9fe8af8d04da044023796f3f_notation.pdf"
 ---
 
 # Forward Kinematics (FK)
