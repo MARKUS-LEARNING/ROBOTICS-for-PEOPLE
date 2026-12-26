@@ -18,6 +18,8 @@ status: reviewed
 author: Jordan_Smith
 date: 2025-05-02
 last_reviewed: 2026-04-25
+prerequisites:
+  - "[[State_Space_Representation]]"
 related:
   - "[[Control_Theory]]"
   - "[[Optimal_Control]]"

@@ -80,7 +80,7 @@ Khatib's **operational-space formulation** (1987) controls the end effector's mo
 
 A single link of mass 2 kg, with its centre of mass 0.25 m from the joint, is held at 30° above horizontal. Gravity pulls with a torque of
 
-$$\tau_g = m g\, l_c \cos\theta = 2 \times 9.81 \times 0.25 \times \cos 30° = 4.25\ \text{N·m}.$$
+$$\tau_g = m g\, l_c \cos\theta = 2 \times 9.81 \times 0.25 \times \cos 30° = 4.25\ \text{N}{\cdot}\text{m}.$$
 
 A PD controller with stiffness $K_p = 50$ N·m/rad settles where $K_p e = \tau_g$, so it sags by $e = 4.25/50 = 0.085$ rad (4.9°). Options:
 - raise $K_p$, which makes the arm stiffer and less safe, and amplifies noise;

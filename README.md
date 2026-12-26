@@ -42,7 +42,7 @@ Levels: 83 beginner · 184 intermediate · 25 advanced · 9 research. Status: 47
 | A researcher | [Advanced methods and open problems](00_Introduction/Learning_Paths.md#researcher-the-edge-of-the-field) |
 | An AI agent | [`llms.txt`](https://markus-learning.github.io/ROBOTICS-for-PEOPLE/llms.txt) and [`graph.json`](https://markus-learning.github.io/ROBOTICS-for-PEOPLE/graph.json) |
 
-Every path puts each note after the notes it builds on, so you can start anywhere without getting lost.
+Every path puts the notes in reading order and tells you what it assumes. The student path has three stages (beginner, intermediate, advanced), so you can stop where you like.
 
 ## Manufacturing first
 

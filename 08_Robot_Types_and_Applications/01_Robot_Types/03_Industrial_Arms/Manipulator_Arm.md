@@ -87,7 +87,7 @@ A rigid object in space has six [[Degrees_of_Freedom|degrees of freedom]]: three
 
 A 5 kg payload held at a horizontal reach of 0.85 m exerts a static torque at the shoulder of
 
-$$\tau = m g r = 5 \times 9.81 \times 0.85 = 41.7\ \text{N·m}.$$
+$$\tau = m g r = 5 \times 9.81 \times 0.85 = 41.7\ \text{N}{\cdot}\text{m}.$$
 
 The arm's own links add more. Say 10 kg acting at an effective 0.4 m gives $10 \times 9.81 \times 0.4 = 39.2$ N·m, for a total of about **80.9 N·m** before any acceleration.
 
