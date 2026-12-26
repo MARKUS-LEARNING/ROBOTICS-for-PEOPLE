@@ -96,6 +96,19 @@ class Depths(unittest.TestCase):
         self.assertEqual(self.rules('', 'title: T\ndepths:\n  - advanced\n  - beginner\n'), {'depths-value'})
 
 
+class LearningPaths(unittest.TestCase):
+    def test_student_path_is_complete_ordered_and_includes_maths(self):
+        b = vault.Book(vault.Vault()); stages = vault.student_stages(b); seen = set()
+        for _, _, notes in stages:
+            for n in notes:
+                self.assertNotIn(n.path, seen)
+                for p in b.prereq[n.path]:
+                    self.assertIn(p.path, seen, f'{n.name} comes before its prerequisite {p.name}')
+                seen.add(n.path)
+        self.assertTrue(any(n.path.startswith('02_') for n in stages[1][2]))
+        self.assertEqual({n.frontmatter['level'] for n in stages[0][2]}, {'beginner'})
+
+
 class Tags(unittest.TestCase):
     def test_inline_tags_need_whitespace(self):
         n = note('#start and mid #ok, "#quoted" x#no `#code` #123 #v2/sub')

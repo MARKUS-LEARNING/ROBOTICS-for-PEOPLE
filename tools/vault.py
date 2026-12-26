@@ -1129,8 +1129,51 @@ def page_frontier(b: Book) -> str:
     return '\n'.join(L)
 
 
+# The student path is chosen by hand, one stage per depth, because a core syllabus is a judgement, not a ranking.
+# `with_prerequisites` adds whatever these notes build on.
+STUDENT_PATH = [
+    ('Beginner: feel it', 'School maths is enough. Stop here with a sound picture of how a robot moves and corrects itself.',
+     ['Robotics', 'Degrees_of_Freedom', 'Torque_and_Force_Calculations', 'Control_Theory_Overview', 'PID_Control']),
+    ('Intermediate: use it', 'Maths first, then motion, sensing, planning and control. Stop here able to calculate and program the core of a robot.',
+     ['Linear_Algebra_for_Robotics', 'Calculus_for_Robotics', 'Probability_and_Statistics_for_Robotics', 'Rotation_Matrix',
+      'Forward_Kinematics', 'Jacobian_Matrix', 'Inverse_Kinematics', 'Dynamics', 'Sensors', 'Kalman_Filter', 'Localization',
+      'Path_Planning', 'Trajectory_Planning', 'State_Space_Representation']),
+    ('Advanced: derive it', 'Where the methods come from, how they are optimised, and where they fail.',
+     ['Lie_Groups', 'Product_of_Exponentials', 'Singularities', 'Computed_Torque_Control', 'Linear_Quadratic_Regulator_(LQR)',
+      'Optimal_Control', 'Model_Predictive_Control_(MPC)', 'SLAM']),
+]
+
+
+def with_prerequisites(b: Book, names: list, seen: set) -> list:
+    """The named notes in the given order, each preceded by any prerequisite not already in `seen` (which is updated)."""
+    by = {n.name: n for n in b.notes}; out = []
+    def visit(n):
+        if n.path in seen:
+            return
+        seen.add(n.path)
+        for p in b.prereq.get(n.path, []):
+            visit(p)
+        out.append(n)
+    for name in names:
+        visit(by[name])
+    return out
+
+
+def student_stages(b: Book) -> list:
+    seen = set()
+    return [(title, desc, with_prerequisites(b, names, seen)) for title, desc, names in STUDENT_PATH]
+
+
 def page_paths(b: Book) -> str:
     L = []
+    def read_first(ns):
+        """Direct prerequisites a path leaves out, so the reader is told rather than surprised."""
+        inside = {n.path for n in ns}; out = {}
+        for n in ns:
+            for p in b.prereq.get(n.path, []):
+                if p.path not in inside:
+                    out[p.path] = p
+        return ('\n**Assumes you know:** ' + ' · '.join(b.link(n) for n in b.order(list(out.values()))) + '\n') if out else ''
     def path(notes, limit=None):
         ns = b.order(notes)[:limit] if limit else b.order(notes)
         return '\n'.join(f'{i}. {b.link(n)} · *{n.frontmatter.get("level")}*' for i, n in enumerate(ns, 1))
@@ -1144,8 +1187,7 @@ def page_paths(b: Book) -> str:
     personas = [
         ('Curious about robots', 'No background needed. What robots are, how they came to be, and the ideas everything else builds on.',
          pick(['foundations', 'history-future', 'kinematics-dynamics', 'mobile-robots', 'manipulation'], ['beginner'], limit=14)),
-        ('Student: the core stack', 'The sequence most robotics courses follow: maths, then how bodies move, how robots sense, estimate, plan and control.',
-         pick(['mathematics', 'kinematics-dynamics', 'perception', 'estimation-mapping', 'planning', 'control'], ['beginner', 'intermediate'], limit=24)),
+        ('Student: the core stack', 'The sequence most robotics courses follow, in three stages. Go as far as you want to take it: each stage is a good place to stop.', None),
         ('Builder: make a robot work', 'Hardware, software and tooling: actuators, electronics, ROS 2, simulation and the labs.',
          pick(['mechanisms-actuation', 'electronics-embedded', 'software', 'systems-engineering'], ['beginner', 'intermediate'], limit=20)),
         ('Manufacturing: robots on the factory floor', 'How robots are put to work in factories: arms, work cells, controllers, welding, vision and safety.',
@@ -1155,12 +1197,18 @@ def page_paths(b: Book) -> str:
         ('Researcher: the edge of the field', 'Advanced methods, open problems and the directions still being invented.',
          [n for n in b.notes if n.frontmatter.get('level') in ('advanced', 'research') or 'frontiers' in (n.frontmatter.get('subfield') or [])]),
     ]
-    L.append('Each path lists notes so that **every note comes after its prerequisites**. Among notes that do not depend on each other, '
+    L.append('Within each path, **every note comes after the listed notes it builds on**. If a path leaves out something its notes build on, it says so at the top. Among notes that do not depend on each other, '
              'easier and more introductory ones come first. Paths are rebuilt from the notes\' `prerequisites`, `level` and `subfield` '
              'whenever the vault changes.\n')
     L.append('## Start here, by who you are\n')
     for name, desc, ns in personas:
-        L.append(f'### {name}\n\n{desc}\n\n{path(ns)}\n')
+        if ns is None:
+            L.append(f'### {name}\n\n{desc}\n'); i = 1
+            for title, about, stage in student_stages(b):
+                rows = '\n'.join(f'{k}. {b.link(n)} · *{n.frontmatter.get("level")}*' for k, n in enumerate(stage, i)); i += len(stage)
+                L.append(f'#### {title}\n\n{about}\n\n{rows}\n')
+            continue
+        L.append(f'### {name}\n\n{desc}\n{read_first(ns)}\n{path(ns)}\n')
     L.append('## Paths through each subfield\n')
     L.append('Every subfield with three or more notes, in reading order. The [[Subfield_Atlas|Subfield Atlas]] describes each subfield; '
              'the [[Frontier]] lists the ones still waiting for notes.\n')
