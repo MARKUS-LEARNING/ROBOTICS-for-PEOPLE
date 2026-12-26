@@ -38,7 +38,7 @@ No background needed. What robots are, how they came to be, and the ideas everyt
 7. [[Robots]] · *beginner*
 8. [[Artificial_Intelligence|Artificial Intelligence]] · *beginner*
 9. [[Statics]] · *beginner*
-10. [[Workspace_Analysis|Workspace Analysis]] · *beginner*
+10. [[Homogeneous_Transformation|Homogeneous Transformation]] · *beginner*
 11. [[Manipulator_Arm|Manipulator Arm]] · *beginner*
 12. [[Mobile_Robots|Mobile Robots]] · *beginner*
 13. [[Legged_Robots|Legged Robots]] · *beginner*
@@ -55,65 +55,64 @@ School maths is enough. Stop here with a sound picture of how a robot moves and 
 1. [[Robotics]] · *beginner*
 2. [[Degrees_of_Freedom|Degrees of Freedom (DoF)]] · *beginner*
 3. [[Linear_Algebra_for_Robotics#Beginner feel it|Linear Algebra for Robotics: beginner section]] · *beginner*
-4. [[Calculus_for_Robotics#Beginner feel it|Calculus for Robotics: beginner section]] · *beginner*
-5. [[Torque_and_Force_Calculations#Beginner feel it|Torque and Force Calculations: beginner section]] · *beginner*
-6. [[Robots]] · *beginner*
-7. [[Control_Theory_Overview|Control Theory Overview]] · *beginner*
-8. [[Feedback_Control|Feedback Control]] · *beginner*
-9. [[PID_Control|PID Control]] · *beginner*
-10. [[Probability_and_Statistics_for_Robotics#Beginner feel it|Probability and Statistics for Robotics: beginner section]] · *beginner*
+4. [[Rotation_Matrix#Beginner feel it|Rotation Matrix: beginner section]] · *beginner*
+5. [[Homogeneous_Transformation#Beginner feel it|Homogeneous Transformation: beginner section]] · *beginner*
+6. [[Calculus_for_Robotics#Beginner feel it|Calculus for Robotics: beginner section]] · *beginner*
+7. [[Torque_and_Force_Calculations#Beginner feel it|Torque and Force Calculations: beginner section]] · *beginner*
+8. [[Robots]] · *beginner*
+9. [[Control_Theory_Overview|Control Theory Overview]] · *beginner*
+10. [[Feedback_Control|Feedback Control]] · *beginner*
+11. [[PID_Control|PID Control]] · *beginner*
+12. [[Probability_and_Statistics_for_Robotics#Beginner feel it|Probability and Statistics for Robotics: beginner section]] · *beginner*
 
 #### Intermediate: use it
 
-Maths first, then motion, sensing, planning and control. Stop here able to calculate and program the core of a robot.
+The same maths one level deeper, then motion, sensing, planning and control. Stop here able to calculate and program the core of a robot.
 
-**Go deeper first,** in notes you have met: [[Linear_Algebra_for_Robotics#Intermediate use it|Linear Algebra for Robotics: intermediate section]] · [[Calculus_for_Robotics#Intermediate use it|Calculus for Robotics: intermediate section]] · [[Torque_and_Force_Calculations#Intermediate use it|Torque and Force Calculations: intermediate section]] · [[Probability_and_Statistics_for_Robotics#Intermediate use it|Probability and Statistics for Robotics: intermediate section]]
+**Go deeper first,** in notes you have met: [[Linear_Algebra_for_Robotics#Intermediate use it|Linear Algebra for Robotics: intermediate section]] · [[Rotation_Matrix#Intermediate use it|Rotation Matrix: intermediate section]] · [[Homogeneous_Transformation#Intermediate use it|Homogeneous Transformation: intermediate section]] · [[Calculus_for_Robotics#Intermediate use it|Calculus for Robotics: intermediate section]] · [[Torque_and_Force_Calculations#Intermediate use it|Torque and Force Calculations: intermediate section]] · [[Probability_and_Statistics_for_Robotics#Intermediate use it|Probability and Statistics for Robotics: intermediate section]]
 
-11. [[Rotation_Matrix|Rotation Matrix]] · *intermediate*
-12. [[Pose_Representation|Pose Representation]] · *beginner*
-13. [[Homogeneous_Transformation|Homogeneous Transformation]] · *intermediate*
-14. [[Forward_Kinematics|Forward Kinematics (FK)]] · *intermediate*
-15. [[Jacobian_Matrix|Jacobian Matrix]] · *intermediate*
-16. [[Inverse_Kinematics|Inverse Kinematics (IK)]] · *intermediate*
-17. [[Kinematics_and_Dynamics|Kinematics and Dynamics]] · *intermediate*
-18. [[Kinematics]] · *intermediate*
-19. [[Dynamics]] · *intermediate*
-20. [[Sensors]] · *intermediate*
-21. [[Bayesian_Inference|Bayesian Inference]] · *intermediate*
-22. [[Kalman_Filter|Kalman Filter]] · *intermediate*
-23. [[Sensor_Fusion|Sensor Fusion]] · *intermediate*
-24. [[Localization]] · *intermediate*
-25. [[Path_Planning|Path Planning]] · *intermediate*
-26. [[Trajectory_Planning|Trajectory Planning]] · *intermediate*
-27. [[Control_Theory|Control Theory]] · *intermediate*
-28. [[State_Space_Representation|State Space Representation]] · *intermediate*
+13. [[Forward_Kinematics|Forward Kinematics (FK)]] · *intermediate*
+14. [[Jacobian_Matrix|Jacobian Matrix]] · *intermediate*
+15. [[Inverse_Kinematics|Inverse Kinematics (IK)]] · *intermediate*
+16. [[Kinematics_and_Dynamics|Kinematics and Dynamics]] · *intermediate*
+17. [[Kinematics]] · *intermediate*
+18. [[Dynamics]] · *intermediate*
+19. [[Sensors]] · *intermediate*
+20. [[Bayesian_Inference|Bayesian Inference]] · *intermediate*
+21. [[Kalman_Filter|Kalman Filter]] · *intermediate*
+22. [[Sensor_Fusion|Sensor Fusion]] · *intermediate*
+23. [[Localization]] · *intermediate*
+24. [[Path_Planning|Path Planning]] · *intermediate*
+25. [[Trajectory_Planning|Trajectory Planning]] · *intermediate*
+26. [[Control_Theory|Control Theory]] · *intermediate*
+27. [[State_Space_Representation|State Space Representation]] · *intermediate*
 
 #### Advanced: derive it
 
 Where the methods come from, how they are optimised, and where they fail.
 
-**Go deeper first,** in notes you have met: [[Linear_Algebra_for_Robotics#Advanced derive it|Linear Algebra for Robotics: advanced section]] · [[Calculus_for_Robotics#Advanced derive it|Calculus for Robotics: advanced section]] · [[Torque_and_Force_Calculations#Advanced derive it|Torque and Force Calculations: advanced section]] · [[Probability_and_Statistics_for_Robotics#Advanced derive it|Probability and Statistics for Robotics: advanced section]]
+**Go deeper first,** in notes you have met: [[Linear_Algebra_for_Robotics#Advanced derive it|Linear Algebra for Robotics: advanced section]] · [[Rotation_Matrix#Advanced derive it|Rotation Matrix: advanced section]] · [[Homogeneous_Transformation#Advanced derive it|Homogeneous Transformation: advanced section]] · [[Calculus_for_Robotics#Advanced derive it|Calculus for Robotics: advanced section]] · [[Torque_and_Force_Calculations#Advanced derive it|Torque and Force Calculations: advanced section]] · [[Probability_and_Statistics_for_Robotics#Advanced derive it|Probability and Statistics for Robotics: advanced section]]
 
-29. [[Lie_Groups|Lie Groups (SO(3), SE(3))]] · *intermediate*
-30. [[Product_of_Exponentials|Product of Exponentials (PoE)]] · *intermediate*
-31. [[Singularities]] · *intermediate*
-32. [[Manipulator_Arm|Manipulator Arm]] · *beginner*
-33. [[Robot_Control|Robot Control]] · *intermediate*
-34. [[Computed_Torque_Control|Computed Torque Control]] · *advanced*
-35. [[Linear_Quadratic_Regulator_(LQR)|Linear Quadratic Regulator (LQR)]] · *intermediate*
-36. [[Artificial_Intelligence|Artificial Intelligence]] · *beginner*
-37. [[Machine_Learning|Machine Learning]] · *beginner*
-38. [[Optimization_and_Loss_Functions|Optimization and Loss Functions]] · *intermediate*
-39. [[Optimal_Control|Optimal Control]] · *advanced*
-40. [[Model_Predictive_Control_(MPC)|Model Predictive Control (MPC)]] · *advanced*
-41. [[Mapping]] · *intermediate*
-42. [[SLAM|SLAM (Simultaneous Localization and Mapping)]] · *intermediate*
+28. [[Lie_Groups|Lie Groups (SO(3), SE(3))]] · *intermediate*
+29. [[Product_of_Exponentials|Product of Exponentials (PoE)]] · *intermediate*
+30. [[Singularities]] · *intermediate*
+31. [[Manipulator_Arm|Manipulator Arm]] · *beginner*
+32. [[Robot_Control|Robot Control]] · *intermediate*
+33. [[Computed_Torque_Control|Computed Torque Control]] · *advanced*
+34. [[Linear_Quadratic_Regulator_(LQR)|Linear Quadratic Regulator (LQR)]] · *intermediate*
+35. [[Artificial_Intelligence|Artificial Intelligence]] · *beginner*
+36. [[Machine_Learning|Machine Learning]] · *beginner*
+37. [[Optimization_and_Loss_Functions|Optimization and Loss Functions]] · *intermediate*
+38. [[Optimal_Control|Optimal Control]] · *advanced*
+39. [[Model_Predictive_Control_(MPC)|Model Predictive Control (MPC)]] · *advanced*
+40. [[Mapping]] · *intermediate*
+41. [[SLAM|SLAM (Simultaneous Localization and Mapping)]] · *intermediate*
 
 ### Builder: make a robot work
 
 Hardware, software and tooling: actuators, electronics, ROS 2, simulation and the labs.
 
-**Assumes you know:** [[Degrees_of_Freedom|Degrees of Freedom (DoF)]] · [[Robots]] · [[Manipulator_Arm|Manipulator Arm]] · [[Kinematics]] · [[Dynamics]] · [[Homogeneous_Transformation|Homogeneous Transformation]] · [[Path_Planning|Path Planning]] · [[URDF]] · [[Physics_Engines|Physics Engines]]
+**Assumes you know:** [[Degrees_of_Freedom|Degrees of Freedom (DoF)]] · [[Robots]] · [[Homogeneous_Transformation|Homogeneous Transformation]] · [[Manipulator_Arm|Manipulator Arm]] · [[Kinematics]] · [[Dynamics]] · [[Path_Planning|Path Planning]] · [[URDF]] · [[Physics_Engines|Physics Engines]]
 
 1. [[Robot_Operating_System_(ROS)|Robot Operating System (ROS)]] · *beginner*
 2. [[Robot_Design|Robot Design]] · *beginner*
@@ -250,13 +249,13 @@ Every subfield with three or more notes, in reading order. The [[Subfield_Atlas|
 5. [[Linear_Algebra_for_Robotics|Linear Algebra for Robotics]] · *beginner*
 6. [[Calculus_for_Robotics|Calculus for Robotics]] · *beginner*
 7. [[Probability_and_Statistics_for_Robotics|Probability and Statistics for Robotics]] · *beginner*
-8. [[Lie_Groups|Lie Groups (SO(3), SE(3))]] · *intermediate*
-9. [[Quaternions]] · *intermediate*
-10. [[Euler_Angles|Euler Angles]] · *intermediate*
-11. [[Rotation_Matrix|Rotation Matrix]] · *intermediate*
-12. [[Optimization_for_Robotics|Optimization for Robotics]] · *intermediate*
-13. [[Bayesian_Inference|Bayesian Inference]] · *intermediate*
-14. [[Homogeneous_Transformation|Homogeneous Transformation]] · *intermediate*
+8. [[Rotation_Matrix|Rotation Matrix]] · *beginner*
+9. [[Homogeneous_Transformation|Homogeneous Transformation]] · *beginner*
+10. [[Lie_Groups|Lie Groups (SO(3), SE(3))]] · *intermediate*
+11. [[Quaternions]] · *intermediate*
+12. [[Euler_Angles|Euler Angles]] · *intermediate*
+13. [[Optimization_for_Robotics|Optimization for Robotics]] · *intermediate*
+14. [[Bayesian_Inference|Bayesian Inference]] · *intermediate*
 15. [[Product_of_Exponentials|Product of Exponentials (PoE)]] · *intermediate*
 16. [[Markov_Decision_Process|Markov Decision Process (MDP)]] · *intermediate*
 17. [[Optimization_and_Loss_Functions|Optimization and Loss Functions]] · *intermediate*
@@ -280,18 +279,18 @@ Every subfield with three or more notes, in reading order. The [[Subfield_Atlas|
 9. [[Rotational_Degrees_of_Freedom|Rotational Degrees of Freedom]] · *beginner*
 10. [[SRS_Arm|SRS Arm]] · *beginner*
 11. [[Translational_Degrees_of_Freedom|Translational Degrees of Freedom]] · *beginner*
-12. [[Torque_and_Force_Calculations|Torque and Force Calculations]] · *beginner*
-13. [[Manipulator_Arm|Manipulator Arm]] · *beginner*
-14. [[Kinematics_and_Dynamics|Kinematics and Dynamics]] · *intermediate*
-15. [[Mechanisms_and_Actuation|Mechanisms and Actuation]] · *intermediate*
-16. [[Kinematics]] · *intermediate*
-17. [[Dynamics]] · *intermediate*
-18. [[Configuration_Space|Configuration Space]] · *intermediate*
-19. [[Locomotion]] · *intermediate*
-20. [[Homogeneous_Transformation|Homogeneous Transformation]] · *intermediate*
-21. [[Forward_Kinematics|Forward Kinematics (FK)]] · *intermediate*
-22. [[Jacobian_Matrix|Jacobian Matrix]] · *intermediate*
-23. [[Inverse_Kinematics|Inverse Kinematics (IK)]] · *intermediate*
+12. [[Homogeneous_Transformation|Homogeneous Transformation]] · *beginner*
+13. [[Torque_and_Force_Calculations|Torque and Force Calculations]] · *beginner*
+14. [[Manipulator_Arm|Manipulator Arm]] · *beginner*
+15. [[Kinematics_and_Dynamics|Kinematics and Dynamics]] · *intermediate*
+16. [[Mechanisms_and_Actuation|Mechanisms and Actuation]] · *intermediate*
+17. [[Kinematics]] · *intermediate*
+18. [[Dynamics]] · *intermediate*
+19. [[Forward_Kinematics|Forward Kinematics (FK)]] · *intermediate*
+20. [[Configuration_Space|Configuration Space]] · *intermediate*
+21. [[Jacobian_Matrix|Jacobian Matrix]] · *intermediate*
+22. [[Inverse_Kinematics|Inverse Kinematics (IK)]] · *intermediate*
+23. [[Locomotion]] · *intermediate*
 24. [[Singularities]] · *intermediate*
 25. [[Workspace]] · *intermediate*
 26. [[Friction]] · *intermediate*
@@ -309,8 +308,8 @@ Every subfield with three or more notes, in reading order. The [[Subfield_Atlas|
 38. [[Newton-Euler_Equations|Newton-Euler Equations]] · *intermediate*
 39. [[Joint_Kinematics|Joint Kinematics]] · *intermediate*
 40. [[Parallel_Mechanisms_and_Robots|Parallel Mechanisms and Robots]] · *intermediate*
-41. [[DC_Motors|DC Motors]] · *intermediate*
-42. [[Product_of_Exponentials|Product of Exponentials (PoE)]] · *intermediate*
+41. [[Product_of_Exponentials|Product of Exponentials (PoE)]] · *intermediate*
+42. [[DC_Motors|DC Motors]] · *intermediate*
 43. [[Rotational_Dynamics|Rotational Dynamics]] · *intermediate*
 44. [[Angular_Momentum|Angular Momentum]] · *intermediate*
 45. [[Cartesian_Space|Cartesian Space]] · *intermediate*
@@ -390,10 +389,10 @@ Every subfield with three or more notes, in reading order. The [[Subfield_Atlas|
 4. [[Computer_Vision_in_Robotics|Computer Vision in Robotics]] · *intermediate*
 5. [[Mapping]] · *intermediate*
 6. [[Camera_Systems|Camera Systems]] · *intermediate*
-7. [[LIDAR|LIDAR (Light Detection and Ranging)]] · *intermediate*
-8. [[IMU_Sensors|IMU Sensors (Inertial Measurement Unit)]] · *intermediate*
-9. [[Obstacle_Avoidance|Obstacle Avoidance]] · *intermediate*
-10. [[Sensor_Calibration_Techniques|Sensor Calibration Techniques]] · *intermediate*
+7. [[IMU_Sensors|IMU Sensors (Inertial Measurement Unit)]] · *intermediate*
+8. [[LIDAR|LIDAR (Light Detection and Ranging)]] · *intermediate*
+9. [[Sensor_Calibration_Techniques|Sensor Calibration Techniques]] · *intermediate*
+10. [[Obstacle_Avoidance|Obstacle Avoidance]] · *intermediate*
 11. [[Computer_Vision|Computer Vision]] · *intermediate*
 12. [[RGB-D_Sensor|RGB-D Sensor]] · *intermediate*
 13. [[Encoders]] · *intermediate*

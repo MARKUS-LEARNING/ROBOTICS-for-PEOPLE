@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 370" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A robot drives in a circle. Updating with straight steps drifts outside the true path. Updating with the matrix exponential lands on it exactly.">
+<defs></defs>
+<rect width="660" height="370" fill="#fff"/>
+<path d="M205 325 L213.4 324.7 L221.8 323.9 L230.2 322.6 L238.4 320.8 L246.5 318.5 L254.4 315.6 L262.2 312.3 L269.7 308.5 L277 304.2 L284 299.5 L290.7 294.3 L297 288.8 L303 282.8 L308.6 276.5 L313.8 269.9 L318.6 262.9 L322.9 255.7 L326.8 248.2 L330.2 240.5 L333.1 232.6 L335.5 224.5 L337.4 216.3 L338.8 207.9 L339.7 199.5 L340 191.1 L339.8 182.7 L339.1 174.3 L337.8 165.9 L336.1 157.7 L333.8 149.6 L331 141.6 L327.8 133.8 L324 126.3 L319.8 119 L315.1 111.9 L310 105.2 L304.5 98.8 L298.6 92.8 L292.4 87.1 L285.8 81.8 L278.9 77 L271.7 72.6 L264.2 68.7 L256.5 65.2 L248.6 62.2 L240.6 59.8 L232.4 57.8 L224.1 56.4 L215.7 55.4 L207.2 55 L198.8 55.1 L190.4 55.8 L182 57 L173.8 58.7 L165.6 60.9 L157.6 63.6 L149.8 66.8 L142.3 70.5 L134.9 74.6 L127.8 79.2 L121.1 84.3 L114.6 89.7 L108.5 95.5 L102.8 101.8 L97.5 108.3 L92.6 115.2 L88.2 122.3 L84.2 129.8 L80.7 137.4 L77.6 145.3 L75.1 153.4 L73 161.5 L71.5 169.8 L70.5 178.2 L70 186.6 L70.1 195.1 L70.7 203.5 L71.8 211.9 L73.4 220.1 L75.5 228.3" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M205 325 L272.5 325 L331.7 292.6 L368.2 235.8 L373 168.5 L344.9 107.1 L290.8 66.7 L224 57.2 L160.8 80.9 L116.7 132 L102.4 198" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="205" cy="325" r="4" fill="#c2410c" stroke="#c2410c" stroke-width="3"/>
+<circle cx="272.5" cy="325" r="4" fill="#c2410c" stroke="#c2410c" stroke-width="3"/>
+<circle cx="331.7" cy="292.6" r="4" fill="#c2410c" stroke="#c2410c" stroke-width="3"/>
+<circle cx="368.2" cy="235.8" r="4" fill="#c2410c" stroke="#c2410c" stroke-width="3"/>
+<circle cx="373" cy="168.5" r="4" fill="#c2410c" stroke="#c2410c" stroke-width="3"/>
+<circle cx="344.9" cy="107.1" r="4" fill="#c2410c" stroke="#c2410c" stroke-width="3"/>
+<circle cx="290.8" cy="66.7" r="4" fill="#c2410c" stroke="#c2410c" stroke-width="3"/>
+<circle cx="224" cy="57.2" r="4" fill="#c2410c" stroke="#c2410c" stroke-width="3"/>
+<circle cx="160.8" cy="80.9" r="4" fill="#c2410c" stroke="#c2410c" stroke-width="3"/>
+<circle cx="116.7" cy="132" r="4" fill="#c2410c" stroke="#c2410c" stroke-width="3"/>
+<circle cx="102.4" cy="198" r="4" fill="#c2410c" stroke="#c2410c" stroke-width="3"/>
+<circle cx="205" cy="325" r="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="3"/>
+<circle cx="269.7" cy="308.5" r="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="3"/>
+<circle cx="318.6" cy="262.9" r="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="3"/>
+<circle cx="339.7" cy="199.5" r="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="3"/>
+<circle cx="327.8" cy="133.8" r="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="3"/>
+<circle cx="285.8" cy="81.8" r="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="3"/>
+<circle cx="224.1" cy="56.4" r="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="3"/>
+<circle cx="157.6" cy="63.6" r="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="3"/>
+<circle cx="102.8" cy="101.8" r="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="3"/>
+<circle cx="73" cy="161.5" r="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="3"/>
+<circle cx="75.5" cy="228.3" r="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="3"/>
+<text x="405" y="110" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">straight steps:</text><text x="405" y="110" text-anchor="start" font-size="20" fill="#c2410c">straight steps:</text>
+<text x="405" y="136" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0.30 m off after 10</text><text x="405" y="136" text-anchor="start" font-size="20" fill="#c2410c">0.30 m off after 10</text>
+<text x="405" y="200" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">exponential:</text><text x="405" y="200" text-anchor="start" font-size="20" fill="#1d4ed8">exponential:</text>
+<text x="405" y="226" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">exact at every step</text><text x="405" y="226" text-anchor="start" font-size="20" fill="#1d4ed8">exact at every step</text>
+<text x="197" y="353" text-anchor="start" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">start</text><text x="197" y="353" text-anchor="start" font-size="18" fill="#475569">start</text>
+</svg>

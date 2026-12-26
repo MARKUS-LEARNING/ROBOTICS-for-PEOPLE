@@ -19,6 +19,8 @@ L1, L2 = 0.4, 0.3                                        # the two-link arm used
 LA = '02_Mathematics_for_Robotics/01_Linear_Algebra/'
 CA = '02_Mathematics_for_Robotics/02_Calculus/'
 PR = '02_Mathematics_for_Robotics/03_Probability_and_Statistics/'
+RO = '02_Mathematics_for_Robotics/04_Spatial_Math/'
+HT = '03_Kinematics_and_Dynamics/01_Forward_and_Inverse_Kinematics/01_Fundamentals_and_Structure/'
 TQ = '03_Kinematics_and_Dynamics/02_Dynamics_of_Robot_Manipulators/02_Formulations_and_Calculation/'
 
 
@@ -488,6 +490,152 @@ def recursive():
     return f
 
 
+# ----------------------------------------------------------------------------------------------- rotations and transforms
+def turning_arrow():
+    f = Fig(680, 380, 'Animation: an arrow of length one turns about its tail. Its shadow on the horizontal axis is the cosine of the angle, and on the vertical axis the sine.')
+    ox, oy, S, N = 230, 200, 140, 72; A = [360*i/N for i in range(N + 1)]
+    f.path([(ox + S*math.cos(math.radians(a)), oy - S*math.sin(math.radians(a))) for a in range(0, 361, 5)], GRID, 2); f.line(ox - 170, oy, ox + 175, oy, GREY, 1.5); f.line(ox, oy + 170, ox, oy - 175, GREY, 1.5)
+    f.animate('w', [f'translate({ox}px,{oy}px) rotate({-a:.1f}deg)' for a in A], 12, lambda: f.line(0, 0, S, 0, INK, 6, arrow=True), still=7)
+    f.animate('c', [f'translate({ox + S*math.cos(math.radians(a)):.1f}px,{oy}px)' for a in A], 12, lambda: f.dot(0, 0, 9, INK, BLUE), still=7)
+    f.animate('s', [f'translate({ox}px,{oy - S*math.sin(math.radians(a)):.1f}px)' for a in A], 12, lambda: f.dot(0, 0, 9, INK, RED), still=7)
+    f.text(430, 150, 'blue: how far right', BLUE); f.text(430, 176, '= cosine', BLUE); f.text(430, 226, 'red: how far up', RED); f.text(430, 252, '= sine', RED); f.text(430, 80, 'length always 1', INK)
+    return f
+
+
+def axes_landing():
+    f = Fig(660, 380, 'After a turn of 30 degrees, the right arrow lands at (cos, sin) = (0.87, 0.50) and the up arrow at (minus sin, cos) = (-0.50, 0.87).')
+    ox, oy, S = 270, 310, 230; c, s = math.cos(math.pi/6), math.sin(math.pi/6); m = lambda x, y: (ox + S*x, oy - S*y)
+    f.path([m(math.cos(math.radians(a)), math.sin(math.radians(a))) for a in range(0, 136, 3)], GRID, 2)
+    f.line(*m(0, 0), *m(1, 0), '#93c5fd', 4, arrow=False); f.line(*m(0, 0), *m(0, 1), '#fdba74', 4)
+    f.line(*m(c, s), *m(c, 0), BLUE, 2, '6 5'); f.line(*m(-s, c), *m(-s, 0), RED, 2, '6 5'); f.line(*m(0, 0), *m(c, s), BLUE, 6, arrow=True); f.line(*m(0, 0), *m(-s, c), RED, 6, arrow=True)
+    f.path([m(.3*math.cos(math.radians(a)), .3*math.sin(math.radians(a))) for a in range(0, 31, 3)], INK, 2); f.text(*m(.33, .07), '30°')
+    f.text(m(c, s)[0] + 12, m(c, s)[1] - 6, '(0.87, 0.50)', BLUE); f.text(m(-s, c)[0] - 12, m(-s, c)[1] - 8, '(-0.50, 0.87)', RED, 'end'); f.text(m(1, 0)[0] + 8, m(1, 0)[1] + 6, 'right', GREY, size=14); f.text(*m(.02, 1.04), 'up', GREY, size=14)
+    f.text(m(c, 0)[0] - 8, oy + 26, 'cos', BLUE, 'middle', 15); f.text(m(-s, 0)[0], oy + 26, '-sin', RED, 'middle', 15)
+    return f
+
+
+def rx(a, p): c, s = math.cos(a), math.sin(a); return (p[0], c*p[1] - s*p[2], s*p[1] + c*p[2])
+def rz(a, p): c, s = math.cos(a), math.sin(a); return (c*p[0] - s*p[1], s*p[0] + c*p[1], p[2])
+def iso(p, S): return ((p[1] - p[0]*.55)*S*.95, -(p[2] - p[0]*.42 - 0*p[1])*S)
+
+
+def book(f, ox, oy, turn, S=48):
+    """A book, 2 wide, 3 tall, 0.6 thick, seen from the front right; `turn` maps a point of the book to the world."""
+    W, H, D = 1.0, 1.5, .3; pts = {(a, b, c): turn((a*D, b*W, c*H)) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)}
+    faces = [((1, 0, 0), BLUE, 'front'), ((-1, 0, 0), '#93c5fd', 'back'), ((0, 1, 0), '#e2e8f0', ''), ((0, -1, 0), GREY, 'spine'), ((0, 0, 1), '#fdba74', 'top'), ((0, 0, -1), '#cbd5e1', '')]
+    view = (.75, .35, .6)
+    for nrm, col, name in sorted(faces, key=lambda q: sum(a*b for a, b in zip(turn(q[0]), view))):
+        if sum(a*b for a, b in zip(turn(nrm), view)) <= 1e-9: continue
+        k = [i for i in range(3) if nrm[i]][0]; o = [i for i in range(3) if i != k]; q = []
+        for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            c = [0, 0, 0]; c[k] = nrm[k]; c[o[0]] = u; c[o[1]] = v; x, y = iso(pts[tuple(c)], S); q.append((ox + x, oy + y))
+        f.path(q, INK, 2, col, True)
+
+
+def book_two_ways():
+    q = math.pi/2; f = Fig(700, 525, 'A book turned two ways. Tipping it over and then turning it left ends in a different pose from turning it left and then tipping it over.')
+    rows = ((95, 'Tip, then turn', (lambda p: p, lambda p: rx(q, p), lambda p: rz(q, rx(q, p)))), (330, 'Turn, then tip', (lambda p: p, lambda p: rz(q, p), lambda p: rx(q, rz(q, p)))))
+    for y, s, turns in rows:
+        f.text(24, y - 62, s, bold=True)
+        for i, g in enumerate(turns): book(f, 130 + 225*i, y + 40, g, 46)
+        for i in range(2): f.line(212 + 225*i, y + 40, 262 + 225*i, y + 40, GREY, 3, arrow=True)
+    f.text(24, 508, 'same two turns, different order, different pose', GREY, size=15)
+    return f
+
+
+def two_views():
+    f = Fig(700, 330, 'Left: the robot stays and the cup is carried round it by 30 degrees to the left. Right: the cup stays and the robot turns 30 degrees to the right. In both, the robot sees the cup at the same place.')
+    d = math.radians(30)
+    for ox, title, ra, c0, c1 in ((165, 'the cup moves', 0, 0, d), (515, 'the robot turns', -d, 0, 0)):
+        oy, S = 215, 135; f.text(ox, 34, title, at='middle', bold=True); f.dot(ox, oy, 20, INK, SOFT)
+        if ra: f.line(ox, oy, ox + 95, oy, GRID, 4, '6 5')
+        f.line(ox, oy, ox + 95*math.cos(ra), oy - 95*math.sin(ra), INK, 5, arrow=True); f.text(ox + 100*math.cos(ra) + (6 if ra else 0), oy - 100*math.sin(ra) + (18 if ra else 26), 'ahead', size=14)
+        if c1: f.dot(ox + S*math.cos(c0), oy - S*math.sin(c0), 9, GRID); f.path([(ox + S*math.cos(a*d/10), oy - S*math.sin(a*d/10)) for a in range(1, 9)], GREY, 2, dash='5 5')
+        f.dot(ox + S*math.cos(c1), oy - S*math.sin(c1), 10, GREEN); f.text(ox + S*math.cos(c1) + 4, oy - S*math.sin(c1) - 18, 'cup', GREEN, 'middle')
+    f.text(350, 318, 'either way: the cup is 30° left of ahead', GREY, 'middle', 15)
+    return f
+
+
+def tusi():
+    f = Fig(660, 340, 'Animation: an arm with two equal links. The shoulder turns one way and the elbow turns back twice as fast. The hand slides back and forth along a straight line.')
+    ox, oy, L, N = 330, 170, 125, 80; A = [360*i/N for i in range(N + 1)]
+    f.path([(ox + L*math.cos(math.radians(a)), oy - L*math.sin(math.radians(a))) for a in range(0, 361, 5)], GRID, 2, dash='4 6')
+    f.line(ox - 2*L, oy, ox + 2*L, oy, GREEN, 3, '8 6')
+    f.animate('o', [f'translate({ox}px,{oy}px) rotate({-a:.1f}deg)' for a in A], 12, lambda: f.line(0, 0, L, 0, '#1e3a8a', 13), still=8)
+    e = [(ox + L*math.cos(math.radians(a)), oy - L*math.sin(math.radians(a))) for a in A]
+    def fore(): f.line(0, 0, L, 0, '#3b82f6', 10); f.dot(0, 0, 9, INK, '#fff'); f.dot(L, 0, 10, INK, GREEN)
+    f.animate('i', [f'translate({x:.1f}px,{y:.1f}px) rotate({a:.1f}deg)' for (x, y), a in zip(e, A)], 12, fore, still=8)
+    f.dot(ox, oy, 10, INK, '#fff'); f.text(20, 32, 'two turns, one straight line'); f.text(640, 325, 'dashed circle: path of the elbow', GREY, 'end', 14)
+    return f
+
+
+def rodrigues():
+    f = Fig(700, 370, 'A vector turning about a slanted axis traces a cone. The part along the axis stays. Only the part at right angles to the axis goes round, in a circle.')
+    ax = (.3, .35, .887); k = math.sqrt(sum(a*a for a in ax)); ax = tuple(a/k for a in ax); v = (.55, 1.05, .55); S = 165; ox, oy = 215, 325
+    dot = sum(a*b for a, b in zip(ax, v)); par = tuple(dot*a for a in ax); per = tuple(a - b for a, b in zip(v, par)); cr = (ax[1]*per[2] - ax[2]*per[1], ax[2]*per[0] - ax[0]*per[2], ax[0]*per[1] - ax[1]*per[0])
+    at = lambda t: tuple(p + math.cos(t)*a + math.sin(t)*b for p, a, b in zip(par, per, cr)); m = lambda p: (ox + iso(p, S)[0], oy + iso(p, S)[1]); th = math.radians(80)
+    f.path([m(at(2*math.pi*i/60)) for i in range(60)], GRID, 2, '#f8fafc', True); f.path([m(at(th*i/20)) for i in range(21)], RED, 4)
+    f.line(*m((0, 0, 0)), *m(tuple(1.75*a for a in ax)), INK, 3, arrow=True); f.line(*m((0, 0, 0)), *m(par), GREEN, 7); f.line(*m(par), *m(v), BLUE, 3, '6 5'); f.line(*m(par), *m(at(th)), RED, 3, '6 5')
+    f.line(*m((0, 0, 0)), *m(v), BLUE, 5, arrow=True); f.line(*m((0, 0, 0)), *m(at(th)), RED, 5, arrow=True); f.text(m(v)[0] + 12, m(v)[1] + 6, 'before', BLUE); f.text(m(at(th))[0] + 14, m(at(th))[1] - 6, 'after', RED)
+    x, y = m(tuple(1.75*a for a in ax)); f.text(x + 12, y + 6, 'axis'); f.text(410, 300, 'green: along the axis, stays', GREEN, size=15); f.text(410, 326, 'dashed: across it, goes round', GREY, size=15)
+    return f
+
+
+def spiral_out():
+    f = Fig(660, 350, 'An arrow tip turned in small steps. Adding the change at each step makes it spiral outward to 1.4 times its length after one turn. Multiplying by a true rotation keeps it on the circle.')
+    ox, oy, S, h = 210, 180, 105, 2*math.pi/60; pt = lambda x, y: (ox + S*x, oy - S*y); x, y, bad = 1.0, 0.0, [pt(1, 0)]
+    for _ in range(60): x, y = x - h*y, y + h*x; bad.append(pt(x, y))
+    f.path([pt(math.cos(2*math.pi*i/60), math.sin(2*math.pi*i/60)) for i in range(61)], BLUE, 3.5); f.path(bad, RED); f.dot(*bad[-1], 6, RED); f.dot(*pt(1, 0), 6, BLUE); f.dot(ox, oy, 4)
+    g = math.hypot(x, y); f.text(390, 120, 'add small changes:', RED); f.text(390, 146, f'{g:.2f} times as long', RED); f.text(390, 172, 'after one turn', RED); f.text(390, 236, 'multiply by rotations:', BLUE); f.text(390, 262, 'length stays 1', BLUE)
+    return f
+
+
+def robot(f, x, y, a, S=1.0, c=SOFT):
+    f.dot(x, y, 17*S, INK, c); f.line(x, y, x + 40*S*math.cos(a), y - 40*S*math.sin(a), INK, 4, arrow=True)
+
+
+def ball_ahead():
+    f = Fig(660, 400, 'A robot at (2, 1) faces up. A ball is 3 ahead of it and 1 to its left. On the map the ball is at (1, 4).')
+    m = lambda x, y: (80 + 62*x, 345 - 62*y)
+    for i in range(6): f.line(*m(i, 0), *m(i, 5), GRID, 1); f.text(m(i, 0)[0], 368, str(i), GREY, 'middle', 14); f.line(*m(0, i), *m(5, i), GRID, 1); f.text(68, m(0, i)[1] + 5, str(i), GREY, 'end', 14)
+    f.line(*m(0, 0), *m(2, 1), GREY, 3, '7 5', arrow=True); f.line(*m(2, 1), *m(2, 4), BLUE, 4, '8 6'); f.line(*m(2, 4), *m(1, 4), RED, 4, '8 6'); robot(f, *m(2, 1), math.pi/2); f.dot(*m(1, 4), 11, GREEN)
+    f.text(m(2, 2.4)[0] + 12, m(2, 2.4)[1], '3 ahead', BLUE); f.text(m(1.5, 4)[0], m(1.5, 4)[1] - 12, '1 left', RED, 'middle'); f.text(m(1, 4)[0] - 18, m(1, 4)[1] - 14, 'ball', GREEN, 'end'); f.text(m(2, 1)[0] + 26, m(2, 1)[1] + 8, 'robot, facing up')
+    f.text(420, 120, 'robot says (3, 1)'); f.text(420, 150, 'map says (1, 4)', GREEN, bold=True)
+    return f
+
+
+def frame_chain():
+    f = Fig(700, 380, 'A chain of frames: base to elbow, elbow to hand, hand to camera, camera to cup. Following the links gives the cup in the base frame.')
+    P = [((80, 310), 0, 'base', INK), ((300, 310), math.pi/2, 'elbow', INK), ((300, 145), math.pi/2, 'hand', INK), ((352, 105), 0, 'camera', RED), ((590, 70), None, 'cup', GREEN)]
+    f.arm(80, 310, 0, math.pi/2, 550, '#cbd5e1', '#cbd5e1'); f.rect(46, 270, 20, 80, GRID)
+    for (a, _, _, _), (b, _, _, _) in zip(P, P[1:]): f.line(*a, *b, GREY, 2.5, '7 5')
+    f.line(80, 310, 590, 78, BLUE, 3.5, arrow=True); f.text(392, 232, 'what the robot needs:', BLUE); f.text(392, 257, 'base to cup', BLUE)
+    for (x, y), a, s, c in P:
+        if a is None: f.dot(x, y, 12, GREEN); f.text(x + 4, y - 22, s, GREEN, 'middle', bold=True); continue
+        f.line(x, y, x + 42*math.cos(a), y - 42*math.sin(a), BLUE, 4, arrow=True); f.line(x, y, x - 42*math.sin(a), y - 42*math.cos(a), RED, 4, arrow=True); f.dot(x, y, 5, INK)
+    f.text(86, 342, 'base'); f.text(314, 330, 'elbow'); f.text(316, 178, 'hand'); f.text(402, 128, 'camera')
+    return f
+
+
+def angle_lever():
+    f = Fig(660, 300, 'Hand error caused by a small angle error, against reach. One degree costs 14 millimetres at 0.8 metres of reach.')
+    fx, fy = f.plot(70, 50, 450, 180, (0, 1), (0, 36), 'reach (m)', 'miss at the hand (mm)', [(v/4, f'{v/4:g}') for v in range(5)], [(v, str(v)) for v in (0, 10, 20, 30)])
+    for d, c in ((.5, GREEN), (1, BLUE), (2, RED)): f.path([(fx(0), fy(0)), (fx(1), fy(1000*math.radians(d)))], c); f.text(fx(1) + 8, fy(1000*math.radians(d)) + 6, f'{d:g}° error', c)
+    f.dot(fx(.8), fy(800*math.radians(1)), 6, BLUE); f.text(fx(.8) - 4, fy(14) + 28, '14 mm', BLUE, 'middle', 15)
+    return f
+
+
+def arc_steps():
+    f = Fig(660, 370, 'A robot drives in a circle. Updating with straight steps drifts outside the true path. Updating with the matrix exponential lands on it exactly.')
+    ox, oy, S = 205, 325, 135; m = lambda x, y: (ox + S*x, oy - S*y); h = .5; x = y = a = 0.0; e = [(0, 0)]
+    for _ in range(10): x, y, a = x + h*math.cos(a), y + h*math.sin(a), a + h; e.append((x, y))
+    f.path([m(math.sin(5*i/80), 1 - math.cos(5*i/80)) for i in range(81)], BLUE, 4); f.path([m(*p) for p in e], RED, 2.5)
+    for p in e: f.dot(*m(*p), 4, RED)
+    for i in range(11): f.dot(*m(math.sin(h*i), 1 - math.cos(h*i)), 5, INK, BLUE)
+    d = math.dist(e[-1], (math.sin(5), 1 - math.cos(5))); f.text(405, 110, 'straight steps:', RED); f.text(405, 136, f'{d:.2f} m off after 10', RED); f.text(405, 200, 'exponential:', BLUE); f.text(405, 226, 'exact at every step', BLUE); f.text(ox - 8, oy + 28, 'start', GREY, size=14)
+    return f
+
+
 FIGURES = {
     LA + 'matrix_moves_the_grid.svg': matrix_moves, LA + 'matrix_in_motion.svg': matrix_animated, LA + 'order_matters.svg': order_matters, LA + 'squashed_flat.svg': squash,
     LA + 'camera_to_base.svg': frames_fig, LA + 'turn_stretch_turn.svg': svd_steps, LA + 'damping_near_singularity.svg': damping,
@@ -496,6 +644,9 @@ FIGURES = {
     CA + 'jacobian_columns.svg': jac_columns, CA + 'step_size_error.svg': step_error, CA + 'energy_of_integrators.svg': integrators, CA + 'reaching_by_slopes.svg': ik_fig,
     PR + 'many_readings.svg': readings, PR + 'picks_in_a_row.svg': streaks, PR + 'false_alarms.svg': false_alarms, PR + 'one_two_three_sigma.svg': sigma_bands,
     PR + 'two_sensors_one_answer.svg': fusion, PR + 'limits_of_averaging.svg': averaging, PR + 'how_many_trials.svg': trials, PR + 'finding_itself_in_a_corridor.svg': corridor_fig,
+    RO + 'turning_arrow.svg': turning_arrow, RO + 'where_the_axes_land.svg': axes_landing, RO + 'book_turned_two_ways.svg': book_two_ways, RO + 'object_or_viewer.svg': two_views,
+    RO + 'two_turns_one_line.svg': tusi, RO + 'turning_about_an_axis.svg': rodrigues, RO + 'spiral_from_small_steps.svg': spiral_out,
+    HT + 'ball_ahead_of_robot.svg': ball_ahead, HT + 'chain_of_frames.svg': frame_chain, HT + 'small_angle_big_miss.svg': angle_lever, HT + 'arc_or_steps.svg': arc_steps,
     PR + 'joint_error_to_hand_error.svg': hand_cloud, PR + 'estimate_closing_in.svg': recursive,
 }
 
@@ -517,11 +668,15 @@ def main(argv):
             files[rel.replace('.svg', '.still.svg')] = f.svg(still=True)
     for rel, s in files.items():
         p = os.path.join(ROOT, rel)
-        old = open(p, encoding='utf-8').read() if os.path.exists(p) else None
+        old = None
+        if os.path.exists(p):
+            with open(p, encoding='utf-8') as fh:
+                old = fh.read()
         if old is None or not same(old, s):
             stale.append(rel)
             if '--check' not in argv:
-                open(p, 'w', encoding='utf-8').write(s)
+                with open(p, 'w', encoding='utf-8') as fh:
+                    fh.write(s)
     print(f'{len(files)} files for {len(FIGURES)} figures, {len(stale)} ' + ('out of date' if '--check' in argv else 'updated'))
     for r in stale if '--check' in argv else []: print('  ' + r)
     return 1 if stale and '--check' in argv else 0

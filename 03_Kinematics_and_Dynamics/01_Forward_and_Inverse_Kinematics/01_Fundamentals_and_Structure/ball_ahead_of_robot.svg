@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A robot at (2, 1) faces up. A ball is 3 ahead of it and 1 to its left. On the map the ball is at (1, 4).">
+<defs><marker id="a0f172a" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" viewBox="0 0 8 8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#0f172a"/></marker><marker id="a475569" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" viewBox="0 0 8 8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#475569"/></marker></defs>
+<rect width="660" height="400" fill="#fff"/>
+<line x1="80" y1="345" x2="80" y2="35" stroke="#cbd5e1" stroke-width="1"/>
+<text x="80" y="368" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0</text><text x="80" y="368" text-anchor="middle" font-size="18" fill="#475569">0</text>
+<line x1="80" y1="345" x2="390" y2="345" stroke="#cbd5e1" stroke-width="1"/>
+<text x="68" y="350" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0</text><text x="68" y="350" text-anchor="end" font-size="18" fill="#475569">0</text>
+<line x1="142" y1="345" x2="142" y2="35" stroke="#cbd5e1" stroke-width="1"/>
+<text x="142" y="368" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">1</text><text x="142" y="368" text-anchor="middle" font-size="18" fill="#475569">1</text>
+<line x1="80" y1="283" x2="390" y2="283" stroke="#cbd5e1" stroke-width="1"/>
+<text x="68" y="288" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">1</text><text x="68" y="288" text-anchor="end" font-size="18" fill="#475569">1</text>
+<line x1="204" y1="345" x2="204" y2="35" stroke="#cbd5e1" stroke-width="1"/>
+<text x="204" y="368" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">2</text><text x="204" y="368" text-anchor="middle" font-size="18" fill="#475569">2</text>
+<line x1="80" y1="221" x2="390" y2="221" stroke="#cbd5e1" stroke-width="1"/>
+<text x="68" y="226" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">2</text><text x="68" y="226" text-anchor="end" font-size="18" fill="#475569">2</text>
+<line x1="266" y1="345" x2="266" y2="35" stroke="#cbd5e1" stroke-width="1"/>
+<text x="266" y="368" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">3</text><text x="266" y="368" text-anchor="middle" font-size="18" fill="#475569">3</text>
+<line x1="80" y1="159" x2="390" y2="159" stroke="#cbd5e1" stroke-width="1"/>
+<text x="68" y="164" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">3</text><text x="68" y="164" text-anchor="end" font-size="18" fill="#475569">3</text>
+<line x1="328" y1="345" x2="328" y2="35" stroke="#cbd5e1" stroke-width="1"/>
+<text x="328" y="368" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">4</text><text x="328" y="368" text-anchor="middle" font-size="18" fill="#475569">4</text>
+<line x1="80" y1="97" x2="390" y2="97" stroke="#cbd5e1" stroke-width="1"/>
+<text x="68" y="102" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">4</text><text x="68" y="102" text-anchor="end" font-size="18" fill="#475569">4</text>
+<line x1="390" y1="345" x2="390" y2="35" stroke="#cbd5e1" stroke-width="1"/>
+<text x="390" y="368" text-anchor="middle" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">5</text><text x="390" y="368" text-anchor="middle" font-size="18" fill="#475569">5</text>
+<line x1="80" y1="35" x2="390" y2="35" stroke="#cbd5e1" stroke-width="1"/>
+<text x="68" y="40" text-anchor="end" font-size="18" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">5</text><text x="68" y="40" text-anchor="end" font-size="18" fill="#475569">5</text>
+<line x1="80" y1="345" x2="204" y2="283" stroke="#475569" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#a475569)"/>
+<line x1="204" y1="283" x2="204" y2="97" stroke="#1d4ed8" stroke-width="4" stroke-dasharray="8 6"/>
+<line x1="204" y1="97" x2="142" y2="97" stroke="#c2410c" stroke-width="4" stroke-dasharray="8 6"/>
+<circle cx="204" cy="283" r="17.0" fill="#dbeafe" stroke="#0f172a" stroke-width="3"/>
+<line x1="204" y1="283" x2="204" y2="243" stroke="#0f172a" stroke-width="4" marker-end="url(#a0f172a)"/>
+<circle cx="142" cy="97" r="11" fill="#15803d" stroke="#15803d" stroke-width="3"/>
+<text x="216" y="196.2" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">3 ahead</text><text x="216" y="196.2" text-anchor="start" font-size="20" fill="#1d4ed8">3 ahead</text>
+<text x="173" y="85" text-anchor="middle" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">1 left</text><text x="173" y="85" text-anchor="middle" font-size="20" fill="#c2410c">1 left</text>
+<text x="124" y="83" text-anchor="end" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">ball</text><text x="124" y="83" text-anchor="end" font-size="20" fill="#15803d">ball</text>
+<text x="230" y="291" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">robot, facing up</text><text x="230" y="291" text-anchor="start" font-size="20" fill="#0f172a">robot, facing up</text>
+<text x="420" y="120" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">robot says (3, 1)</text><text x="420" y="120" text-anchor="start" font-size="20" fill="#0f172a">robot says (3, 1)</text>
+<text x="420" y="150" text-anchor="start" font-size="20" font-weight="bold" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">map says (1, 4)</text><text x="420" y="150" text-anchor="start" font-size="20" font-weight="bold" fill="#15803d">map says (1, 4)</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 525" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A book turned two ways. Tipping it over and then turning it left ends in a different pose from turning it left and then tipping it over.">
+<defs><marker id="a475569" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" viewBox="0 0 8 8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#475569"/></marker></defs>
+<rect width="700" height="525" fill="#fff"/>
+<text x="24" y="33" text-anchor="start" font-size="20" font-weight="bold" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">Tip, then turn</text><text x="24" y="33" text-anchor="start" font-size="20" font-weight="bold" fill="#0f172a">Tip, then turn</text>
+<path d="M180.9 198.2 L166.5 209.8 L166.5 71.8 L180.9 60.2Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M93.5 60.2 L79.1 71.8 L166.5 71.8 L180.9 60.2Z" fill="#fdba74" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M79.1 209.8 L166.5 209.8 L166.5 71.8 L79.1 71.8Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M427.8 175.2 L413.3 186.8 L413.3 94.8 L427.8 83.2Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M427.8 83.2 L413.3 94.8 L282.2 94.8 L296.7 83.2Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M413.3 186.8 L413.3 94.8 L282.2 94.8 L282.2 186.8Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M629.2 152 L629.2 60 L557.1 118 L557.1 210Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M602.9 60 L629.2 60 L557.1 118 L530.8 118Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M530.8 210 L557.1 210 L557.1 118 L530.8 118Z" fill="#fdba74" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="212" y1="135" x2="262" y2="135" stroke="#475569" stroke-width="3" marker-end="url(#a475569)"/>
+<line x1="437" y1="135" x2="487" y2="135" stroke="#475569" stroke-width="3" marker-end="url(#a475569)"/>
+<text x="24" y="268" text-anchor="start" font-size="20" font-weight="bold" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">Turn, then tip</text><text x="24" y="268" text-anchor="start" font-size="20" font-weight="bold" fill="#0f172a">Turn, then tip</text>
+<path d="M180.9 433.2 L166.5 444.8 L166.5 306.8 L180.9 295.2Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M93.5 295.2 L79.1 306.8 L166.5 306.8 L180.9 295.2Z" fill="#fdba74" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M79.1 444.8 L166.5 444.8 L166.5 306.8 L79.1 306.8Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M344.1 458.3 L392.1 419.7 L392.1 281.7 L344.1 320.3Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M317.9 320.3 L344.1 320.3 L392.1 281.7 L365.9 281.7Z" fill="#fdba74" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M317.9 458.3 L344.1 458.3 L344.1 320.3 L317.9 320.3Z" fill="#475569" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M621.5 403.1 L621.5 375.5 L669.6 336.9 L669.6 364.5Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M621.5 375.5 L669.6 336.9 L538.5 336.9 L490.4 375.5Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M621.5 403.1 L621.5 375.5 L490.4 375.5 L490.4 403.1Z" fill="#475569" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="212" y1="370" x2="262" y2="370" stroke="#475569" stroke-width="3" marker-end="url(#a475569)"/>
+<line x1="437" y1="370" x2="487" y2="370" stroke="#475569" stroke-width="3" marker-end="url(#a475569)"/>
+<text x="24" y="508" text-anchor="start" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">same two turns, different order, different pose</text><text x="24" y="508" text-anchor="start" font-size="19" fill="#475569">same two turns, different order, different pose</text>
+</svg>
