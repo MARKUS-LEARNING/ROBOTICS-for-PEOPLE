@@ -21,6 +21,7 @@ CA = '02_Mathematics_for_Robotics/02_Calculus/'
 PR = '02_Mathematics_for_Robotics/03_Probability_and_Statistics/'
 RO = '02_Mathematics_for_Robotics/04_Spatial_Math/'
 HT = '03_Kinematics_and_Dynamics/01_Forward_and_Inverse_Kinematics/01_Fundamentals_and_Structure/'
+FK = '03_Kinematics_and_Dynamics/01_Forward_and_Inverse_Kinematics/02_Position_Analysis/01_Forward_Kinematics/'
 TQ = '03_Kinematics_and_Dynamics/02_Dynamics_of_Robot_Manipulators/02_Formulations_and_Calculation/'
 
 
@@ -636,6 +637,133 @@ def arc_steps():
     return f
 
 
+# -------------------------------------------------------------------------------------------------- forward kinematics
+def hand(q1, q2, l1=L1, l2=L2): return l1*math.cos(q1) + l2*math.cos(q1 + q2), l1*math.sin(q1) + l2*math.sin(q1 + q2)
+
+
+def walk_the_arm():
+    f = Fig(700, 390, 'Walking along the arm. From the shoulder, face 30 degrees and walk 0.4 metres to the elbow. Turn 45 degrees more and walk 0.3 metres. You arrive at the hand, at (0.42, 0.49).')
+    ox, oy, S, a, b = 90, 335, 560, math.radians(30), math.radians(45); f.line(ox, oy, 560, oy, GRID, 2)
+    e, h = f.arm(ox, oy, a, b, S); x, y = hand(a, b)
+    f.line(*e, e[0] + 95*math.cos(a), e[1] - 95*math.sin(a), GREY, 2, '6 5')
+    for (cx, cy), s, w, r, c, tx, ty in (((ox, oy), 0, a, 78, BLUE, 14, 2), (e, a, b, 62, RED, 12, 4)):
+        f.path([(cx + r*math.cos(s + w*i/20), cy - r*math.sin(s + w*i/20)) for i in range(21)], c, 3); m = s + w/2
+        f.text(cx + r*math.cos(m) + tx, cy - r*math.sin(m) + ty, '30°' if c == BLUE else '45° more', c)
+    f.dot(*h, 10, INK, GREEN); f.text(h[0] + 18, h[1] - 6, f'hand ({x:.2f}, {y:.2f})', GREEN, bold=True); f.text(ox - 10, oy + 36, 'shoulder'); f.text(e[0] + 8, e[1] + 34, 'elbow')
+    f.text(18, 34, '1. face 30°, walk 0.4', BLUE); f.text(18, 62, '2. turn 45° more, walk 0.3', RED)
+    return f
+
+
+def arm_traces():
+    f = Fig(660, 370, 'Animation: the shoulder and elbow swing back and forth. The two angles at each moment fix one place for the hand, which traces a closed loop.')
+    ox, oy, S, N = 375, 320, 390, 96
+    q = [(math.radians(75 + 45*math.sin(2*math.pi*i/N)), math.radians(60*math.sin(4*math.pi*i/N) + 20)) for i in range(N + 1)]
+    f.path([(ox + S*hand(*a)[0], oy - S*hand(*a)[1]) for a in q], GREEN, 3, dash='4 6')
+    f.animate('u', [f'translate({ox}px,{oy}px) rotate({-math.degrees(a):.1f}deg)' for a, _ in q], 12, lambda: f.line(0, 0, S*L1, 0, '#1e3a8a', 14), still=6)
+    e = [(ox + S*L1*math.cos(a), oy - S*L1*math.sin(a), a + b) for a, b in q]
+    def fore(): f.line(0, 0, S*L2, 0, '#3b82f6', 11); f.dot(0, 0, 9, INK, '#fff'); f.dot(S*L2, 0, 10, INK, GREEN)
+    f.animate('v', [f'translate({x:.1f}px,{y:.1f}px) rotate({-math.degrees(a):.1f}deg)' for x, y, a in e], 12, fore, still=6)
+    f.dot(ox, oy, 10, INK, '#fff'); f.text(18, 34, 'two angles in,'); f.text(18, 60, 'one hand position out', GREEN)
+    return f
+
+
+def reach_ring():
+    f = Fig(680, 400, 'Everywhere the hand can reach, seen from above: a ring with outer radius 0.7 metres and inner radius 0.1 metres. The hole in the middle is out of reach.')
+    ox, oy, S = 200, 200, 250; f.dot(ox, oy, 0.7*S, BLUE, SOFT, 2); f.dot(ox, oy, n(0.1*S), BLUE, '#fff', 2)
+    for a, b, c in ((200, math.pi, ('#94a3b8', '#cbd5e1')), (35, 0, ('#1e3a8a', '#3b82f6'))): f.dot(*f.arm(ox, oy, math.radians(a), b, S, *c, w=11)[1], 8, INK, GREEN)
+    f.text(395, 110, 'arm straight:'); f.text(395, 136, '0.4 + 0.3 = 0.7 m', BLUE, bold=True); f.text(395, 206, 'arm folded:', GREY); f.text(395, 232, '0.4 - 0.3 = 0.1 m', BLUE, bold=True); f.text(395, 302, 'the small hole is'); f.text(395, 328, 'out of reach')
+    return f
+
+
+def angles_add():
+    f = Fig(700, 370, 'The elbow sensor measures 45 degrees from the line of the upper arm. Measured from the floor, the forearm stands at 30 plus 45, which is 75 degrees.')
+    ox, oy, S, a, b = 80, 320, 520, math.radians(30), math.radians(45); e, _ = f.arm(ox, oy, a, b, S, w=12); f.line(ox, oy, 330, oy, GRID, 2)
+    f.line(*e, e[0] + 150, e[1], GREY, 2, '6 5'); f.line(*e, e[0] + 150*math.cos(a), e[1] - 150*math.sin(a), GREY, 2, '6 5')
+    arc = lambda c, r, s, w, k: f.path([(c[0] + r*math.cos(s + w*i/24), c[1] - r*math.sin(s + w*i/24)) for i in range(25)], k, 3)
+    arc((ox, oy), 80, 0, a, BLUE); arc(e, 60, a, b, RED); arc(e, 112, 0, a + b, GREEN)
+    f.text(ox + 92, oy - 18, 'q1 = 30°', BLUE); f.text(e[0] + 8, e[1] + 34, 'elbow'); f.text(445, 60, 'elbow sensor:', RED); f.text(445, 86, 'q2 = 45°', RED); f.text(445, 150, 'from the floor:', GREEN); f.text(445, 176, 'q1 + q2 = 75°', GREEN, bold=True)
+    return f
+
+
+def arm3(q, L=(.3, .4, .3)):
+    """Joint positions of the three-joint arm: turntable, shoulder, elbow, hand."""
+    c, s = math.cos(q[0]), math.sin(q[0]); r = L[1]*math.cos(q[1]); z = L[0] + L[1]*math.sin(q[1]); r2 = r + L[2]*math.cos(q[1] + q[2]); z2 = z + L[2]*math.sin(q[1] + q[2])
+    return [(0, 0, 0), (0, 0, L[0]), (r*c, r*s, z), (r2*c, r2*s, z2)]
+
+
+def spatial_arm():
+    f = Fig(700, 420, 'A three-joint arm on a turntable. At home it reaches toward you. With the turntable at 90 degrees and the elbow at 90 degrees, the hand is at (0, 0.4, 0.6).')
+    S = 440; m = lambda p: (250 + iso(p, S)[0], 300 + iso(p, S)[1])
+    for a, s, dx, dy in (((.42, 0, 0), 'x', -18, 14), ((0, .62, 0), 'y', 10, 6)): f.line(*m((0, 0, 0)), *m(a), GREY, 2.5, arrow=True); f.text(m(a)[0] + dx, m(a)[1] + dy, s, GREY)
+    for q, c1, c2 in (((0, 0, 0), '#cbd5e1', '#cbd5e1'), ((math.pi/2, 0, math.pi/2), '#1e3a8a', '#3b82f6')):
+        P = [m(p) for p in arm3(q)]
+        for k, (a, b) in enumerate(zip(P, P[1:])): f.path([a, b], ('#64748b', c1, c2)[k], 14 - 2*k)
+        for p in P[1:3]: f.dot(*p, 8, INK, '#fff')
+        f.dot(*P[3], 9, INK, '#cbd5e1' if c1 == '#cbd5e1' else GREEN)
+        if c1 == '#cbd5e1': f.text(P[3][0] - 10, P[3][1] + 38, 'home (0.7, 0, 0.3)', GREY, 'middle', 15)
+        else: f.text(P[3][0] + 18, P[3][1] + 6, 'hand (0, 0.4, 0.6)', GREEN, bold=True); f.text(P[2][0] + 18, P[2][1] + 8, 'elbow: 90°')
+    x, y = m((0, 0, .3)); f.text(x - 18, y - 14, 'shoulder: 0°', at='end'); x, y = m((0, 0, 0)); f.text(x + 18, y - 22, 'turntable: 90°')
+    return f
+
+
+def error_costs():
+    f = Fig(680, 300, 'Hand error from one fault at a time, arm at (0, 90 degrees). Shoulder zero off by 1 degree: 8.7 mm. Elbow zero off by 1 degree: 5.2 mm. Link 1 mm too long: 1 mm. One count of a 12-bit encoder at the shoulder: 0.8 mm.')
+    q, h0, deg = (0, math.pi/2), hand(0, math.pi/2), math.radians
+    rows = (('shoulder zero off by 1°', hand(q[0] + deg(1), q[1]), RED), ('elbow zero off by 1°', hand(q[0], q[1] + deg(1)), RED), ('link 1 mm too long', hand(*q, l1=L1 + .001), BLUE), ('one encoder count (12-bit)', hand(q[0] + 2*math.pi/4096, q[1]), BLUE))
+    for i, (s, h, c) in enumerate(rows):
+        d, y = 1000*math.dist(h, h0), 60 + 58*i; f.text(272, y + 23, s, INK, 'end', 15); f.rect(286, y, 34*d, 32, c, r=3); f.text(296 + 34*d, y + 23, f'{d:.1f} mm', c)
+    f.text(18, 32, 'miss at the hand', GREY, size=15)
+    return f
+
+
+def far_joint_first():
+    f = Fig(720, 330, 'Start with the arm straight. Turn the elbow by 60 degrees, then turn the whole arm about the shoulder by 40 degrees. While the elbow turns, its axis is still where it was at home.')
+    S, a, b = 255, math.radians(40), math.radians(60)
+    for ox, q, title, c in ((30, (0, 0), 'home', INK), (262, (0, b), '1. elbow 60°', RED), (510, (a, b), '2. shoulder 40°', BLUE)):
+        f.text(ox, 34, title, c, bold=True); y = 270
+        if ox > 30: f.arm(ox + 12, y, *((0, 0) if ox == 262 else (0, b)), S, '#e2e8f0', '#e2e8f0', w=11)
+        e, h = f.arm(ox + 12, y, *q, S, w=11); f.dot(*h, 8, INK, GREEN); k = e if ox == 262 else (ox + 12, y)
+        if ox > 30: f.dot(*k, 14, c, 'none', 3)
+    f.text(262, 312, 'axis still at home', RED, size=14); f.text(510, 312, 'axis never moves', BLUE, size=14)
+    return f
+
+
+def nearly_parallel():
+    f = Fig(680, 340, 'Two joint axes 0.4 metres apart. If one is tilted toward the other by one degree they meet 23 metres away, by a tenth of a degree 229 metres away. When exactly parallel they never meet.')
+    lx = lambda v: math.log10(v); fx, fy = f.plot(90, 50, 420, 210, (-2, 1), (0, 4), 'tilt between the axes (degrees)', 'where the axes cross (m from the base)', [(-2, '0.01'), (-1, '0.1'), (0, '1'), (1, '10')], [(0, '1'), (1, '10'), (2, '100'), (3, '1000')])
+    d = lambda v: L1/math.tan(math.radians(v)); f.path([(fx(lx(v)), fy(lx(d(v)))) for v in (.01, .1, 1, 10)], RED)
+    for v in (.1, 1): f.dot(fx(lx(v)), fy(lx(d(v))), 6, RED); f.text(fx(lx(v)) + 12, fy(lx(d(v))) - 10, f'{d(v):.0f} m', RED)
+    return f
+
+
+def solve(A, b):
+    M = [r[:] + [v] for r, v in zip(A, b)]; k = len(b)
+    for i in range(k):
+        p = max(range(i, k), key=lambda r: abs(M[r][i])); M[i], M[p] = M[p], M[i]
+        for r in range(k):
+            if r != i: g = M[r][i]/M[i][i]; M[r] = [x - g*y for x, y in zip(M[r], M[i])]
+    return [M[i][k]/M[i][i] for i in range(k)]
+
+
+def calibrated():
+    f = Fig(700, 380, 'Miss at the hand for 40 new poses, in millimetres, on two targets. Before calibration the misses spread several millimetres from the centre. After it they sit within half a millimetre.')
+    g = gauss(4, 160); u = [((37*i) % 101/101, (61*i) % 103/103) for i in range(1, 81)]; Q = [(math.radians(170*a), math.radians(-130 + 260*b)) for a, b in u]
+    true = (math.radians(1.0), math.radians(-.6), L1 + .002, L2 - .001); F = lambda q, p: hand(q[0] + p[0], q[1] + p[1], p[2], p[3])
+    Y = [tuple(v + 2e-4*g[2*i + k] for k, v in enumerate(F(q, true))) for i, q in enumerate(Q)]; p = [0, 0, L1, L2]
+    for _ in range(4):
+        J, r = [], []
+        for q, y in zip(Q[:40], Y[:40]):
+            a, b = F(q, p), 1e-6; D = [F(q, [v + b*(i == j) for i, v in enumerate(p)]) for j in range(4)]
+            for k in (0, 1): J.append([(d[k] - a[k])/b for d in D]); r.append(y[k] - a[k])
+        p = [v + s for v, s in zip(p, solve([[sum(R[i]*R[j] for R in J) for j in range(4)] for i in range(4)], [sum(R[i]*e for R, e in zip(J, r)) for i in range(4)]))]
+    for ox, par, s, c in ((180, (0, 0, L1, L2), 'before', RED), (520, p, 'after', GREEN)):
+        for k in (15, 10, 5): f.dot(ox, 205, 9.5*k, GRID, '#fff', 1.5)
+        f.line(ox - 150, 205, ox + 150, 205, GRID, 1); f.line(ox, 55, ox, 355, GRID, 1); f.text(ox, 38, s, c, 'middle', bold=True)
+        for q, y in zip(Q[40:], Y[40:]): h = F(q, par); f.dot(ox + 9500*(y[0] - h[0]), 205 - 9500*(y[1] - h[1]), 4, c)
+    f.text(350, 372, 'rings every 5 mm', GREY, 'middle', 14)
+    return f
+
+
 FIGURES = {
     LA + 'matrix_moves_the_grid.svg': matrix_moves, LA + 'matrix_in_motion.svg': matrix_animated, LA + 'order_matters.svg': order_matters, LA + 'squashed_flat.svg': squash,
     LA + 'camera_to_base.svg': frames_fig, LA + 'turn_stretch_turn.svg': svd_steps, LA + 'damping_near_singularity.svg': damping,
@@ -648,6 +776,8 @@ FIGURES = {
     RO + 'two_turns_one_line.svg': tusi, RO + 'turning_about_an_axis.svg': rodrigues, RO + 'spiral_from_small_steps.svg': spiral_out,
     HT + 'ball_ahead_of_robot.svg': ball_ahead, HT + 'chain_of_frames.svg': frame_chain, HT + 'small_angle_big_miss.svg': angle_lever, HT + 'arc_or_steps.svg': arc_steps,
     PR + 'joint_error_to_hand_error.svg': hand_cloud, PR + 'estimate_closing_in.svg': recursive,
+    FK + 'walk_along_the_arm.svg': walk_the_arm, FK + 'two_angles_one_hand.svg': arm_traces, FK + 'reachable_ring.svg': reach_ring, FK + 'angles_add_up.svg': angles_add, FK + 'arm_on_a_turntable.svg': spatial_arm,
+    FK + 'which_error_costs_most.svg': error_costs, FK + 'far_joint_first.svg': far_joint_first, FK + 'nearly_parallel_axes.svg': nearly_parallel, FK + 'before_and_after_calibration.svg': calibrated,
 }
 
 

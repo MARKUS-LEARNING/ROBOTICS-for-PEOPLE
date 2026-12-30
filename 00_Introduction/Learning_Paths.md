@@ -37,7 +37,7 @@ No background needed. What robots are, how they came to be, and the ideas everyt
 6. [[Mechatronics]] · *beginner*
 7. [[Robots]] · *beginner*
 8. [[Artificial_Intelligence|Artificial Intelligence]] · *beginner*
-9. [[Statics]] · *beginner*
+9. [[Forward_Kinematics|Forward Kinematics (FK)]] · *beginner*
 10. [[Homogeneous_Transformation|Homogeneous Transformation]] · *beginner*
 11. [[Manipulator_Arm|Manipulator Arm]] · *beginner*
 12. [[Mobile_Robots|Mobile Robots]] · *beginner*
@@ -57,21 +57,21 @@ School maths is enough. Stop here with a sound picture of how a robot moves and 
 3. [[Linear_Algebra_for_Robotics#Beginner feel it|Linear Algebra for Robotics: beginner section]] · *beginner*
 4. [[Rotation_Matrix#Beginner feel it|Rotation Matrix: beginner section]] · *beginner*
 5. [[Homogeneous_Transformation#Beginner feel it|Homogeneous Transformation: beginner section]] · *beginner*
-6. [[Calculus_for_Robotics#Beginner feel it|Calculus for Robotics: beginner section]] · *beginner*
-7. [[Torque_and_Force_Calculations#Beginner feel it|Torque and Force Calculations: beginner section]] · *beginner*
-8. [[Robots]] · *beginner*
-9. [[Control_Theory_Overview|Control Theory Overview]] · *beginner*
-10. [[Feedback_Control|Feedback Control]] · *beginner*
-11. [[PID_Control|PID Control]] · *beginner*
-12. [[Probability_and_Statistics_for_Robotics#Beginner feel it|Probability and Statistics for Robotics: beginner section]] · *beginner*
+6. [[Forward_Kinematics#Beginner feel it|Forward Kinematics (FK): beginner section]] · *beginner*
+7. [[Calculus_for_Robotics#Beginner feel it|Calculus for Robotics: beginner section]] · *beginner*
+8. [[Torque_and_Force_Calculations#Beginner feel it|Torque and Force Calculations: beginner section]] · *beginner*
+9. [[Robots]] · *beginner*
+10. [[Control_Theory_Overview|Control Theory Overview]] · *beginner*
+11. [[Feedback_Control|Feedback Control]] · *beginner*
+12. [[PID_Control|PID Control]] · *beginner*
+13. [[Probability_and_Statistics_for_Robotics#Beginner feel it|Probability and Statistics for Robotics: beginner section]] · *beginner*
 
 #### Intermediate: use it
 
 The same maths one level deeper, then motion, sensing, planning and control. Stop here able to calculate and program the core of a robot.
 
-**Go deeper first,** in notes you have met: [[Linear_Algebra_for_Robotics#Intermediate use it|Linear Algebra for Robotics: intermediate section]] · [[Rotation_Matrix#Intermediate use it|Rotation Matrix: intermediate section]] · [[Homogeneous_Transformation#Intermediate use it|Homogeneous Transformation: intermediate section]] · [[Calculus_for_Robotics#Intermediate use it|Calculus for Robotics: intermediate section]] · [[Torque_and_Force_Calculations#Intermediate use it|Torque and Force Calculations: intermediate section]] · [[Probability_and_Statistics_for_Robotics#Intermediate use it|Probability and Statistics for Robotics: intermediate section]]
+**Go deeper first,** in notes you have met: [[Linear_Algebra_for_Robotics#Intermediate use it|Linear Algebra for Robotics: intermediate section]] · [[Rotation_Matrix#Intermediate use it|Rotation Matrix: intermediate section]] · [[Homogeneous_Transformation#Intermediate use it|Homogeneous Transformation: intermediate section]] · [[Forward_Kinematics#Intermediate use it|Forward Kinematics (FK): intermediate section]] · [[Calculus_for_Robotics#Intermediate use it|Calculus for Robotics: intermediate section]] · [[Torque_and_Force_Calculations#Intermediate use it|Torque and Force Calculations: intermediate section]] · [[Probability_and_Statistics_for_Robotics#Intermediate use it|Probability and Statistics for Robotics: intermediate section]]
 
-13. [[Forward_Kinematics|Forward Kinematics (FK)]] · *intermediate*
 14. [[Jacobian_Matrix|Jacobian Matrix]] · *intermediate*
 15. [[Inverse_Kinematics|Inverse Kinematics (IK)]] · *intermediate*
 16. [[Kinematics_and_Dynamics|Kinematics and Dynamics]] · *intermediate*
@@ -91,7 +91,7 @@ The same maths one level deeper, then motion, sensing, planning and control. Sto
 
 Where the methods come from, how they are optimised, and where they fail.
 
-**Go deeper first,** in notes you have met: [[Linear_Algebra_for_Robotics#Advanced derive it|Linear Algebra for Robotics: advanced section]] · [[Rotation_Matrix#Advanced derive it|Rotation Matrix: advanced section]] · [[Homogeneous_Transformation#Advanced derive it|Homogeneous Transformation: advanced section]] · [[Calculus_for_Robotics#Advanced derive it|Calculus for Robotics: advanced section]] · [[Torque_and_Force_Calculations#Advanced derive it|Torque and Force Calculations: advanced section]] · [[Probability_and_Statistics_for_Robotics#Advanced derive it|Probability and Statistics for Robotics: advanced section]]
+**Go deeper first,** in notes you have met: [[Linear_Algebra_for_Robotics#Advanced derive it|Linear Algebra for Robotics: advanced section]] · [[Rotation_Matrix#Advanced derive it|Rotation Matrix: advanced section]] · [[Homogeneous_Transformation#Advanced derive it|Homogeneous Transformation: advanced section]] · [[Forward_Kinematics#Advanced derive it|Forward Kinematics (FK): advanced section]] · [[Calculus_for_Robotics#Advanced derive it|Calculus for Robotics: advanced section]] · [[Torque_and_Force_Calculations#Advanced derive it|Torque and Force Calculations: advanced section]] · [[Probability_and_Statistics_for_Robotics#Advanced derive it|Probability and Statistics for Robotics: advanced section]]
 
 28. [[Lie_Groups|Lie Groups (SO(3), SE(3))]] · *intermediate*
 29. [[Product_of_Exponentials|Product of Exponentials (PoE)]] · *intermediate*
@@ -112,7 +112,7 @@ Where the methods come from, how they are optimised, and where they fail.
 
 Hardware, software and tooling: actuators, electronics, ROS 2, simulation and the labs.
 
-**Assumes you know:** [[Degrees_of_Freedom|Degrees of Freedom (DoF)]] · [[Robots]] · [[Homogeneous_Transformation|Homogeneous Transformation]] · [[Manipulator_Arm|Manipulator Arm]] · [[Kinematics]] · [[Dynamics]] · [[Path_Planning|Path Planning]] · [[URDF]] · [[Physics_Engines|Physics Engines]]
+**Assumes you know:** [[Degrees_of_Freedom|Degrees of Freedom (DoF)]] · [[Robots]] · [[Forward_Kinematics|Forward Kinematics (FK)]] · [[Homogeneous_Transformation|Homogeneous Transformation]] · [[Manipulator_Arm|Manipulator Arm]] · [[Kinematics]] · [[Dynamics]] · [[Path_Planning|Path Planning]] · [[Physics_Engines|Physics Engines]]
 
 1. [[Robot_Operating_System_(ROS)|Robot Operating System (ROS)]] · *beginner*
 2. [[Robot_Design|Robot Design]] · *beginner*
@@ -126,11 +126,11 @@ Hardware, software and tooling: actuators, electronics, ROS 2, simulation and th
 10. [[Electric_Motors|Electric Motors]] · *intermediate*
 11. [[Transmission_Mechanisms|Transmission Mechanisms]] · *intermediate*
 12. [[ROS_2_Overview|ROS 2 Overview]] · *intermediate*
-13. [[ros2_control]] · *intermediate*
-14. [[MoveIt2|MoveIt 2]] · *intermediate*
-15. [[TF_and_Topic_Architecture|TF and Topic Architecture]] · *intermediate*
-16. [[RViz_Tutorial|RViz Tutorial]] · *beginner*
-17. [[Nav2_Navigation|Nav2 Navigation Stack]] · *intermediate*
+13. [[TF_and_Topic_Architecture|TF and Topic Architecture]] · *intermediate*
+14. [[Nav2_Navigation|Nav2 Navigation Stack]] · *intermediate*
+15. [[URDF]] · *intermediate*
+16. [[ros2_control]] · *intermediate*
+17. [[MoveIt2|MoveIt 2]] · *intermediate*
 18. [[Robot_Hands|Robot Hands]] · *intermediate*
 19. [[Soft_Robotics|Soft Robotics]] · *intermediate*
 20. [[MuJoCo]] · *intermediate*
@@ -279,14 +279,14 @@ Every subfield with three or more notes, in reading order. The [[Subfield_Atlas|
 9. [[Rotational_Degrees_of_Freedom|Rotational Degrees of Freedom]] · *beginner*
 10. [[SRS_Arm|SRS Arm]] · *beginner*
 11. [[Translational_Degrees_of_Freedom|Translational Degrees of Freedom]] · *beginner*
-12. [[Homogeneous_Transformation|Homogeneous Transformation]] · *beginner*
-13. [[Torque_and_Force_Calculations|Torque and Force Calculations]] · *beginner*
-14. [[Manipulator_Arm|Manipulator Arm]] · *beginner*
-15. [[Kinematics_and_Dynamics|Kinematics and Dynamics]] · *intermediate*
-16. [[Mechanisms_and_Actuation|Mechanisms and Actuation]] · *intermediate*
-17. [[Kinematics]] · *intermediate*
-18. [[Dynamics]] · *intermediate*
-19. [[Forward_Kinematics|Forward Kinematics (FK)]] · *intermediate*
+12. [[Forward_Kinematics|Forward Kinematics (FK)]] · *beginner*
+13. [[Homogeneous_Transformation|Homogeneous Transformation]] · *beginner*
+14. [[Torque_and_Force_Calculations|Torque and Force Calculations]] · *beginner*
+15. [[Manipulator_Arm|Manipulator Arm]] · *beginner*
+16. [[Kinematics_and_Dynamics|Kinematics and Dynamics]] · *intermediate*
+17. [[Mechanisms_and_Actuation|Mechanisms and Actuation]] · *intermediate*
+18. [[Kinematics]] · *intermediate*
+19. [[Dynamics]] · *intermediate*
 20. [[Configuration_Space|Configuration Space]] · *intermediate*
 21. [[Jacobian_Matrix|Jacobian Matrix]] · *intermediate*
 22. [[Inverse_Kinematics|Inverse Kinematics (IK)]] · *intermediate*
@@ -313,19 +313,19 @@ Every subfield with three or more notes, in reading order. The [[Subfield_Atlas|
 43. [[Rotational_Dynamics|Rotational Dynamics]] · *intermediate*
 44. [[Angular_Momentum|Angular Momentum]] · *intermediate*
 45. [[Cartesian_Space|Cartesian Space]] · *intermediate*
-46. [[Robot_Gaits|Robot Gaits]] · *intermediate*
-47. [[Stability]] · *intermediate*
-48. [[Analytical_IK_Solutions|Analytical IK Solutions]] · *intermediate*
-49. [[Instantaneous_Center_of_Rotation_(ICR)|Instantaneous Center of Rotation (ICR)]] · *intermediate*
-50. [[Motion_Control|Motion Control]] · *intermediate*
-51. [[Nonholonomic_Systems|Nonholonomic Systems]] · *intermediate*
-52. [[Numerical_IK_Solutions|Numerical IK Solutions]] · *intermediate*
-53. [[Stewart_Platform|Stewart Platform]] · *intermediate*
-54. [[Ball_Screw|Ball Screw]] · *intermediate*
-55. [[Brushless_DC_Motors|Brushless DC Motors]] · *intermediate*
-56. [[Lagrangian_Dynamics|Lagrangian Dynamics]] · *intermediate*
-57. [[Manipulator_Arm_Types|Manipulator Arm Types]] · *intermediate*
-58. [[Mechanics]] · *intermediate*
+46. [[Stability]] · *intermediate*
+47. [[Analytical_IK_Solutions|Analytical IK Solutions]] · *intermediate*
+48. [[Instantaneous_Center_of_Rotation_(ICR)|Instantaneous Center of Rotation (ICR)]] · *intermediate*
+49. [[Motion_Control|Motion Control]] · *intermediate*
+50. [[Numerical_IK_Solutions|Numerical IK Solutions]] · *intermediate*
+51. [[Robot_Gaits|Robot Gaits]] · *intermediate*
+52. [[Stewart_Platform|Stewart Platform]] · *intermediate*
+53. [[Ball_Screw|Ball Screw]] · *intermediate*
+54. [[Brushless_DC_Motors|Brushless DC Motors]] · *intermediate*
+55. [[Lagrangian_Dynamics|Lagrangian Dynamics]] · *intermediate*
+56. [[Manipulator_Arm_Types|Manipulator Arm Types]] · *intermediate*
+57. [[Mechanics]] · *intermediate*
+58. [[Nonholonomic_Systems|Nonholonomic Systems]] · *intermediate*
 59. [[Singularities_Dynamic_Effects|Singularities and Dynamic Effects]] · *intermediate*
 60. [[Forward_vs_Inverse_Problems|Forward vs Inverse Problems]] · *intermediate*
 61. [[Jacobian_and_Differential_Kinematics|Jacobian and Differential Kinematics]] · *intermediate*
@@ -562,10 +562,10 @@ Every subfield with three or more notes, in reading order. The [[Subfield_Atlas|
 9. [[TF_and_Topic_Architecture|TF and Topic Architecture]] · *intermediate*
 10. [[RViz_Tutorial|RViz Tutorial]] · *beginner*
 11. [[Nav2_Navigation|Nav2 Navigation Stack]] · *intermediate*
-12. [[rosbag2]] · *intermediate*
-13. [[URDF]] · *intermediate*
-14. [[ros2_control]] · *intermediate*
-15. [[MoveIt2|MoveIt 2]] · *intermediate*
+12. [[URDF]] · *intermediate*
+13. [[ros2_control]] · *intermediate*
+14. [[MoveIt2|MoveIt 2]] · *intermediate*
+15. [[rosbag2]] · *intermediate*
 16. [[Gazebo_Simulator|Gazebo Simulator]] · *intermediate*
 17. [[SLAM_with_ROS|SLAM with ROS]] · *intermediate*
 18. [[Custom_Packages_and_Nodes|Custom Packages and Nodes]] · *intermediate*

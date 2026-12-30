@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A three-joint arm on a turntable. At home it reaches toward you. With the turntable at 90 degrees and the elbow at 90 degrees, the hand is at (0, 0.4, 0.6).">
+<defs><marker id="a475569" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" viewBox="0 0 8 8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#475569"/></marker></defs>
+<rect width="700" height="420" fill="#fff"/>
+<line x1="250" y1="300" x2="153.4" y2="377.6" stroke="#475569" stroke-width="2.5" marker-end="url(#a475569)"/>
+<text x="135.4" y="391.6" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">x</text><text x="135.4" y="391.6" text-anchor="start" font-size="20" fill="#475569">x</text>
+<line x1="250" y1="300" x2="509.2" y2="300" stroke="#475569" stroke-width="2.5" marker-end="url(#a475569)"/>
+<text x="519.2" y="306" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">y</text><text x="519.2" y="306" text-anchor="start" font-size="20" fill="#475569">y</text>
+<path d="M250 300 L250 168" fill="none" stroke="#64748b" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250 168 L158 241.9" fill="none" stroke="#cbd5e1" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M158 241.9 L89.1 297.4" fill="none" stroke="#cbd5e1" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="250" cy="168" r="8" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+<circle cx="158" cy="241.9" r="8" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+<circle cx="89.1" cy="297.4" r="9" fill="#cbd5e1" stroke="#0f172a" stroke-width="3"/>
+<text x="79.1" y="335.4" text-anchor="middle" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">home (0.7, 0, 0.3)</text><text x="79.1" y="335.4" text-anchor="middle" font-size="19" fill="#475569">home (0.7, 0, 0.3)</text>
+<path d="M250 300 L250 168" fill="none" stroke="#64748b" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250 168 L417.2 168" fill="none" stroke="#1e3a8a" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M417.2 168 L417.2 36" fill="none" stroke="#3b82f6" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="250" cy="168" r="8" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+<circle cx="417.2" cy="168" r="8" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+<circle cx="417.2" cy="36" r="9" fill="#15803d" stroke="#0f172a" stroke-width="3"/>
+<text x="435.2" y="42" text-anchor="start" font-size="20" font-weight="bold" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">hand (0, 0.4, 0.6)</text><text x="435.2" y="42" text-anchor="start" font-size="20" font-weight="bold" fill="#15803d">hand (0, 0.4, 0.6)</text>
+<text x="435.2" y="176" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">elbow: 90°</text><text x="435.2" y="176" text-anchor="start" font-size="20" fill="#0f172a">elbow: 90°</text>
+<text x="232" y="154" text-anchor="end" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">shoulder: 0°</text><text x="232" y="154" text-anchor="end" font-size="20" fill="#0f172a">shoulder: 0°</text>
+<text x="268" y="278" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">turntable: 90°</text><text x="268" y="278" text-anchor="start" font-size="20" fill="#0f172a">turntable: 90°</text>
+</svg>

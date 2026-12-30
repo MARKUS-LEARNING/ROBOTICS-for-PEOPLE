@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Hand error from one fault at a time, arm at (0, 90 degrees). Shoulder zero off by 1 degree: 8.7 mm. Elbow zero off by 1 degree: 5.2 mm. Link 1 mm too long: 1 mm. One count of a 12-bit encoder at the shoulder: 0.8 mm.">
+<defs></defs>
+<rect width="680" height="300" fill="#fff"/>
+<text x="272" y="83" text-anchor="end" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">shoulder zero off by 1°</text><text x="272" y="83" text-anchor="end" font-size="19" fill="#0f172a">shoulder zero off by 1°</text>
+<rect x="286" y="60" width="296.7" height="32" rx="3" fill="#c2410c" stroke="none" stroke-width="1.5"/>
+<text x="592.7" y="83" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">8.7 mm</text><text x="592.7" y="83" text-anchor="start" font-size="20" fill="#c2410c">8.7 mm</text>
+<text x="272" y="141" text-anchor="end" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">elbow zero off by 1°</text><text x="272" y="141" text-anchor="end" font-size="19" fill="#0f172a">elbow zero off by 1°</text>
+<rect x="286" y="118" width="178" height="32" rx="3" fill="#c2410c" stroke="none" stroke-width="1.5"/>
+<text x="474" y="141" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">5.2 mm</text><text x="474" y="141" text-anchor="start" font-size="20" fill="#c2410c">5.2 mm</text>
+<text x="272" y="199" text-anchor="end" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">link 1 mm too long</text><text x="272" y="199" text-anchor="end" font-size="19" fill="#0f172a">link 1 mm too long</text>
+<rect x="286" y="176" width="34" height="32" rx="3" fill="#1d4ed8" stroke="none" stroke-width="1.5"/>
+<text x="330" y="199" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">1.0 mm</text><text x="330" y="199" text-anchor="start" font-size="20" fill="#1d4ed8">1.0 mm</text>
+<text x="272" y="257" text-anchor="end" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">one encoder count (12-bit)</text><text x="272" y="257" text-anchor="end" font-size="19" fill="#0f172a">one encoder count (12-bit)</text>
+<rect x="286" y="234" width="26.1" height="32" rx="3" fill="#1d4ed8" stroke="none" stroke-width="1.5"/>
+<text x="322.1" y="257" text-anchor="start" font-size="20" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">0.8 mm</text><text x="322.1" y="257" text-anchor="start" font-size="20" fill="#1d4ed8">0.8 mm</text>
+<text x="18" y="32" text-anchor="start" font-size="19" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">miss at the hand</text><text x="18" y="32" text-anchor="start" font-size="19" fill="#475569">miss at the hand</text>
+</svg>
